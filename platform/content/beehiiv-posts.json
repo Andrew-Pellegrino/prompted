@@ -1,7 +1,7 @@
 {
  "_note": "Snapshot of published beehiiv posts (read via the beehiiv connector, 2026-11-10). email_sent_at is set only where beehiiv shows a Monday 8:45 a.m. ET scheduled send; other posts were back-filled to the beehiiv archive after the fact.",
  "publication_id": "pub_bdc13836-4740-4bea-827d-e076f2059ca4",
- "captured_at": "2026-11-23",
+ "captured_at": "2026-11-30",
  "posts": [
   {
    "id": "post_a68b58b7-2e8e-49b6-b9c0-3a36cdf50b30",
@@ -233,6 +233,13 @@
    "title": "Prompted — Week of November 15–22, 2026",
    "published_at": "2026-11-23T13:45:00Z",
    "email_sent_at": "2026-11-23T13:45:00Z"
+  },
+  {
+   "id": "post_8fdb1217-8672-4aa8-9a96-640f24db60b1",
+   "slug": "prompted-week-of-november-22-29-2026",
+   "title": "Prompted — Week of November 22–29, 2026",
+   "published_at": "2026-11-30T13:45:00Z",
+   "email_sent_at": "2026-11-30T13:45:00Z"
   }
  ]
 }

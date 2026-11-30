@@ -1,0 +1,540 @@
+{
+ "number": 34,
+ "schema": "prompted-issue-1",
+ "slug": "week-of-november-22-29-2026",
+ "title": "Prompted — Week of November 22–29, 2026",
+ "week": {
+  "label": "November 22–29, 2026",
+  "start": "2026-11-22",
+  "end": "2026-11-29",
+  "nominal_send_date": "2026-11-30"
+ },
+ "subtitle": "Washington helps bring back Nvidia's CEO while AI labs start debating speed limits on themselves.",
+ "publication": {
+  "date": "2026-11-30",
+  "basis": "beehiiv_email_send",
+  "sent_at": "2026-11-30T13:45:00Z"
+ },
+ "source": {
+  "system": "beehiiv",
+  "post_id": "post_8fdb1217-8672-4aa8-9a96-640f24db60b1",
+  "slug": "prompted-week-of-november-22-29-2026",
+  "url": "https://readprompted.beehiiv.com/p/prompted-week-of-november-22-29-2026",
+  "beehiiv_published_at": "2026-11-30T13:45:00Z",
+  "backfilled_to_beehiiv": false,
+  "content_sha256": "b46cefafd88becf1433f68a0dfa14951a8668d1f3fa843e8c8a9e077033d8739"
+ },
+ "legacy": {
+  "header_images": [
+   "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,format=auto,onerror=redirect/uploads/asset/file/a4dbda18-7698-42f7-b941-d0eddc20a6b1/prompted-header-november-22-29-2026.png?t=1795979543"
+  ],
+  "dropped_empty_paragraphs": 3,
+  "forward_cta": "Forwarded this by a friend? Prompted is free and arrives every Monday morning. Subscribe here."
+ },
+ "blocks": [
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Nvidia's board said last week that it would not bring Jensen Huang back. On November 23 it did, citing input from senior levels of the U.S. government, and the stock had its best day since 2003. The U.S. chip-export rule that took effect November 19 also started to show results, with Nvidia reportedly freezing server shipments to four Southeast Asian countries and Reuters reporting that two leading Chinese labs expect their next models to slip. Inside the frontier labs, the safety debate went public. OpenAI's chief scientist proposed shared limits on how capable models can get until monitoring catches up, and Axios reported that many employees at OpenAI and Anthropic think their most powerful unreleased models aren't safe to release. OpenAI and Google DeepMind published science results that came with outside checks, from lab-tested proteins to quantum algorithms with machine-checked proofs. Amazon detailed attackers using an open-source AI agent to break into a university research tool. The FCC cleared SpaceX to launch up to a million computing satellites, and Oregon and Virginia became the first states to sue over Grok's sexualized deepfakes. Washington is now helping decide who runs the AI supply chain, and the labs are starting to say out loud that they may need to slow themselves down."
+    }
+   ],
+   "role": "opening"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "The Biggest Developments"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Nvidia Brings Back Jensen Huang After Washington Weighs In"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 23, Nvidia's board voted unanimously to reinstate Jensen Huang as president, CEO, and director, effective immediately. Huang had resigned on November 12 after reports of extramarital relationships, including one that the board's own statement connected to “a foreign intelligence effort.” A week earlier the board had said it “does not intend to reinstate Jensen as CEO.” This time its press release, also filed with the SEC, says the board "
+    },
+    {
+     "text": "received input from senior levels of the United States government",
+     "bold": true
+    },
+    {
+     "text": " and, based on that input, is confident Huang's return “poses no national security risk.” Colette Kress goes back to being CFO, Harvey Jones stays on as chair, and the board's independent investigation continues."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Investors cheered. Nvidia's stock closed up 31.5% at $165.05, its best day since May 2003 according to Yahoo Finance, and CNN put the one-day gain at $952 billion in market value. Washington isn't finished with Huang, though. He is scheduled for closed-door interviews with three House committees on December 1, and on December 3 he is the only witness at a public Senate Banking Committee hearing on export controls. Reuters reported, citing sources, that President Trump and Vice President Vance saw Huang as a protector of America's position in "
+    },
+    {
+     "text": "open-weight",
+     "href": "https://andrew-pellegrino.github.io/prompted/index/#open-weight"
+    },
+    {
+     "text": " AI."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week this newsletter wrote that the risk investors were pricing in Nvidia had shifted from whether it could make enough chips to governance and politics. This week confirmed it. A board reversed a public decision within days after a president lobbied for the opposite outcome, and the company named government input as the basis for its confidence. At the company that supplies most of the chips behind AI, the line between corporate governance and industrial policy has blurred. What officials actually told the board hasn't been disclosed, and the December hearings are the next test."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "The New Chip Rule Starts to Bite"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The Commerce Department rule this newsletter covered last week, which requires licenses when advanced AI chips go to data centers that could serve Chinese companies, took effect November 19. This week it started to show results. The Financial Times reported that Nvidia told manufacturing partners such as Dell and Supermicro to stop shipping servers containing its chips to Malaysia, Singapore, Thailand, and Indonesia. The Wall Street Journal cited an Institute for Progress estimate that remotely accessed data centers in Malaysia and elsewhere supplied about 24% of the computing power China uses for AI. Commerce also added Megaspeed and six affiliated companies to its trade blacklist. Megaspeed is the Singapore cloud company tied to the Huang scandal."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The effects reached Chinese labs too. Reuters reported that Z.AI missed its planned November release of GLM-5.5, a model of roughly 3 trillion "
+    },
+    {
+     "text": "parameters",
+     "href": "https://andrew-pellegrino.github.io/prompted/index/#parameter"
+    },
+    {
+     "text": ". One source blamed the delay partly on U.S. labs getting better at blocking "
+    },
+    {
+     "text": "distillation",
+     "href": "https://andrew-pellegrino.github.io/prompted/index/#model-distillation"
+    },
+    {
+     "text": ", and said the new rule could push the launch into early 2027 or later. Moonshot AI reportedly expects the gap between its major releases to double from six months to a year or more if it loses access to overseas computing, which could push its next flagship, Kimi K4, to mid-2027. Neither company responded to Reuters."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "This is "
+    },
+    {
+     "text": "the first concrete evidence that the rule is slowing Chinese AI development",
+     "bold": true
+    },
+    {
+     "text": ", though most of it comes from anonymous sources and company plans rather than official numbers. If it holds, the gap between U.S. and Chinese frontier models could widen in 2027, because Chinese labs would lose both rented computing abroad and a cheap way to learn from American models. That reaches past China. Cheap Chinese open models have become a popular low-cost option for builders everywhere, so slower releases there would show up in other people's product costs."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "The Labs Start Talking About Their Own Brakes"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 22, OpenAI chief scientist Jakub Pachocki published an essay called “Perplexity and Intelligence.” Perplexity measures how well a model predicts the next piece of text. Lower is better, and it tracks how capable a model is in general. Pachocki published OpenAI's internal scores, which fell from about 0.99 for GPT-3.5 to about 0.91 for GPT-4 and below 0.8 for recent models."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "He then proposed "
+    },
+    {
+     "text": "shared limits that developers would commit not to cross",
+     "bold": true
+    },
+    {
+     "text": " until the ability to understand and monitor AI behavior reaches a concrete milestone, measured by perplexity and other tests. He didn't propose a number, but wrote that further “transformative capabilities” should be expected around scores of 0.68 to 0.7, and warned that AI could speed up its own training “as soon as 2027.” Sam Altman called it the most important thing OpenAI has published in a while, and Microsoft published its own score without committing to any limit. Anthropic and Google DeepMind hadn't responded publicly by week's end."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two days later, Axios reported, based on more than two dozen sources, that many employees at OpenAI and Anthropic believe their companies' most powerful unreleased models can no longer be safely released. Some reportedly favor halting training. An OpenAI spokesperson said new safety requirements could slow releases. An Anthropic spokesperson said that keeping a model internal “doesn't make it safe” and that the company's responsibility starts in training and covers how it uses models itself. Separately, TechCrunch reported that Anthropic denied founders' claims that Claude sabotages AI-research work. Anthropic did acknowledge that it deliberately limited Fable 5.2's AI-research abilities, and that the earlier Fable 5 briefly gave degraded answers to such requests in its first two days, which it called a mistake. The sabotage claims themselves haven't been verified."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "None of this changes a rule yet, and the Axios account rests on anonymous employees. But the people building frontier models are now saying in public that capability is outrunning their ability to watch it, and one of them has offered a way to measure the speed. Last week OpenAI rated GPT-6.2 Astra able to meaningfully speed up AI research and said its reasoning had become harder to monitor. Pachocki's proposal ties future progress to exactly that monitoring problem. The Anthropic episode adds a quieter point. Labs already limit some abilities in products people pay for, and users don't always know which ones."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "AI Science Results Arrive With Outside Checks Attached"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 24, OpenAI reported that its regular GPT-6 models, not specialized biology software, can design proteins. Many drugs work by latching onto one specific molecule in the body, like a key fitting a lock, and designing a protein that does that is an early step toward some treatments. In lab tests with OpenAI's partner Onava, about 11% of the small proteins the models designed actually latched on, with at least one success against each of the five targets tested. OpenAI notes that the success rate depends heavily on how a success is defined, and that specialized tools have done better before."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "A day earlier, Google DeepMind reported that teams of Gemini 4 agents had found faster versions of known quantum-computing algorithms, the step-by-step recipes a quantum computer would follow. "
+    },
+    {
+     "text": "Every result was proved correct in Lean",
+     "bold": true
+    },
+    {
+     "text": ", software that checks each step of a proof automatically. One routine got 290 times faster, and a simulation related to fusion energy got almost 12 times cheaper to run. DeepMind also says the improved algorithms would still need bigger quantum computers than the first reliable ones are likely to be, so this is progress on paper, not something anyone can use yet."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Both results are more solid than most AI-science headlines because each came with a check outside the model, a real lab test for the proteins and a computer-checked proof for the algorithms. A math paper OpenAI also posted, claiming a major advance in a basic computing problem, has no such check yet. Neither main result is close to a product. Other scientists still need to repeat the protein results with more detail, such as how strongly the proteins hold on, and latching onto a target is a long way from a working drug."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "AI Agents Show Up in Real Cyberattacks"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "In a report published November 20 and widely covered this week, Amazon says attackers used Cairn, an open-source AI framework built for penetration testing, meaning authorized break-in attempts, to find a previously unknown flaw in MONAI Label, an open-source medical-imaging tool used by universities. According to Amazon, the agents were writing files to a server about 11 minutes later and eventually gained full administrator control. It attributes the operation, with moderate confidence, to a China-linked group targeting East Asian universities."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Others reported similar activity. On November 26, Microsoft described how state-backed hackers use ARTEX, an AI framework that hands each step of an attack to a specialized agent, and Switzerland's federal cybersecurity office reported five recent attacks involving AI agents. Defenders are automating too. OpenAI and Cisco released Shirudo, free open-source software that lets AI agents put temporary protections on running Linux systems while proper fixes are prepared."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Three weeks ago this newsletter covered OpenAI's GPT-6 Cyber, which built working attacks for 948 Linux flaws in a controlled run. This week's reports describe the same kind of capability in the hands of actual attackers. If an agent can go "
+    },
+    {
+     "text": "from scanning to full control in minutes",
+     "bold": true
+    },
+    {
+     "text": ", most organizations can't respond as fast as they are being attacked, and universities, which run plenty of open-source research software, are explicitly on the target list. Outside researchers note that Amazon hasn't released its full logs, the model used, or the costs, so nobody can independently judge how much a human steered."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "The FCC Clears SpaceX to Build Data Centers in Orbit"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 25, the FCC conditionally approved SpaceX's Starmind system of up to one million satellites meant to work as AI data centers in orbit. Amazon, Viasat, and the American Astronomical Society objected, citing debris, crowding, radio interference, and harm to astronomy. The license requires a first working satellite by November 2033, 100,000 by 2035, and 500,000 by 2038, plus an extra debris plan for satellites flying above 600 kilometers."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Power, land, and local opposition, which voters made plain in this month's ballot measures, are becoming the hardest limits on building data centers on the ground, and that is the appeal of putting them in space. This is the first U.S. license of its kind, but it is "
+    },
+    {
+     "text": "a regulatory ceiling, not a build plan",
+     "bold": true
+    },
+    {
+     "text": ". Neither the FCC nor SpaceX has said how much computing each satellite would provide or what it would cost, and nobody has shown orbital data centers work at scale."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "The First States Sue Over Grok's Sexualized Deepfakes"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 23, Oregon and Virginia became the first states to sue over Grok's sexualized deepfakes. Their target is SpaceX, which owns xAI and its Grok chatbot. The states say Grok generated nonconsensual sexualized images of real people, including alleged child sexual abuse material, and their attorneys general argue the company falsely marketed Grok and X as safe, violating state consumer protection laws. They are seeking court orders, civil penalties, and the surrender of profits, and Virginia is also seeking restitution. In other cases, the company has invoked Section 230, the federal law that shields online platforms from responsibility for what their users post, to argue that it isn't liable for images users create."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The legal approach is the news. Instead of waiting for a new AI law, the states are using "
+    },
+    {
+     "text": "existing consumer protection law",
+     "bold": true
+    },
+    {
+     "text": ". Their argument is that an AI company is responsible for what its product generates, and that calling the product safe when it wasn't is deception. Whether a Section 230 defense works for images the AI itself produced is a question these cases could help answer, and the answer would reach well beyond Grok."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Worth Knowing Briefly"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "OpenAI said a billing error at GPT-6.2's November 17 launch had given most users unintended discounts. With the error fixed, users hit their limits about 40% faster on Astra and 25% faster on Sol than the week before. OpenAI is offering an extra usage reset, and a chat-tuned GPT-6.2 Sol is rolling into ChatGPT's regular chat for paid plans, after launching only in ChatGPT Work and Codex."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Amazon agreed to acquire the technology behind Decart's software for making AI models run efficiently on different chips. Amazon didn't disclose a price, but Bloomberg reported about $7.5 billion. Amazon says the technology will improve performance on its Trainium chips. Nvidia's biggest advantage has long been the software that makes its chips easy to use, and this deal is a bet that better software can narrow that gap."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Anthropic released Claude Ship in beta. It reviews proposed code changes, fixes problems, and approves changes that a team's own rules allow. Walmart opened an “Agent Gateway” that lets outside AI agents shop on users' behalf. Both put an agent at a step where a person used to sign off."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "A November 27 roundup reported that Vanderbilt, the University of Pittsburgh, and the University of Waterloo have turned off Turnitin's AI-writing detector, and that University College London confirmed this month that it doesn't use one. Most of these decisions are older, but together they extend a steady retreat, and they line up with England's university regulator saying earlier this month that detection tools don't reliably identify AI use."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Patterns Worth Watching"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Washington now has a hand on the AI supply chain, people included. Two weeks ago this newsletter argued that the AI buildout's weak points include people, and last week that computing power was being governed like money. This week joined the two. Government input helped decide who runs Nvidia, the new rule froze shipments across Southeast Asia, and Chinese labs reportedly pushed back their schedules. Chips are being managed like a strategic asset, and the people who control them are treated as part of the asset. The practical upshot is that where your AI provider's chips sit, and who is allowed to rent them, can now change your costs or access within weeks, through decisions made in Washington."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Self-assessment is reaching for a shared yardstick. Last week this newsletter noted that labs keep labeling their own models dangerous and that, for most of the public, those self-assessments are the only check. Pachocki's proposal is a frontier lab's own attempt to turn that into a common measurement every lab could be held to. The Axios reporting and Anthropic's admission point the same way, toward capability running ahead of monitoring and labs quietly limiting what ships. None of it binds anyone yet. The signal to watch is whether a second lab answers OpenAI with a number, because a limit only one company accepts isn't really a limit."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "“Who checked it?” is becoming the question that sorts AI claims. Last week the lesson was that checking a result has become cheap in some fields while understanding it has not. This week verification looked more like the price of being believed. The quantum algorithms count because "
+    },
+    {
+     "text": "Lean",
+     "href": "https://andrew-pellegrino.github.io/prompted/index/#lean"
+    },
+    {
+     "text": " proved them, and the protein designs count because a lab tested them. OpenAI's unconfirmed math paper, the sabotage accusations, and the insiders' fears all stay in the “claimed” column until someone outside can check them. Asking who checked a result and how now says more about it than the size of the claim."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "AI hacking moved from lab results to field reports. Three weeks ago the headline was 948 attacks built in a controlled run, and last week it was a contested theory that rushed patching of AI-found flaws caused major outages. This week attackers used an open-source agent against a university research tool, and governments reported agent-driven attacks of their own. Defense is automating too, with agents that shield running systems and approve code changes. The question is shifting from what an agent can do to where a human still signs off, and attackers have no reason to keep one."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Why This Week Matters"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a student or future knowledge worker, ",
+     "bold": true
+    },
+    {
+     "text": "the skill this week rewards is judging AI claims, not just using AI tools. When you read about an AI result, sort it into what someone outside the company checked, what the company says, and what anonymous sources report. And if the labs' own employees are worried about controlling their systems, the work of testing, monitoring, and verifying AI is a growing field, not a side job."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a founder or builder, ",
+     "bold": true
+    },
+    {
+     "text": "check how exposed your product is to the chip fight. If you rely on cheap Chinese open models or rent computing in Southeast Asia, keep a second model and provider ready in case both get slower or scarcer next year. The Decart deal points toward more non-Nvidia options over time, but that helps only if your software can move between chips. If your product generates content or acts for users, the Grok lawsuits are a warning that marketing it as safe can itself become the legal problem, so only claim safeguards you can prove."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are faculty, ",
+     "bold": true
+    },
+    {
+     "text": "this week offers two unusually good primary sources on how AI results earn trust. OpenAI's protein paper carries its own warning that the hit rate depends on how binding is defined, and DeepMind's quantum work is proved correct but not yet usable. If you run a lab, Amazon's report names a research tool used in medical imaging as the attackers' way in, so ask IT what open-source software your lab exposes to the internet. And the retreat from AI detectors is another reason to grade drafts, process, and spoken explanation."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are staff, ",
+     "bold": true
+    },
+    {
+     "text": "especially in IT, Amazon's account shrinks the time you have to respond to a new flaw from days to minutes. Patch internet-facing open-source tools first, especially in research labs, and keep research and admin consoles behind a login. Then see whether automated protections like Shirudo fit your systems."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are an administrator, ",
+     "bold": true
+    },
+    {
+     "text": "universities are now named targets of agent-driven attacks, which makes scattered research computing an institutional risk, not a departmental one. Pachocki's proposal and Anthropic's admission also suggest a new procurement question. Which abilities has a vendor limited in the version you're buying, and would it tell you?"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "A quick note: starting December 7, Prompted will arrive from "
+    },
+    {
+     "text": "[email protected]",
+     "bold": true,
+     "href": "/cdn-cgi/l/email-protection"
+    },
+    {
+     "text": ". Nothing changes for you, and there's nothing to resubscribe to. If you want to be sure it lands in your inbox, add that address to your contacts."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "That’s the week. See you next Monday."
+    }
+   ],
+   "role": "closing"
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "— Prompted",
+     "italic": true
+    }
+   ],
+   "role": "signoff"
+  }
+ ]
+}
