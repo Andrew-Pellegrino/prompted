@@ -130,6 +130,27 @@ SITE_URL=https://readprompted.org SITE_ENV=preview npm run build && npx wrangler
 - Cloudflare's management API rate-limits bursts (error 971, wait a few minutes). Do not fire many
   `wrangler d1 execute` calls in a row; read state through the dashboard's own `/api/admin/*` instead.
 
+## When the owner says "approved" (Sundays)
+
+On a Sunday, the owner saying "approved" means: the final draft is approved and its `FINAL DRAFT APPROVED`
+docx is in that week's Drive folder. That single word starts this workflow (no reminder task is used):
+
+1. **Subscriber check.** Read beehiiv for everyone who signed up since the last read plus everyone
+   `inactive` or `pending`, merge into the private ledger, import (migration mode), run Compare and back up
+   privately (`CUTOVER-RUNBOOK.md`, "T minus 1 day", step 2). Stop and tell the owner if anyone active here
+   has opted out in beehiiv. People activated here on purpose that beehiiv still shows as pending are expected.
+2. **Issue in.** "The Sunday recipe" in `docs/platform/WEEKLY-RUNBOOK.md`, steps 1 to 5: the approved docx,
+   a subtitle you draft, Index links for cut definitions, `docx-to-issue.mjs`, `new-issue`, tests, build and
+   deploy. The issue stays hidden until Monday 8:45 a.m. Eastern.
+3. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
+   until it is right, then tell the owner it is ready and wait.
+4. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
+   Eastern. Remind the owner not to schedule the issue in beehiiv. That is the whole of Sunday.
+
+Until the cutover deploy, the scheduled send is a dry run; switching to production still needs the owner's
+confirmation on Monday morning (`CUTOVER-RUNBOOK.md`). The Monday LinkedIn task reads
+`https://readprompted.org/feed.xml` at 8:57, after the issue appears at 8:45.
+
 ## Publishing the weekly Index ("publish the Index")
 
 The Monday task "Prompted Index Weekly Update" cannot write to GitHub (scheduled tasks cannot attach a
