@@ -16,7 +16,7 @@ import { scheduledSendFor, mastheadWeek } from './lib/weeks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(ROOT, '..');
-const DIST = path.join(ROOT, 'dist');
+let DIST = path.join(ROOT, 'dist'); // tests may build elsewhere (env.DIST_DIR)
 
 async function wranglerVars() {
   try {
@@ -385,18 +385,36 @@ const simplePage = (site, pathName, title, inner) => layout(site, { title: `${ti
 
 const redirectPage = (to) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Prompted</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)}+location.hash)</script></head><body><p><a href="${esc(to)}">Continue</a></p></body></html>`;
 
-async function out(rel, content) {
+// The pages that list issues. Written once with every issue, and again (under _embargo/) without an issue that is
+// still waiting for its send time, so the Worker can show the earlier version until 8:45 a.m. Monday.
+async function writeListings(site, issues, indexData, prefix) {
+  const out = (rel, content) => outFile(prefix + rel, content);
+  await out('index.html', homePage(site, issues, indexData));
+  await out('issues/index.html', archivePage(site, issues));
+  await out('subscribe/index.html', subscribePage(site, issues));
+  await out('data/issues.json', JSON.stringify(issues.map((i) => ({ number: i.number, slug: i.slug, title: i.title, subtitle: i.subtitle, week: i.week, publication: i.publication, source: { system: i.source.system, post_id: i.source.post_id, slug: i.source.slug }, sections: sections(i).slice(1).map((s) => s.title), send: scheduledSendFor(i.week) }))));
+  const rssItems = [...issues].reverse().slice(0, 20).map((i) => `<item><title>${esc(i.title)}</title><link>${site.url}${issueUrl(i)}</link><guid isPermaLink="true">${site.url}${issueUrl(i)}</guid><pubDate>${new Date(i.publication.sent_at || i.publication.date + 'T12:45:00Z').toUTCString()}</pubDate><description>${esc(i.subtitle)}</description></item>`).join('\n');
+  await out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${site.url}/</link><description>${esc(site.description)}</description><language>en-us</language>\n${rssItems}\n</channel></rss>\n`);
+  const urls = ['/', '/issues/', '/subscribe/', '/index/', ...issues.map(issueUrl)];
+  await out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
+
+async function outFile(rel, content) {
   const file = path.join(DIST, rel);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, content);
 }
+
+const out = outFile;
 
 export async function build(env = process.env) {
   const site = await loadSite(env);
   // Versioned asset addresses: a changed stylesheet or script gets a new URL, so browsers never pair new pages with old styles.
   const hash10 = async (f) => createHash('sha256').update(await readFile(path.join(ROOT, 'src', 'site', f))).digest('hex').slice(0, 10);
   site.asset_v = { css: await hash10('styles.css'), js: await hash10('site.js') };
-  const issues = await loadIssues();
+  DIST = env.DIST_DIR || path.join(ROOT, 'dist');
+  // Tests can add an issue object (never from process.env, which only holds strings).
+  const issues = [...(await loadIssues()), ...(Array.isArray(env.EXTRA_ISSUES) ? env.EXTRA_ISSUES : [])];
   const { data: indexData, source: indexSource } = await readIndexData(REPO, env);
   if (!indexData) console.warn('Index data not found; issue pages will not show Index terms.');
   else if (env.INDEX_SOURCE) console.log(`Index data: ${indexSource}`);
@@ -408,9 +426,7 @@ export async function build(env = process.env) {
   await out('assets/site.js', await readFile(path.join(ROOT, 'src', 'site', 'site.js')));
   await cp(path.join(ROOT, 'admin'), path.join(DIST, 'admin'), { recursive: true });
 
-  await out('index.html', homePage(site, issues, indexData));
-  await out('issues/index.html', archivePage(site, issues));
-  await out('subscribe/index.html', subscribePage(site, issues));
+  await writeListings(site, issues, indexData, '');
   await out('subscribe/confirmed/index.html', simplePage(site, '/subscribe/confirmed/', 'You Are Subscribed', `<p>Thanks for confirming. ${esc(site.name)} arrives ${esc(site.send_slot_label)}.</p><p><a href="/issues/">Read the archive</a> while you wait.</p>`));
   await out('unsubscribed/index.html', simplePage(site, '/unsubscribed/', 'You Are Unsubscribed', `<p>You will not receive further issues of ${esc(site.name)}. If this was a mistake, you can <a href="/subscribe/">subscribe again</a>.</p>`));
   await out('privacy/index.html', simplePage(site, '/privacy/', 'Privacy', `<p>${esc(site.name)} stores the email address you give us, when and where you signed up (including campaign tags in the link you followed), and whether each issue was delivered to you.</p><h2>Opens and clicks</h2><p>Issues may contain a small image and links that pass through ${esc(site.name)}'s own website on the way to their destination, so we can see roughly how many readers open an issue and which links they find useful. These addresses contain a random code that is different for every issue; they do not contain your email address. We record the time, which link was followed, and a general kind of device (for example "browser" or "security scanner"). We do not store your IP address or detailed browser information, and we use no outside tracking or advertising service.</p><p>Detailed open and click records are deleted after 90 days; only totals per issue are kept after that. Figures are approximate because mail apps and security scanners can open emails and links automatically, and some readers block images. Reports show totals and groups of at least five readers. Only the editor can see, inside the private subscriber record, whether a particular issue was delivered, opened or clicked for you; that is used to sort out delivery problems.</p><h2>Your choices</h2><p>We use this information only to send the newsletter and understand what readers find useful. We do not sell or share your address. Every email has a one-click unsubscribe link, which works whether or not anything else does. You can ask for your data to be deleted by replying to any issue.</p>`));
@@ -427,7 +443,6 @@ export async function build(env = process.env) {
     search[issue.slug] = blocksText(issue.blocks).toLowerCase();
   }
   await out('data/search.json', JSON.stringify(search));
-  await out('data/issues.json', JSON.stringify(issues.map((i) => ({ number: i.number, slug: i.slug, title: i.title, subtitle: i.subtitle, week: i.week, publication: i.publication, source: { system: i.source.system, post_id: i.source.post_id, slug: i.source.slug }, sections: sections(i).slice(1).map((s) => s.title), send: scheduledSendFor(i.week) }))));
   await out('data/site.json', JSON.stringify({ name: site.name, tagline: site.tagline, attribution: site.attribution, url: site.url, env: site.env, campaigns: site.campaigns, send_slot_label: site.send_slot_label }));
 
   for (const c of site.campaigns) await out(`s/${c.code}/index.html`, redirectPage(site.signup_url ? externalSignup(site, { utm_source: c.utm_source, utm_medium: c.utm_medium, utm_campaign: c.utm_campaign }) : `/subscribe/?utm_source=${encodeURIComponent(c.utm_source)}&utm_medium=${encodeURIComponent(c.utm_medium)}&utm_campaign=${encodeURIComponent(c.utm_campaign)}`));
@@ -443,10 +458,16 @@ export async function build(env = process.env) {
     await out('index/index.html', page.replace('</head>', phoneFix).replace(/(<a class="sub-btn" href=")[^"]*(")/, `$1${sub}$2`).replace(/<body([^>]*)>/, `<body$1><nav class="site-bar" aria-label="Prompted"><div><a class="sb-name" href="/">Prompted</a><a href="/issues/">Archive</a><a href="/index/" aria-current="page">Index</a></div></nav>`));
   }
 
-  const rssItems = [...issues].reverse().slice(0, 20).map((i) => `<item><title>${esc(i.title)}</title><link>${site.url}${issueUrl(i)}</link><guid isPermaLink="true">${site.url}${issueUrl(i)}</guid><pubDate>${new Date(i.publication.sent_at || i.publication.date + 'T12:45:00Z').toUTCString()}</pubDate><description>${esc(i.subtitle)}</description></item>`).join('\n');
-  await out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(site.name)}</title><link>${site.url}/</link><description>${esc(site.description)}</description><language>en-us</language>\n${rssItems}\n</channel></rss>\n`);
-  const urls = ['/', '/issues/', '/subscribe/', '/index/', ...issues.map(issueUrl)];
-  await out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${site.url}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+  // Embargo: an approved issue loaded before its send time stays off the public pages until then (see writeListings).
+  const now = Date.parse(env.BUILD_NOW || '') || Date.now();
+  const upcoming = issues.filter((i) => i.source.system === 'platform' && !i.publication.sent_at && Date.parse(scheduledSendFor(i.week).utc) > now);
+  if (upcoming.length) {
+    const held = new Set(upcoming.map((i) => i.slug)), live = issues.filter((i) => !held.has(i.slug));
+    await writeListings(site, live, indexData, '_embargo/');
+    const prev = live.at(-1);
+    if (prev) await out(`_embargo/issues/${prev.slug}/index.html`, issuePage(site, prev, live, indexData));
+    await out('data/embargo.json', JSON.stringify({ issues: upcoming.map((i) => ({ slug: i.slug, at: scheduledSendFor(i.week).utc })), prev: prev?.slug || null }));
+  }
   await out('robots.txt', site.public ? `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /email/\nSitemap: ${site.url}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
   return { site, issues: issues.length, indexTerms: indexData?.terms?.length ?? 0 };
 }

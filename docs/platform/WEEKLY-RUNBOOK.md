@@ -13,7 +13,46 @@ deploy. Issues 32 and 33 were added this way on November 23.
 The build and QA read the Index from `origin/main` (`INDEX_SOURCE=main` in `npm run build` and `npm run qa`),
 not from this branch's older copy in `index/`, so Index links always match the live page.
 
-## Sunday
+## The Sunday recipe (from the approved Word draft; settled December 4, 2026)
+
+This is the short path a Claude session follows once the owner says the final draft is approved. It was
+rehearsed on issue 34: the converted text matched the sent issue word for word. There is no header image
+and no beehiiv step: the email masthead is live text plus the one stable lockup image.
+
+1. **Get the approved file.** In Drive, the newest document whose name contains `FINAL DRAFT APPROVED`.
+   Download it (`download_file_content`) into the scratchpad, never the repository.
+2. **Subtitle.** Draft one plain line summarising the issue (it becomes the email preview text and the web
+   subtitle). It is editorial text: the owner approves it by approving the test email.
+3. **Index links.** If the feedback doc cut a definition in favour of an Index link, list each one in a
+   private `links.json`: `[{"text": "exact words in the issue", "href": "https://readprompted.org/index/#anchor"}]`.
+   Only the first occurrence is linked and the words are unchanged. The anchor must be a live term
+   (QA refuses others). Index links render in Prompted red, underlined, on the web and in the email.
+4. **Convert and check.** In `platform/`:
+
+```bash
+node scripts/docx-to-issue.mjs <approved.docx> --year 2026 --subtitle "<approved line>" --links links.json > approved.md
+```
+
+```bash
+npm run new-issue -- approved.md
+```
+
+   Read every QA finding, then repeat with `--write`. Compare the new issue file's text with the docx once by
+   eye (headings, bold leads, the closing line).
+5. **Publish the page.** `npm test`, then build and deploy (commands in `CLAUDE.md`). The page can go up on
+   Sunday: the build's embargo keeps a platform issue off the home page, archive, search, RSS and sitemap,
+   and its own page returns 404, until its scheduled send time (Monday 8:45 a.m. Eastern). No Monday
+   redeploy is needed. Full issue text is never served as a public data file.
+6. **Test email.** **Send test** in the dashboard goes to `TEST_RECIPIENTS` only. The owner has approved
+   unlimited test sends to their personal inbox. Read the result with the Gmail connector (search
+   `from:brief@readprompted.org newer_than:1d`) and check: lockup and masthead, the "Week of" line, every
+   section heading in order, bold story leads, red Index links, the "In the Prompted Index" section after the
+   closing, the footer with unsubscribe link. Fix the cause (never the words), redeploy and send again until
+   it is right. Then send the owner one line: "Test email is in your inbox; reply approve or tell me what to change."
+7. **Approve and schedule.** After the owner approves: **Prepare send**, **I approve this issue for sending**,
+   schedule with the time left empty (Monday 8:45 a.m. Eastern).
+
+## Sunday (reference detail for each step)
 
 1. **Approved text in.** Save the approved issue as a text file in the small format described at the top
    of `platform/src/lib/import-text.mjs` (a `# Week of ...` line, `##` section headings, `###` story

@@ -41,10 +41,15 @@ A cutover is one deploy that changes the first three switches together, after ev
 
 ## T minus 1 day (Sunday)
 
-1. Prepare the issue as today (approved text, `npm run new-issue`, build, QA, test send to the owner).
+1. Prepare the issue with the Sunday recipe in `WEEKLY-RUNBOOK.md` (approved docx, converter, QA, deploy,
+   test email to the owner, approval, schedule).
 2. Fresh ledger: read the complete beehiiv list (all statuses), save it privately, and import it with the
    dashboard importer in migration mode. Then run **Compare only** with the same file: it must report
    `in_agreement: true`, nothing missing, no status differences, no re-activation risk.
+   A delta is enough when a full import was done in the last few days: read only `subscribed_after` the
+   last read plus every `inactive` and `pending` person, merge into the private file, import, Compare.
+   People activated on the platform on purpose (beehiiv left them `pending`) show as status differences
+   that are not a risk: the risk is only someone active here who opted out there.
 3. Back up: `GET /api/admin/export/backup.json` to a private location (never the repository).
 4. In beehiiv, **unschedule** Monday's send (the owner does this). Nobody may get two emails.
 

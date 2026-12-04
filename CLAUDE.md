@@ -1,7 +1,7 @@
 # Prompted — engineering notes for Claude Code sessions
 
 Read `docs/platform/HANDOFF.md` first. It says what is done, what is verified, and what is next.
-`docs/platform/WEEKLY-RUNBOOK.md` describes how an issue is published and sent.
+`docs/platform/WEEKLY-RUNBOOK.md` describes how an issue is published and sent ("The Sunday recipe" is the short path from the approved Word draft).
 Then `docs/platform/SENDING-PROVIDER.md` (Amazon SES is the main sender: fully set up and tested in the sandbox;
 only Amazon's production access is outstanding) and `docs/platform/DELIVERABILITY.md`: inbox placement is the open problem, and no real email may be
 sent, even to the test inbox, without the owner's approval for that send.

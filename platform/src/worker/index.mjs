@@ -485,6 +485,17 @@ async function adminApi(request, env, path, url) {
 const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'SAMEORIGIN',
   'strict-transport-security': 'max-age=31536000', 'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()', 'cross-origin-opener-policy': 'same-origin' };
 
+async function notFound(env, url) { const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url))); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+const EMBARGO_PATHS = (prev) => ['/', '/index.html', '/issues/', '/issues/index.html', '/subscribe/', '/subscribe/index.html', '/feed.xml', '/sitemap.xml', '/data/issues.json',
+  ...(prev ? [`/issues/${prev}/`, `/issues/${prev}/index.html`] : [])];
+/** Issues whose send time has not come yet (from the build's data/embargo.json). Empty once the time passes. */
+export async function embargoed(env, now = Date.now()) {
+  let e = null;
+  try { const r = await env.ASSETS.fetch(new Request('https://assets.local/data/embargo.json')); if (r.ok) e = await r.json(); } catch { /* no embargo */ }
+  const slugs = (e?.issues || []).filter((i) => Date.parse(i.at) > now).map((i) => i.slug);
+  return { slugs, prev: slugs.length ? e.prev : null };
+}
+
 async function route(request, env) {
   const url = new URL(request.url), p = url.pathname;
   let m;
@@ -502,16 +513,24 @@ async function route(request, env) {
   if ((m = /^\/r\/(\d+)\/(\d+)\/([a-f0-9]{20,64}|test)$/.exec(p))) return legacyClickRoute(env, Number(m[1]), Number(m[2]), siteUrlOf(env, url));
   if ((m = /^\/api\/hooks\/([a-z]+)$/.exec(p)) && request.method === 'POST') return webhookRoute(request, env, m[1]);
   if (p.startsWith('/api/admin/')) return adminApi(request, env, p.slice('/api/admin/'.length), url);
+  // An issue loaded before its send time stays hidden until then; listing pages come from the _embargo/ copies.
+  const held = await embargoed(env);
+  if (held.slugs.length && (held.slugs.some((s) => p.startsWith(`/issues/${s}/`) || p === `/issues/${s}` || p === `/api/reader/rest/${s}`))) return notFound(env, url);
   if (p.startsWith('/api/reader/') || p.startsWith('/reader/')) { const r = await readerRoute(request, env, p); if (r) return r; }
   // Full issue text never leaves through static files: the gated halves, the email copies and the search index stay inside.
   if (p === '/api/search') {
     const q = (url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 80);
     if (q.length < 2) return json({ ok: true, slugs: [] });
     const idx = await (await env.ASSETS.fetch(new Request('https://assets.local/data/search.json'))).json();
-    return json({ ok: true, slugs: Object.keys(idx).filter((k) => idx[k].includes(q)) }, 200, { 'cache-control': 'public, max-age=300' });
+    return json({ ok: true, slugs: Object.keys(idx).filter((k) => idx[k].includes(q) && !held.slugs.includes(k)) }, 200, { 'cache-control': held.slugs.length ? 'no-store' : 'public, max-age=300' });
   }
-  if (p.startsWith('/gated/') || p.startsWith('/email/') || p === '/data/search.json') { const nf = await env.ASSETS.fetch(new Request(new URL('/404.html', url))); return new Response(nf.body, { status: 404, headers: nf.headers }); }
+  // Per-issue data files hold the full text (the gate's second half included): the Worker reads them, readers never do.
+  if (p.startsWith('/gated/') || p.startsWith('/email/') || p === '/data/search.json' || p.startsWith('/data/issues/') || p.startsWith('/_embargo/') || p === '/data/embargo.json') return notFound(env, url);
   if (p.startsWith('/api/')) return fail(404, 'Unknown endpoint.');
+  if (held.slugs.length && EMBARGO_PATHS(held.prev).includes(p)) {
+    const alt = await env.ASSETS.fetch(new Request(new URL('/_embargo' + p, url), request));
+    if (alt.ok) { const r = new Response(alt.body, alt); r.headers.set('cache-control', 'no-store'); return r; }
+  }
   return env.ASSETS.fetch(request);
 }
 

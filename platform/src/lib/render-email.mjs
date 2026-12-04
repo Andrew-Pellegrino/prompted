@@ -10,7 +10,7 @@ import { mastheadWeek } from './weeks.mjs';
 
 export const EMAIL_WIDTH = 608;
 const FONT = 'Arial, Helvetica, sans-serif';
-const C = { ink: '#000000', mast: '#111111', sub: '#2b3440', red: '#c3142d', rule: '#bfbfbf', closeRule: '#808080', muted: '#5f5e58', link: '#c3142d' };
+const C = { ink: '#000000', mast: '#111111', sub: '#2b3440', red: '#d01c2c', rule: '#bfbfbf', closeRule: '#808080', muted: '#5f5e58', link: '#d01c2c' };
 const P = `margin:0 0 14px 0;font-family:${FONT};font-size:16px;line-height:1.55;color:${C.ink};`;
 
 const makeLink = (track) => (href) => ({ href: track ? track(href) : href, attrs: { style: `color:${C.link};text-decoration:underline;`, target: '_blank' } });

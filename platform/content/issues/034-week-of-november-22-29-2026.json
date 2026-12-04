@@ -22,7 +22,7 @@
   "url": "https://readprompted.beehiiv.com/p/prompted-week-of-november-22-29-2026",
   "beehiiv_published_at": "2026-11-30T13:45:00Z",
   "backfilled_to_beehiiv": false,
-  "content_sha256": "b46cefafd88becf1433f68a0dfa14951a8668d1f3fa843e8c8a9e077033d8739"
+  "content_sha256": "89b68b038a2ce55a13b816d6f221a7fb1807edd3b193a8527d8cd72b26941363"
  },
  "legacy": {
   "header_images": [
@@ -508,9 +508,9 @@
      "text": "A quick note: starting December 7, Prompted will arrive from "
     },
     {
-     "text": "[email protected]",
+     "text": "brief@readprompted.org",
      "bold": true,
-     "href": "/cdn-cgi/l/email-protection"
+     "href": "mailto:brief@readprompted.org"
     },
     {
      "text": ". Nothing changes for you, and there's nothing to resubscribe to. If you want to be sure it lands in your inbox, add that address to your contacts."

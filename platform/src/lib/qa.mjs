@@ -45,7 +45,7 @@ export function runQA(issue, site, ctx = {}) {
   // Links
   const linkRuns = issue.blocks.flatMap((b) => (b.type === 'list' ? b.items.flat() : b.children || [])).filter((r) => r.href !== undefined);
   for (const r of linkRuns) {
-    if (!/^https:\/\//.test(r.href)) add(/^http:\/\//.test(r.href) ? 'warn' : 'error', 'link-scheme', `Link “${r.text.trim()}” is not https: ${r.href}`);
+    if (!/^https:\/\//.test(r.href) && !/^mailto:[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(r.href)) add(/^http:\/\//.test(r.href) ? 'warn' : 'error', 'link-scheme', `Link “${r.text.trim()}” is not https: ${r.href}`);
     if (/beehiiv\.com/.test(r.href)) add('warn', 'link-beehiiv', `Link “${r.text.trim()}” still points to beehiiv: ${r.href}`);
     if (!r.text.trim()) add('error', 'link-empty', `A link has no visible text: ${r.href}`);
     const m = /\/index\/#(.+)$/.exec(r.href);

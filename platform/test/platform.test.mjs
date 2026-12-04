@@ -1349,3 +1349,32 @@ test('reader gate: the rest of an issue is never public; a subscriber signs in w
   env.DB.sqlite.prepare("UPDATE people SET status='unsubscribed' WHERE id=?").run(id);
   assert.equal((await get(`/api/reader/rest/${slug}`, { cookie })).status, 401, 'unsubscribing ends access');
 });
+
+test('an issue loaded before its send time stays hidden until then; full-text data files are never public', async () => {
+  const { default: worker, embargoed } = await import('../src/worker/index.mjs');
+  const { importIssueText } = await import('../src/lib/import-text.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const dir = mkdtempSync(join(tmpdir(), 'embargo-'));
+  const next = importIssueText('# Week of December 6–13, 2099\n> A future week used only by this test.\n\nAn opening paragraph about zebrafinch telemetry.\n\n## The Biggest Developments\n\n### A Story\n\nBody text with **one anchor** here.\n\n## Worth Knowing Briefly\n\nA brief item.\n\n## Patterns Worth Watching\n\nA pattern.\n\n## Why This Week Matters\n\n**If you are a student,** a lens.\n\nThat’s the week. See you next Monday.\n\n— Prompted\n', { number: 35 });
+  await build({ SITE_URL: 'https://preview.example', SITE_ENV: 'preview', DIST_DIR: dir, EXTRA_ISSUES: [next] });
+  const ASSETS = { async fetch(req) { const p = new URL(typeof req === 'string' ? req : req.url).pathname;
+    try { return new Response(await readFile(join(dir, p.endsWith('/') ? p + 'index.html' : p))); } catch { return new Response('not found', { status: 404 }); } } };
+  const env = await makeEnv({ ASSETS });
+  const get = async (u) => { const r = await worker.fetch(new Request('https://preview.example' + u), env); return { status: r.status, text: await r.text() }; };
+  const prev = 'week-of-november-22-29-2026';
+  assert.deepEqual((await embargoed(env)).slugs, [next.slug]);
+  assert.equal((await get(`/issues/${next.slug}/`)).status, 404, 'the new issue page waits for its send time');
+  assert.equal((await get(`/api/reader/rest/${next.slug}`)).status, 404);
+  for (const u of ['/', '/issues/', '/feed.xml', '/sitemap.xml', '/data/issues.json', '/subscribe/', `/issues/${prev}/`]) {
+    const r = await get(u); assert.equal(r.status, 200, u); assert.ok(!r.text.includes(next.slug), u + ' does not list the held issue yet');
+  }
+  assert.ok((await get(`/issues/${prev}/`)).text.includes('Nvidia'), 'the earlier issue page still works');
+  assert.deepEqual((await (await worker.fetch(new Request('https://preview.example/api/search?q=zebrafinch'), env)).json()).slugs, [], 'search hides it too');
+  for (const u of [`/data/issues/${next.slug}.json`, `/data/issues/${prev}.json`, '/data/embargo.json', '/_embargo/index.html']) assert.equal((await get(u)).status, 404, u + ' stays inside');
+  // The sender still reads the held issue (tests and the scheduled send work before 8:45).
+  const { loadIssue } = await import('../src/worker/core.mjs');
+  assert.equal((await loadIssue(env, next.slug)).slug, next.slug);
+  // After the send time the normal pages (which already include it) are served.
+  assert.deepEqual((await embargoed(env, Date.parse('2100-01-01'))).slugs, []);
+  assert.ok((await readFile(join(dir, 'index.html'), 'utf8')).includes(next.slug), 'the after-send home page lists the new issue');
+});

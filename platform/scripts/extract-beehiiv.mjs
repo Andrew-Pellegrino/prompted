@@ -166,7 +166,19 @@ const meta = (html, prop) => {
   return m ? decode(m[1]) : null;
 };
 
+// beehiiv's pages sit behind Cloudflare, which hides email addresses as "[email protected]" with the real
+// address XOR-encoded in data-cfemail. Restore the address the issue actually showed.
+export function decodeCfEmails(html) {
+  return html.replace(/<a\b[^>]*\bdata-cfemail="([0-9a-f]+)"[^>]*>[\s\S]*?<\/a>/gi, (_, hex) => {
+    const key = parseInt(hex.slice(0, 2), 16);
+    let addr = '';
+    for (let i = 2; i < hex.length; i += 2) addr += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);
+    return `<a href="mailto:${addr}">${addr}</a>`;
+  });
+}
+
 export function extractIssue(html, post) {
+  html = decodeCfEmails(html);
   const tokens = contentRegion(html);
   const raw = buildBlocks(tokens);
   const { blocks, legacy } = normalise(raw);
