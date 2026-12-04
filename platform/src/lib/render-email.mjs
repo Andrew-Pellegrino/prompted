@@ -19,7 +19,7 @@ function block(b, link) {
   switch (b.type) {
     case 'heading':
       return b.level === 2
-        ? `<h2 style="margin:26px 0 12px 0;padding:0 0 6px 0;border-bottom:1px solid ${C.rule};font-family:${FONT};font-size:20px;line-height:1.25;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h2>`
+        ? `<h2 style="margin:26px 0 12px 0;padding:0 0 6px 0;border-bottom:2px solid ${C.red};font-family:${FONT};font-size:20px;line-height:1.25;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h2>`
         : `<h3 style="margin:20px 0 6px 0;font-family:${FONT};font-size:17px;line-height:1.3;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h3>`;
     case 'paragraph':
       if (b.role === 'closing') return `<p style="${P}margin:26px 0 0 0;padding-top:16px;border-top:1px solid ${C.closeRule};">${renderRuns(b.children, { link })}</p>`;

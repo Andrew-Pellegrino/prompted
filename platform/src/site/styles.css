@@ -850,7 +850,7 @@ a:hover .u,a:focus-visible .u{background-size:100% 2px}
 article.issue{font:18px/1.7 var(--head)}
 article.issue p.opening{font:19px/1.7 var(--head)}
 article.issue p.opening::first-letter{all:unset}
-article.issue h2{font-size:24px;border-top:0;border-bottom:1px solid var(--hair);padding:0 0 8px;margin:44px 0 18px}
+article.issue h2{font-size:24px;border-top:0;border-bottom:2px solid var(--red);padding:0 0 8px;margin:44px 0 18px}
 article.issue h3{font-size:20px;margin:30px 0 10px}
 article.issue strong{background:none;font-weight:700}
 article.issue p.closing{border-top:1px solid var(--muted)}
