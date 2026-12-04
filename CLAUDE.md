@@ -147,8 +147,13 @@ docx is in that week's Drive folder. That single word starts this workflow (no r
 4. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
    Eastern. Remind the owner not to schedule the issue in beehiiv. That is the whole of Sunday.
 
-Until the cutover deploy, the scheduled send is a dry run; switching to production still needs the owner's
-confirmation on Monday morning (`CUTOVER-RUNBOOK.md`). The Monday LinkedIn task reads
+**Sunday December 6, 2026 only (the cutover):** the owner decided on December 4 that their final "approve"
+of the test email is also the go-ahead for the cutover, because they have exams on Monday morning. On that
+approval, in this order: confirm `GET /api/admin/cutover/readiness` is go and that this week's beehiiv issue is
+not scheduled (ask the owner if unsure); do the production deploy (`CUTOVER-RUNBOOK.md`, "Cutover", steps 1 and
+2); switch the Index subscribe buttons (`CUTOVER-MANIFEST.md` row 4, a links-only commit to `main` that the
+owner approved); then approve and schedule the issue for Monday 8:45. A check-in at 8:50 a.m. Monday reviews
+the send and reports to the owner. If anything looks wrong, pause or cancel, never improvise and never send twice. The Monday LinkedIn task reads
 `https://readprompted.org/feed.xml` at 8:57, after the issue appears at 8:45.
 
 ## Publishing the weekly Index ("publish the Index")
