@@ -9,7 +9,7 @@ import { createPrivateKey, sign as rsaSign } from 'node:crypto';
 import { stringToSign, _clearCertCache } from '../src/worker/sns.mjs';
 import assert from 'node:assert/strict';
 import { makeEnv, client, tickAll } from './helpers.mjs';
-import { build } from '../src/build.mjs';
+import { build, loadIssues } from '../src/build.mjs';
 import { tick } from '../src/worker/sending.mjs';
 import { buildMime, providerChain, brevo, resend } from '../src/worker/providers.mjs';
 
@@ -644,8 +644,8 @@ test('tag everyone matching a filter, optionally only the first N longest-standi
 });
 
 test('draft check: pasted approved text becomes an issue with QA, a file to download and an exact email preview; nothing is published', async () => {
-  const env = await makeEnv(), c = client(env);
-  const text = ['# Week of November 29–December 6, 2026', '> A one-line summary for the preview.', '', 'An opening paragraph that frames the week in one go.', '',
+  const env = await makeEnv(), c = client(env), nextNo = (await loadIssues()).length + 1;
+  const text = ['# Week of December 6–13, 2099', '> A one-line summary for the preview.', '', 'An opening paragraph that frames the week in one go.', '',
     '## The Biggest Developments', '', '### A Story Headline', '', 'A body paragraph with **bold words** and [a link](https://example.com/story).', '',
     '## Worth Knowing Briefly', '', 'A brief item.', '', '## Patterns Worth Watching', '', 'A pattern.', '', '## Why This Week Matters', '',
     '**If you are a student,** a takeaway.', '', 'That’s the week. See you next Monday.', '', '— Prompted'].join('\n');
@@ -653,22 +653,22 @@ test('draft check: pasted approved text becomes an issue with QA, a file to down
   await c.login();
   assert.equal((await c.get('/api/admin/issues/draft/email')).status, 404);
   const d = (await c.post('/api/admin/issues/draft', { text })).data;
-  assert.deepEqual([d.issue.number, d.issue.slug, d.filename, d.already_published], [35, 'week-of-november-29-december-6-2026', '035-week-of-november-29-december-6-2026.json', false]);
+  assert.deepEqual([d.issue.number, d.issue.slug, d.filename, d.already_published], [nextNo, 'week-of-december-6-13-2099', `${String(nextNo).padStart(3, '0')}-week-of-december-6-13-2099.json`, false]);
   assert.equal(d.qa.ok, true, JSON.stringify(d.qa.findings));
-  assert.equal(d.subject, 'Prompted | Your Weekly AI Brief | Week of November 29–December 6');
+  assert.equal(d.subject, 'Prompted | Your Weekly AI Brief | Week of December 6–13');
   assert.equal(d.issue.blocks.find((b) => b.role === 'closing').children[0].text, 'That’s the week. See you next Monday.');
   assert.match(d.issue.source.content_sha256, /^[a-f0-9]{64}$/);
   const email = String((await c.get('/api/admin/issues/draft/email')).data);
-  assert.ok(email.includes('Week of November 29–December 6') && email.includes('A Story Headline') && email.includes('https://example.com/story'));
+  assert.ok(email.includes('Week of December 6–13') && email.includes('A Story Headline') && email.includes('https://example.com/story'));
   // a draft with house-format problems is reported, not rejected
   const bad = (await c.post('/api/admin/issues/draft', { text: text.replace('That’s the week. See you next Monday.', 'See you next week!').replace('## Worth Knowing Briefly\n\nA brief item.\n\n', '') })).data;
   assert.equal(bad.qa.ok, false);
   assert.ok(bad.qa.findings.some((f) => f.code === 'closing') && bad.qa.findings.some((f) => f.code === 'sections-missing'));
   assert.equal((await c.post('/api/admin/issues/draft', { text: 'no title line' })).status, 400);
   // an existing week is flagged; the published list is untouched
-  const dup = (await c.post('/api/admin/issues/draft', { text: text.replace('November 29–December 6, 2026', 'November 1–8, 2026') })).data;
+  const dup = (await c.post('/api/admin/issues/draft', { text: text.replace('December 6–13, 2099', 'November 1–8, 2026') })).data;
   assert.equal(dup.already_published, true);
-  assert.equal((await c.get('/api/admin/issues')).data.issues.length, 34);
+  assert.equal((await c.get('/api/admin/issues')).data.issues.length, nextNo - 1);
 });
 
 test('www is redirected to the bare domain; the Gmail sign-in returns to the address in use', async () => {
@@ -1355,14 +1355,14 @@ test('an issue loaded before its send time stays hidden until then; full-text da
   const { importIssueText } = await import('../src/lib/import-text.mjs');
   const { readFile } = await import('node:fs/promises');
   const dir = mkdtempSync(join(tmpdir(), 'embargo-'));
-  const next = importIssueText('# Week of December 6–13, 2099\n> A future week used only by this test.\n\nAn opening paragraph about zebrafinch telemetry.\n\n## The Biggest Developments\n\n### A Story\n\nBody text with **one anchor** here.\n\n## Worth Knowing Briefly\n\nA brief item.\n\n## Patterns Worth Watching\n\nA pattern.\n\n## Why This Week Matters\n\n**If you are a student,** a lens.\n\nThat’s the week. See you next Monday.\n\n— Prompted\n', { number: 35 });
+  const next = importIssueText('# Week of December 6–13, 2099\n> A future week used only by this test.\n\nAn opening paragraph about zebrafinch telemetry.\n\n## The Biggest Developments\n\n### A Story\n\nBody text with **one anchor** here.\n\n## Worth Knowing Briefly\n\nA brief item.\n\n## Patterns Worth Watching\n\nA pattern.\n\n## Why This Week Matters\n\n**If you are a student,** a lens.\n\nThat’s the week. See you next Monday.\n\n— Prompted\n', { number: 99 });
   await build({ SITE_URL: 'https://preview.example', SITE_ENV: 'preview', DIST_DIR: dir, EXTRA_ISSUES: [next] });
   const ASSETS = { async fetch(req) { const p = new URL(typeof req === 'string' ? req : req.url).pathname;
     try { return new Response(await readFile(join(dir, p.endsWith('/') ? p + 'index.html' : p))); } catch { return new Response('not found', { status: 404 }); } } };
   const env = await makeEnv({ ASSETS });
   const get = async (u) => { const r = await worker.fetch(new Request('https://preview.example' + u), env); return { status: r.status, text: await r.text() }; };
   const prev = 'week-of-november-22-29-2026';
-  assert.deepEqual((await embargoed(env)).slugs, [next.slug]);
+  assert.ok((await embargoed(env)).slugs.includes(next.slug));
   assert.equal((await get(`/issues/${next.slug}/`)).status, 404, 'the new issue page waits for its send time');
   assert.equal((await get(`/api/reader/rest/${next.slug}`)).status, 404);
   for (const u of ['/', '/issues/', '/feed.xml', '/sitemap.xml', '/data/issues.json', '/subscribe/', `/issues/${prev}/`]) {
@@ -1375,6 +1375,6 @@ test('an issue loaded before its send time stays hidden until then; full-text da
   const { loadIssue } = await import('../src/worker/core.mjs');
   assert.equal((await loadIssue(env, next.slug)).slug, next.slug);
   // After the send time the normal pages (which already include it) are served.
-  assert.deepEqual((await embargoed(env, Date.parse('2100-01-01'))).slugs, []);
+  assert.ok(!(await embargoed(env, Date.parse('2100-01-01'))).slugs.includes(next.slug));
   assert.ok((await readFile(join(dir, 'index.html'), 'utf8')).includes(next.slug), 'the after-send home page lists the new issue');
 });

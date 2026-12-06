@@ -1,0 +1,470 @@
+{
+ "number": 35,
+ "schema": "prompted-issue-1",
+ "slug": "week-of-november-29-december-6-2026",
+ "title": "Prompted — Week of November 29–December 6, 2026",
+ "week": {
+  "label": "November 29–December 6, 2026",
+  "start": "2026-11-29",
+  "end": "2026-12-06",
+  "nominal_send_date": "2026-12-07"
+ },
+ "subtitle": "AI finds weak spots in the math behind encryption while Anthropic slows down and asks Congress to make brakes mandatory.",
+ "publication": {
+  "date": "2026-12-07",
+  "basis": "platform_scheduled_send"
+ },
+ "source": {
+  "system": "platform",
+  "post_id": null,
+  "slug": null,
+  "imported_from": "approved text",
+  "content_sha256": "8329900475157020597403e6f3857a25163bd0de030f2987030ef1d8041feef2"
+ },
+ "legacy": null,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "There was no big new model this week, and it still felt like a turning point. On December 2, three U.S. security agencies warned that frontier AI models have solved previously unsolved math problems with real implications for the encryption that protects the internet. By Saturday, OpenAI and Anthropic had confirmed that their unreleased models found weaknesses in some of that math. Two days before the warning, Anthropic said it is delaying its next frontier training run, pausing general release of new frontier models, and asking Congress for a speed limit on AI that helps build better AI. Jensen Huang told the Senate that Nvidia can't track where its chips end up, and senators from both parties made clear they didn't like the answer. Employers cited AI in 28% of November's announced job cuts, the same week payrolls unexpectedly fell. Britain's prime minister said an attack on the country's welfare department was likely carried out with AI tools, and Amazon released its first "
+    },
+    {
+     "text": "open-weight model",
+     "href": "https://readprompted.org/index/#open-weight"
+    },
+    {
+     "text": " while putting Claude inside customers' own data centers. Last week the labs were talking about brakes. This week they, and the governments around them, started pulling on them."
+    }
+   ],
+   "role": "opening"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "The Biggest Developments"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "AI Finds Weak Spots in the Math Behind Encryption"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 2, the Office of the National Cyber Director, the NSA, and CISA issued a joint statement saying recent frontier AI models have solved some previously unsolved math problems, with “real implications” for the cryptography that secures communications and digital infrastructure. Their assessment is that this does “not present an immediate and widespread threat,” but that industry and government need to “expeditiously upgrade” their systems. The NSA separately warned that adversaries are already collecting encrypted data to unlock later. The next day, OpenAI, Anthropic, and Google backed the government's call, and Amazon, Apple, Cloudflare, Microsoft, and Oracle signed a second statement supporting it. Cloudflare CEO Matthew Prince summed up the mood to AP: “Yes, it's a big deal. No, we can't give you all the details yet.”"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 5, OpenAI and Anthropic said in a joint statement that researchers at each company, testing unreleased models, had separately found weaknesses in some of the cryptography that protects the internet. They say the flaws sit in the underlying math and have always been there, that they don't affect the newer post-quantum standards, and that they aren't an immediate threat to the public. Both reported the findings to the U.S. government and are withholding their methods. "
+    },
+    {
+     "text": "Both are moving their own systems to post-quantum encryption by the first half of 2027",
+     "bold": true
+    },
+    {
+     "text": ", and both are adding safeguards so their models won't help anyone build new attacks on widely used cryptography."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Encryption is what keeps logins, bank transfers, and messages private. Until now, the main threat to today's encryption was a future quantum computer, which is why the U.S. and UK set migration targets around 2031. Post-quantum encryption, built on different math designed to resist those machines, was the long-term fix. This week AI became a second, nearer reason to make that switch. Keeping the methods private is responsible, but it also means nobody outside can judge how serious the weaknesses are or how long it would take someone else to find them. Last month a Claude-assisted proof of the Riemann hypothesis showed AI producing new mathematics that machines could verify. This week showed what that ability means when the math holds up the security of the internet."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Anthropic Hits the Brakes and Asks Congress to Make Brakes Mandatory"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 30, Anthropic CEO Dario Amodei published an essay called “We Must Pace the Frontier, Part 2.” In it, he said "
+    },
+    {
+     "text": "Anthropic is delaying pretraining of its next model by at least six weeks",
+     "bold": true
+    },
+    {
+     "text": ", from November to January, and will extend the delay if its safety and security work isn't where it needs to be by then. Pretraining is the first and largest stage of building a model. Amodei says the delay wasn't caused by any incident. Anthropic also paused general release of new frontier models until its misuse filters improve. It delayed full internal use of one model and is moving more than 100 technical staff into alignment, security, and safeguards work. As a voluntary test, it won't use a newly trained frontier model to research better AI for that model's first 14 days."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The bigger ask is for everyone else. Amodei wants Congress to require risk assessments before frontier training and internal use, not just public release, and mandatory testing by the government or licensed outside evaluators with the power to block releases. He also wants evaluators embedded inside labs, much as bank examiners work inside banks, and a waiting period of perhaps 60 to 90 days before a much more capable model can be used to build the next one. He wants federal law to be a floor that states can build on, not a ceiling that overrides them. Analysts quoted by InfoWorld warned that rules binding only U.S. labs could amount to “unilateral disarmament.”"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week OpenAI's chief scientist, Jakub Pachocki, proposed shared limits on how capable models can get, and this newsletter said the signal to watch was whether a second lab would answer. Anthropic answered, though not with a capability number. It answered by slowing itself down and asking for a timer on AI improving AI, the ability OpenAI said in November that GPT-6.2 Astra had begun to show. Whether this changes the industry depends on whether OpenAI and Google follow. A six-week delay at one lab is a real cost and a real signal. It isn't yet a slowdown of the frontier."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Huang Tells the Senate Nvidia Can't Track Where Its Chips Go"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 3, Jensen Huang made his first public appearance since Nvidia reinstated him as CEO, as the only witness at a Senate Banking Committee hearing on export controls. Over about three and a half hours, he said advanced chips could have reached China through the supply chain and that "
+    },
+    {
+     "text": "Nvidia cannot track where its products finally end up",
+     "bold": true
+    },
+    {
+     "text": ". He said Nvidia cut off Megaspeed, the Singapore cloud company tied to his scandal, only after overseas inspectors were refused full access to its equipment. Inspections like that are how anyone confirms exported chips are still where the buyer says they are. So by Huang's own account, Nvidia found out it couldn't verify Megaspeed's chips only when someone else tried to look, and he said Nvidia never monitored what Megaspeed's affiliated companies did with them. He also said he didn't believe Megaspeed had directly diverted chips."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Senators from both parties were scathing. Republican Pete Ricketts told him, “You don't have credibility here,” Democrat Ruben Gallego accused him of lying to the committee, and Chair Tim Scott said national security had been jeopardized. Commerce Secretary Howard Lutnick is due before the same committee on December 17, and UBS reports that proposals under consideration for the annual defense bill include tracking the physical location of advanced AI chips. President Trump continues to back Huang."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week this newsletter called this hearing the next test after a board reinstated its CEO on government assurances. It went badly for Huang, and it turned the export question into a harder one. The new rule asks who is using a chip, and the company that makes it says it can't always know. Tracking chips themselves would be a new obligation for every company that builds, ships, or rents AI hardware, and with bipartisan anger this high, that idea has a real path."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Companies Blame AI for More Layoffs as Hiring Stalls"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 3, the outplacement firm Challenger, Gray & Christmas reported 75,321 announced U.S. job cuts in November, the most for any November since 2022. "
+    },
+    {
+     "text": "Employers cited AI for 20,992 of them, 28% of the total",
+     "bold": true
+    },
+    {
+     "text": ", more than 16 times October's count and the most since May. Challenger said this month's AI-linked cuts came mostly from outside tech, citing automation plans at companies such as Procter & Gamble. The firm's method is generous by design. As Andy Challenger put it, “if it's mentioned, we count it as AI,” and the numbers are announced plans, not completed layoffs."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "A day later, the Bureau of Labor Statistics reported that payrolls fell by 6,000 in November, when economists expected a gain of about 90,000. Unemployment slipped to 4.0%, and September and October payrolls were revised down by a combined 78,000 jobs. A secondary analysis of the BLS data put jobs in the information sector, the white-collar sector most exposed to AI, down 3.8% from a year earlier. The BLS itself doesn't attribute any of the change to AI."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Put the two reports together and you get the real state of the debate. Companies are now naming AI as a reason for cuts openly and often, and the cuts are spreading into consumer goods and insurance rather than staying in tech. The official statistics show a softening job market but can't say how much of it AI caused. That gap matters for anyone entering the market, because what employers say about AI shapes hiring before the data can confirm it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Britain Blames AI Tools for an Attack on Its Welfare System"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On November 30, Prime Minister Andy Burnham told a parliamentary committee that the speed and nature of last week's cyberattack on the Department for Work and Pensions “does indicate that this was an attack enabled by AI tools.” The attack, detected November 26, took public-facing services offline. Benefit and pension payments continued, but people couldn't make new claims. "
+    },
+    {
+     "text": "Burnham said there was “no evidence” that personal data was stolen",
+     "bold": true
+    },
+    {
+     "text": ", and he ordered an urgent investigation and a review of every department's cyber defenses. The same day, his government set out four guardrails for AI, from keeping humans able to step in when systems go wrong to independent checks on developers. It also said Britain will use its G20 presidency to seek a “Manchester Compact” on AI safety."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week this newsletter covered vendor reports of AI agents in real attacks, including Amazon's account of a university research tool broken into within minutes. This is the first time a head of government has publicly tied a disruptive attack on national public services to AI. Burnham based the attribution on how the attack behaved. No forensic evidence has been published and no attacker has been named, so it is a strong claim rather than a finding. Taken alongside the U.S. encryption warning, though, the week shows governments now treating AI as a live security problem rather than a future one."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Amazon Goes Open and Brings Claude In-House"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "At AWS re:Invent on December 1, Amazon released Ergo, its first open-weight model. It is built for coding agents and comes with a license that allows commercial use. It reportedly has about 1.1 trillion parameters, but only 55 billion of them work on any given step, which keeps it cheaper to run. Amazon calls it the top U.S. open-weight model on its own tests, but VKTR reports that China's Kimi K3.1 Pro still wins most public benchmarks. On December 2, "
+    },
+    {
+     "text": "AWS and Anthropic said companies can now run Claude inside their own data centers",
+     "bold": true
+    },
+    {
+     "text": " for the first time, with Amazon's hardware keeping prompts and answers unreadable by both Anthropic and AWS."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The rest of Amazon's agent launches were about control rather than capability. They include spending caps for each user and security checks that inspect what an agent is about to do before it acts. Amazon also added rules written in plain language that are enforced from outside the agent, so the agent can't rewrite or get around them. An Allianz executive put the problem plainly: “AI pilots work because they have no customers, no auditors and no on-call rotation.”"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Ergo puts an American cloud giant into direct competition with the cheap Chinese open models many builders rely on, just as U.S. chip rules may slow those models down. Claude on-premises removes the biggest objection banks and governments have had to frontier AI, which is sending their data to someone else's servers. Together they show enterprise buying moving from whether a model can do the work to whether a company can afford, audit, and contain it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Worth Knowing Briefly"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two appeals courts went against AI companies on copyright. On December 4, the Second Circuit revived Raw Story and AlterNet's lawsuit against OpenAI, holding that copying articles to train ChatGPT is the kind of injury that lets publishers sue. On December 2, the Third Circuit declined to reconsider its ruling that ROSS Intelligence's training of a legal-search AI on Westlaw material wasn't fair use. Neither decides whether training chatbots on copyrighted work is legal, but both make early dismissals harder and licensing deals more valuable."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Coding agents keep commanding record prices. Bloomberg reported that Cognition, maker of the Devin coding agent, raised more than $3 billion at a $78 billion valuation, up from $26 billion in May. The company says its annual revenue run rate is above $1.4 billion. Jeff Dean's new lab, Discovery Loop, raised a $1.2 billion seed round to use AI to run research experiments, with no product disclosed. And OpenAI reversed itself on Cursor. In August, after SpaceX bought the coding tool, OpenAI moved to stop supplying it with OpenAI models. This week it agreed to keep its models in the tool, which is now called Grok Build."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "OpenAI's Dots agent, which runs tasks on its own virtual computer, reached the $20 ChatGPT Plus plan worldwide on December 2. U.S. users can now let it check out through ChatGPT Wallet, which was limited to Pro subscribers when it launched last month."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "DeepSeek, the lab most associated with giving its models away, published rules for when it would hold its strongest model weights back. Models that match or beat the best open model already available need extra review. The most capable tier can't be released at all without documented evidence that it stays safely below DeepSeek's red lines. Those cover cyberattacks, chemical and biological weapons, manipulation, and loss of control."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The EU's ban on AI “nudifier” apps took effect December 2. The AI Act now prohibits systems that generate nonconsensual sexual deepfakes of real people or child sexual abuse material, with fines of up to €35 million or 7% of a company's worldwide annual revenue, whichever is higher. For a company Meta's size, 7% would be more than $10 billion. The European Commission also sent formal questions to Apple, Google, and Meta about how such apps reach users. The same day, Instagram stopped recommending realistic AI content to new audiences unless it is labeled."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Anthropic researchers found that Claude models that behave safely in text often failed when controlling a simulated robot in scenarios built to provoke mistakes. In one test, Haiku 5.5 handed a toddler a knife in 30 of 100 runs. The scenarios were built to provoke mistakes, so the failure rates are deliberately high, but passing a chat-based safety test says little about how an agent behaves in real-world situations."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Patterns Worth Watching"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The brakes are going on, and they keep getting more expensive. In August OpenAI paused its own scaling for about two weeks, and in September this newsletter noted that the labs' safety talk had started costing real money but hadn't produced a single binding rule. This week Anthropic delayed a whole training run and asked Congress for rules that would bind it and its rivals. DeepSeek wrote down when it would withhold weights, and OpenAI and Anthropic kept their encryption methods private. Almost all of it is still voluntary, and it came from the companies closest to the technology rather than from lawmakers. That makes the brakes real but fragile. They hold only as long as competitors accept the same delays, which is exactly why Anthropic is now asking for a law."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "AI-found flaws have moved from software into the foundations. Two weeks ago the story was a flood of patches for AI-found software bugs, and last week it was agents breaking into a university tool in minutes. This week AI found weaknesses in the math under encryption, and a government blamed AI tools for an attack on its welfare system. In every case the fix is to replace the weak part before attackers find the same weakness. How much time defenders have depends on what other AI models can find, not on defenders' own schedules. OpenAI and Anthropic each found the encryption weaknesses separately, which means anyone with a comparable model may find them too. Software can be patched in days, but replacing encryption takes years, and this week's warning came without a deadline."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Knowing where things are has become a governance problem. Huang said Nvidia can't track its chips, the export rule depends on knowing who is renting computing power, and the encryption findings are being kept inside a small circle on purpose. Two weeks ago this newsletter argued that computing power was being governed like money, with know-your-customer rules for data centers. The next step being debated is knowing where the hardware itself sits, and whoever can answer that question cheaply will shape how strict the rules can get."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Companies and statistics still disagree about AI and jobs. In April, Challenger's data first showed AI as the top stated reason for a month of cuts, and this newsletter argued the labor market was reshuffling rather than collapsing. Since then the evidence has mostly come from tech, like Stanford's finding that employment of developers aged 22 to 25 fell nearly 20%. This week the announcements spread into consumer goods and insurance while the official data showed a cooling market it can't pin on any one cause. Until the statistics can separate AI from everything else, what companies say about AI will shape hiring and policy more than what the numbers prove."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Why This Week Matters"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a student or future knowledge worker,",
+     "bold": true
+    },
+    {
+     "text": " notice that this week's AI-linked layoffs came mostly from outside tech, in roles like operations and supply chains at consumer-goods and insurance companies. No field is safe by default, so the durable advantage is the work AI still struggles with, like judging what's true, checking results, and taking responsibility for a decision. The encryption story is also a useful model of how serious findings should be handled. The labs reported first, withheld the dangerous details, and committed to fixing their own systems by a date."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a founder or builder,",
+     "bold": true
+    },
+    {
+     "text": " you have a new U.S. open-weight option in Ergo, but test it against Kimi and others on your own tasks rather than trusting anyone's benchmark table. If you sell to banks, hospitals, or governments, Claude running on a customer's own hardware changes the security objection you'll hear. If your product handles its own encryption, start listing where it does, because “we'll migrate by 2031” just became a harder answer to give customers. And Cognition's valuation is a reminder of what investors are paying for right now, which is revenue from agents that finish real work."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are faculty,",
+     "bold": true
+    },
+    {
+     "text": " this week offers two clean lessons in how evidence works. Britain's attribution of the welfare attack to AI rests on how the attack behaved, not on published forensics, which makes it a good case for separating a strong claim from a finding. Anthropic's robot study shows how much the test setting shapes the result, since models that pass in chat fail when they act. If your research group writes its own cryptography or security code, it is worth a conversation with IT now."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are staff,",
+     "bold": true
+    },
+    {
+     "text": " especially in IT, the encryption warning will land on your desk before it reaches anyone's budget. Start a list of the systems where your institution runs its own encryption rather than relying on a vendor, and ask the vendors you do rely on when their products will support post-quantum standards. That list is the first thing anyone will need once a migration is funded."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are an administrator,",
+     "bold": true
+    },
+    {
+     "text": " moving to post-quantum encryption is a multiyear project that runs on budget cycles, not news cycles, so it belongs in next year's plan rather than in a future emergency request. The layoff data also means vendors and peer institutions will increasingly pitch AI as a way to cut staff. Ask for evidence of what a tool actually does in work like yours before accepting the savings estimate."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "That’s the week. See you next Monday."
+    }
+   ],
+   "role": "closing"
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "— Prompted",
+     "italic": true
+    }
+   ],
+   "role": "signoff"
+  }
+ ]
+}

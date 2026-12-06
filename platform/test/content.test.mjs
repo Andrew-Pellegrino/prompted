@@ -36,10 +36,11 @@ test('Monday 8:45 a.m. Eastern is DST-correct', () => {
   assert.equal(nextSendSlot(new Date('2026-11-16T13:45:00Z')).utc, '2026-11-23T13:45:00.000Z'); // strictly after
 });
 
-test('all 34 migrated issues are valid, ordered, unique and unchanged since extraction', () => {
-  assert.equal(issues.length, 34);
-  assert.equal(new Set(issues.map((i) => i.slug)).size, 34);
-  assert.equal(new Set(issues.map((i) => i.source.post_id)).size, 34);
+test('all 34 migrated issues are valid, ordered, unique and unchanged since extraction; later issues follow on', () => {
+  const migrated = issues.filter((i) => i.source.system === 'beehiiv');
+  assert.equal(migrated.length, 34);
+  assert.equal(new Set(issues.map((i) => i.slug)).size, issues.length);
+  assert.equal(new Set(migrated.map((i) => i.source.post_id)).size, 34);
   for (const [n, i] of issues.entries()) {
     validateIssue(i);
     assert.equal(i.number, n + 1);
@@ -122,7 +123,7 @@ test('build output: pages, redirects, preview is not indexable, no private data'
   assert.ok((await d('issues/week-of-november-1-8-2026/index.html')).includes('AI ran into limits this week'));
   assert.ok((await d('p/prompted-9d9f892956451611/index.html')).includes('/issues/week-of-october-25-november-1-2026/'));
   assert.ok((await d('s/founders/index.html')).includes('utm_source=founders&amp;utm_medium=partner&amp;utm_campaign=founders_2026'));
-  assert.equal(Object.keys(JSON.parse(await d('data/search.json'))).length, 34);
+  assert.equal(Object.keys(JSON.parse(await d('data/search.json'))).length, issues.length);
   const prod = await build({ SITE_URL: 'https://prompted.example', SITE_ENV: 'production' });
   assert.equal(prod.site.env, 'production');
   assert.ok(!(await d('index.html')).includes('noindex'));
