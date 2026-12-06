@@ -24,14 +24,14 @@ migrations_dir = "migrations"
 crons = ["* * * * *"] # advances scheduled sends in small chunks; idle runs do almost nothing
 
 [vars]
-SITE_ENV = "preview"            # "production" only after an approved cutover
+SITE_ENV = "production"            # "production" only after an approved cutover
 # Before cutover: signups go to beehiiv (one list), and the public site can be opened to search engines
 # without lifting any sending fence. Both are ignored once SITE_ENV is "production".
 SIGNUP_URL = "https://readprompted.beehiiv.com/subscribe"
 SITE_PUBLIC = "true"             # "true" opens the website to search engines and removes the preview banner
-READER_GATE = ""                 # "on" at cutover: issue pages carry only the opening; subscribers sign in with an emailed link to read the rest
+READER_GATE = "on"                 # "on" at cutover: issue pages carry only the opening; subscribers sign in with an emailed link to read the rest
 SITE_URL = "https://readprompted.org"
-SEND_MODE = "dryrun"            # "live" sends real email; in preview only to TEST_RECIPIENTS
+SEND_MODE = "live"              # "live" sends real email; in preview only to TEST_RECIPIENTS
 DOUBLE_OPT_IN = "true"
 # Order of preference. A provider is skipped until its credentials are stored as secrets.
 EMAIL_PROVIDERS = "ses,brevo"
@@ -44,15 +44,15 @@ SES_CONFIGURATION_SET = "prompted-newsletter"
 SES_BULK = "on"
 # Test sends may use SES while the account is still in Amazon's sandbox (only verified recipients and the
 # mailbox simulator are reachable there). The audience is unaffected: see AUDIENCE_SENDING.
-SES_USE_IN_SANDBOX = "true"
+SES_USE_IN_SANDBOX = ""
 # Hard lock for the real audience. Anything but "enabled" forces issue sends to the dry-run adapter,
 # whatever SEND_MODE says. Set to "enabled" only at an approved cutover.
-AUDIENCE_SENDING = ""
+AUDIENCE_SENDING = "enabled"
 # One address on our own domain whose mail Cloudflare Email Routing hands to this Worker, so the platform can
 # read how a real receiving server judged our own test emails (SPF, DKIM, DMARC). Headers only.
 INBOUND_CHECK_ADDRESS = "seed-check@readprompted.org"
 # Rehearsals on the staging ledger: the dry-run adapter paces itself like SES bulk at this rate.
-DRYRUN_BULK = "on"
+DRYRUN_BULK = ""
 DRYRUN_RATE = "14"
 FROM_NAME = "Prompted"
 # The address issues are sent from once Brevo is connected. Mail sent to it is forwarded to the owner.

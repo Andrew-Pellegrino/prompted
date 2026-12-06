@@ -67,8 +67,11 @@ npm run dev            # local Worker + local D1 (needs a .dev.vars file; see do
 
 The platform is served at **https://readprompted.org** (the owner's permanent domain; `www` redirects to
 it) and still at the original address https://prompted-platform-dev.readprompted.workers.dev. Same Worker
-(`prompted-platform-dev`), same D1 database (`prompted-dev`), cron every minute. It is still in preview
-mode: marked noindex, banner shown, sending in dry-run. Being on the domain is not a cutover.
+(`prompted-platform-dev`), same D1 database (`prompted-dev`), cron every minute. **It is in production since
+the cutover on December 6, 2026**: public, indexable, issue pages gated (`READER_GATE = "on"`), sending live
+to the real audience (`AUDIENCE_SENDING = "enabled"`). beehiiv no longer sends; it stays online as a frozen archive.
+Every deploy now reaches real readers: always build with `SITE_ENV=production`, run `npm test` first, and never
+deploy an issue file the owner has not approved.
 
 The owner's Cloudflare API token is a network secret for `api.cloudflare.com` in the cloud environment.
 The session never sees it: the proxy swaps it in. So run wrangler with any placeholder value:
@@ -78,7 +81,7 @@ export CLOUDFLARE_API_TOKEN=placeholder
 ```
 
 ```bash
-SITE_URL=https://readprompted.org SITE_ENV=preview npm run build && npx wrangler deploy
+SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run build && npx wrangler deploy
 ```
 
 - Cloudflare's static-assets upload does **not** work through that proxy (it needs a short-lived upload
@@ -147,7 +150,7 @@ docx is in that week's Drive folder. That single word starts this workflow (no r
 4. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
    Eastern. Remind the owner not to schedule the issue in beehiiv. That is the whole of Sunday.
 
-**Sunday December 6, 2026 only (the cutover):** the owner decided on December 4 that their final "approve"
+**Done on Sunday December 6, 2026 (the cutover, kept as a record):** the owner decided on December 4 that their final "approve"
 of the test email is also the go-ahead for the cutover, because they have exams on Monday morning. On that
 approval, in this order: confirm `GET /api/admin/cutover/readiness` is go and that this week's beehiiv issue is
 not scheduled (ask the owner if unsure); do the production deploy (`CUTOVER-RUNBOOK.md`, "Cutover", steps 1 and
