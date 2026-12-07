@@ -1378,3 +1378,27 @@ test('an issue loaded before its send time stays hidden until then; full-text da
   assert.ok(!(await embargoed(env, Date.parse('2100-01-01'))).slugs.includes(next.slug));
   assert.ok((await readFile(join(dir, 'index.html'), 'utf8')).includes(next.slug), 'the after-send home page lists the new issue');
 });
+
+test('a delivery report that arrives before the batch is recorded is kept, not overwritten with "sent"', async () => {
+  const env = await makeEnv({ SEND_MODE: 'live', AUDIENCE_SENDING: 'enabled', SITE_ENV: 'production', EMAIL_PROVIDERS: 'ses', SES_BULK: 'on', SES_CALL_SPACING_MS: '0', AWS_ACCESS_KEY_ID: 'AKID', AWS_SECRET_ACCESS_KEY: 's', FROM_EMAIL: 'brief@prompted.example', SES_CONFIGURATION_SET: 'prompted-newsletter', QUOTA_RESERVE: '0' });
+  env.DB.sqlite.prepare("INSERT INTO settings (key, value) VALUES ('ses_account', ?)").run(JSON.stringify({ production_access: true, sending_enabled: true, max_24h: 50000, max_rate: 14 }));
+  const c = await audience(env, 5);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const b = JSON.parse(init.body), to = b.BulkEmailEntries.map((e) => e.Destination.ToAddresses[0]);
+    // Amazon's Send and Delivery reports reach the hook while this request is still being answered
+    for (const e of to.slice(0, 3)) env.DB.sqlite.prepare("UPDATE send_recipients SET status = 'delivered', delivered_at = '2026-12-07T13:45:22Z' WHERE email_norm = ?").run(e);
+    env.DB.sqlite.prepare("UPDATE send_recipients SET status = 'bounced' WHERE email_norm = ?").run(to[3]);
+    return new Response(JSON.stringify({ BulkEmailEntryResults: to.map((t) => ({ Status: 'SUCCESS', MessageId: 'm-' + t })) }), { status: 200 });
+  };
+  try {
+    const send = await c.post('/api/admin/sends', { issue_slug: 'week-of-august-9-16-2026' });
+    await c.post(`/api/admin/sends/${send.data.id}/approve`);
+    await c.post(`/api/admin/sends/${send.data.id}/schedule`, {});
+    env.DB.sqlite.prepare("UPDATE sends SET scheduled_at = '2020-01-01T00:00:00Z'").run();
+    await tick(env);
+    const rows = many(env, 'SELECT status, provider_message_id, sent_at FROM send_recipients ORDER BY email_norm');
+    assert.deepEqual(rows.map((r) => r.status).sort(), ['bounced', 'delivered', 'delivered', 'delivered', 'sent']);
+    assert.ok(rows.every((r) => r.provider_message_id && r.sent_at), 'every row still records Amazon\'s message id and the send time');
+  } finally { globalThis.fetch = realFetch; }
+});

@@ -302,7 +302,7 @@ export async function processSend(env, send) {
       }
     }
     for (const part of chunks(okRows, 30)) {
-      stmts.push(stmt(db, `UPDATE send_recipients SET status = 'sent', sent_at = ?, last_error = NULL, provider_message_id = CASE email_norm ${part.map(() => 'WHEN ? THEN ?').join(' ')} END WHERE send_id = ? AND email_norm IN (${part.map(() => '?').join(',')})`,
+      stmts.push(stmt(db, `UPDATE send_recipients SET status = CASE WHEN status IN ('delivered','bounced','complained') THEN status ELSE 'sent' END, sent_at = COALESCE(sent_at, ?), last_error = CASE WHEN status IN ('delivered','bounced','complained') THEN last_error ELSE NULL END, provider_message_id = CASE email_norm ${part.map(() => 'WHEN ? THEN ?').join(' ')} END WHERE send_id = ? AND email_norm IN (${part.map(() => '?').join(',')})`,
         at, ...part.flatMap((x) => [x.email, x.id]), send.id, ...part.map((x) => x.email)));
     }
     for (const part of chunks(okRows, 24)) stmts.push(stmt(db, `INSERT INTO delivery_events (send_id, email_norm, type, provider, at) VALUES ${part.map(() => "(?, ?, 'sent', ?, ?)").join(',')}`, ...part.flatMap((x) => [send.id, x.email, provider.name, at])));

@@ -205,7 +205,7 @@ export async function applyDeliveryEvents(env, provider, events) {
     const reason = String(ev.reason || '').slice(0, 300) || null;
     await run(env.DB, 'INSERT INTO delivery_events (send_id, email_norm, type, provider, detail, at) VALUES (?, ?, ?, ?, ?, ?)', rec?.send_id ?? null, email, type, provider, reason, now());
     if (type === 'accepted' && ev.sendId) await run(env.DB, "UPDATE send_recipients SET status = 'sent', sent_at = COALESCE(sent_at, ?), provider_message_id = COALESCE(provider_message_id, ?), last_error = NULL WHERE send_id = ? AND email_norm = ? AND (status = 'sending' OR (status = 'failed' AND last_error LIKE 'unconfirmed%') OR (status = 'queued' AND last_error LIKE 'requeued%'))", now(), msgId || null, ev.sendId, email);
-    if (rec && type === 'delivered') await run(env.DB, "UPDATE send_recipients SET status = 'delivered', delivered_at = ? WHERE send_id = ? AND email_norm = ? AND status = 'sent'", now(), rec.send_id, email);
+    if (rec && type === 'delivered') await run(env.DB, "UPDATE send_recipients SET status = 'delivered', delivered_at = ? WHERE send_id = ? AND email_norm = ? AND status IN ('sending','sent')", now(), rec.send_id, email);
     if (rec && (type === 'held' || type === 'not_sent')) await run(env.DB, "UPDATE send_recipients SET status = 'failed', last_error = ? WHERE send_id = ? AND email_norm = ? AND status IN ('sent','delivered')", reason || 'not sent by the provider', rec.send_id, email);
     if (type === 'bounce_hard' || type === 'complaint' || type === 'unsubscribe') {
       const to = type === 'bounce_hard' ? 'bounced' : type === 'complaint' ? 'complained' : 'unsubscribed';
