@@ -142,22 +142,29 @@ SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run 
 On a Sunday, the owner saying "approved" means: the final draft is approved and its `FINAL DRAFT APPROVED`
 docx is in that week's Drive folder. That single word starts this workflow (no reminder task is used):
 
-1. **Subscriber check.** Read beehiiv for everyone who signed up since the last read plus everyone
+1. **Revision Harvest (mandatory, first, every week; since December 13, 2026).** Before anything else, write
+   that week's "Prompted Revision Harvest", exactly as "The Revision Harvest" in `docs/platform/WEEKLY-RUNBOOK.md`
+   describes: full methodology, saved in the weekly folder, verified by reading it back, with a visible
+   completion report. Exactly one Harvest per weekly folder: if one exists, update it in place. Never edit a
+   feedback document, draft, approved final or research pack. The owner does not have to ask for it. Its
+   guidance changes apply from the next issue, so they never hold up this week's send. Then tell the owner in
+   two or three lines what it found and changed, with its link, and carry on.
+2. **Subscriber check.** Read beehiiv for everyone who signed up since the last read plus everyone
    `inactive` or `pending`, merge into the private ledger, import (migration mode), run Compare and back up
    privately (`CUTOVER-RUNBOOK.md`, "T minus 1 day", step 2). Stop and tell the owner if anyone active here
    has opted out in beehiiv. People activated here on purpose that beehiiv still shows as pending are expected.
-2. **Index review (since December 13, 2026; replaces the Monday Index task, now disabled).** Count existing
+3. **Index review (since December 13, 2026; replaces the Monday Index task, now disabled).** Count existing
    terms in the approved issue and pick new candidates, exactly as "Publishing the weekly Index" below
    describes. If there are candidates, send the owner a short list (term, where it files, definition, plain
    English, why it matters, use count) and wait. Their decision reply is approval to publish the Index to `main`
    right away. With no candidates, publish the counts and carry on without asking.
-3. **Issue in.** "The Sunday recipe" in `docs/platform/WEEKLY-RUNBOOK.md`, steps 1 to 5: the approved docx,
+4. **Issue in.** "The Sunday recipe" in `docs/platform/WEEKLY-RUNBOOK.md`, steps 1 to 5: the approved docx,
    a subtitle you draft, Index links in the body for every real use of a live term (including the ones just
    approved), `docx-to-issue.mjs`, `new-issue`, tests, build and deploy. Build after the Index is on `main`.
    The issue stays hidden until Monday 8:45 a.m. Eastern.
-4. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
+5. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
    until it is right, then tell the owner it is ready and wait.
-5. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
+6. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
    Eastern, and set a one-off check-in for about 8:52 a.m. Monday that reviews the send. That is the whole of Sunday.
 
 **Done on Sunday December 6, 2026 (the cutover, kept as a record):** the owner decided on December 4 that their final "approve"

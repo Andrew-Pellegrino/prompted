@@ -13,6 +13,65 @@ deploy. Issues 32 and 33 were added this way on November 23.
 The build and QA read the Index from `origin/main` (`INDEX_SOURCE=main` in `npm run build` and `npm run qa`),
 not from this branch's older copy in `index/`, so Index links always match the live page.
 
+## The Revision Harvest (Sunday, first step after "approved"; since December 13, 2026)
+
+The owner transferred full responsibility for the weekly Revision Harvest to Claude on December 13, 2026.
+It is the first action after the owner's final "approved" (CLAUDE.md, "When the owner says approved", step 1),
+every week, without being asked. It is not a separate scheduled task: the Monday "Prompted Revision
+Harvest (weekly)" task is disabled and must stay disabled. The Harvest records why drafts needed correcting
+so the next first draft makes fewer of those mistakes, while protecting Prompted's voice. Its job is
+compounding editorial judgment, not a growing rulebook.
+
+Where things are (owner's Google Drive, read with the Drive and Docs connectors): weekly folders are
+`M-D-YY` folders inside "Weekly Issues" (`1j_F55ZjPNA8eSqxYc16RBh-HejQPgvZL`). The guidance owners are
+"Prompted Production Specification — Current" (format, readability, QA; Google Doc
+`1qsqPGPbSr6dI3edNAP34ghaysP3yhCyn9LEIW_Y0msQ`), "Prompted Project Context — Current.md" (stable editorial
+and workflow rules; a `.md` file the connector cannot edit) and the live "Prompted Weekly Newsletter
+Conversion Prompt" (`1cg9cNMdTMDyHZT4RnNcISAVu_QRNf3OJXMgNN2jWCQc`, which the Sunday pipeline reads).
+Nothing from these documents is copied into this repository.
+
+1. **Check first.** Confirm `FINAL DRAFT APPROVED` is in the weekly folder. Search the folder (and Drive by
+   title) for "Prompted Revision Harvest — [labeled week]". Exactly one Harvest per weekly folder: if one
+   exists, update it in place; never create a second. Also check that the three previous weeks each have a
+   Harvest, and backfill any gap in chronological order before this week's.
+2. **Record the baseline.** Note the Drive modification time of every feedback document, draft, final and
+   research pack in the folder. Never edit, rename, move or delete any of them. The canonical correction
+   record is the direct-child Google Doc "First draft feedback and corrections"; later rounds have their own
+   docs. If a correction record is blank or ambiguous, do not invent a lesson from it.
+3. **Compare every stage.** Download each meaningful draft (FIRST, SECOND, ... and FINAL) to the scratchpad,
+   extract the text and compare consecutive stages word by word. Every change must map to a logged change;
+   report any that does not. Count reader notes per round and the number of rounds. Logged implementation
+   items and reader notes are different units; do not add them together.
+4. **Read the history and the rules.** Read every earlier Harvest (at least the recent ones in full) and the
+   three guidance owners as they stand. Establish which guidance was in effect when this week's drafts were
+   written. Never classify a draft as violating guidance introduced later.
+5. **Classify each lesson** as exactly one of: issue-specific; reinforcement of existing guidance; candidate
+   to watch across weeks; genuinely durable new guidance; repeated execution failure of established guidance.
+   Each finding states this week's evidence (before and after), its history in earlier Harvests, its owner
+   document and section, the classification and the action.
+6. **Escalate, do not accumulate.** A first recurrence can stay reinforcement. If a failure recurs after a
+   Harvest already reinforced or changed the rule, diagnose why the guidance is not reaching the draft
+   (often a conflict between owner documents, a vague example, or a check that runs at the wrong moment) and
+   make the smallest surgical change to the owner document, the live prompt or the QA check. If it persists
+   after that, reassess the rule's wording for vagueness or conflict instead of stacking another rule.
+7. **Golden-goose test** for every promotion or change: does it fix real reader friction without flattening
+   voice, memorable phrasing, purposeful longer sentences, compressed synthesis, nuance or judgment? No
+   length caps, punctuation bans or mechanical split rules. List apparent lessons that should not become rules.
+8. **Change guidance surgically.** Edit the existing sentence in the owner document rather than adding a
+   parallel rule. Use `replaceAllText` on exact current text that occurs once. After saving, export the
+   document as text and confirm each new passage appears exactly once, the sentence it extends is still there
+   once, and nothing else changed. Project Context cannot be edited through the connector: write the proposed
+   wording under "Pending Project Context edits" in the Harvest for the owner. Never make a copy to get around it.
+9. **Write the Harvest** as a Google Doc titled "Prompted Revision Harvest — [labeled week]" in the weekly
+   folder, with: evidence and scope; guidance in effect; trend (notes and rounds against earlier weeks, as a
+   direction, not a score); golden-goose test; numbered findings; successful rescues; lessons not to promote;
+   classification summary; guidance changes with before and after and the reason, or exactly "No Current or
+   live Prompted guidance files changed this week."; pending Project Context edits; completion report;
+   self-verification.
+10. **Verify before reporting.** Read the saved Harvest back, confirm the folder holds exactly one Harvest,
+    and re-check the baseline modification times. Do not report success from folder inspection, a preliminary
+    analysis or an unsaved draft. Then tell the owner briefly what it found and changed, with the link.
+
 ## The Sunday recipe (from the approved Word draft; settled December 4, 2026)
 
 This is the short path a Claude session follows once the owner says the final draft is approved. It was
