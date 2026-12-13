@@ -137,6 +137,24 @@ SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run 
 - Cloudflare's management API rate-limits bursts (error 971, wait a few minutes). Do not fire many
   `wrangler d1 execute` calls in a row; read state through the dashboard's own `/api/admin/*` instead.
 
+## Keeping state across sessions (since December 13, 2026)
+
+Long sessions get their early history compressed into summaries, and summaries lose detail. So nothing
+important may live only in a conversation:
+
+- **One fresh session per Sunday.** The owner starts a new Claude Code session on this repository each Sunday
+  and says "approved" there. Do not carry a week's work in an old session.
+- **The repository is the memory.** At the start of any session, read `docs/platform/HANDOFF.md` "Current state"
+  before acting; trust it, this file and the live systems over anything remembered or summarised.
+- **Checkpoint durable facts as they happen**, not at the end: a new decision by the owner, a changed rule, a
+  scheduled task turned on or off, a document moved or replaced. Write it into the right file (this file for
+  standing rules, `WEEKLY-RUNBOOK.md` for procedure, `HANDOFF.md` "Current state" for where things stand),
+  commit to `platform-dev` and push, before moving on. Then a lost summary costs nothing.
+- **Before trusting a summary**, re-read what it points to (the file, the Drive document, the scheduled task)
+  instead of acting on the summary's wording.
+- `HANDOFF.md` "Current state" stays short (a screen or two), dated, and free of private data and per-issue
+  business metrics (no subscriber counts, no audience sizes). Older detail moves below it as history.
+
 ## When the owner says "approved" (Sundays)
 
 On a Sunday, the owner saying "approved" means: the final draft is approved and its `FINAL DRAFT APPROVED`
@@ -165,7 +183,9 @@ docx is in that week's Drive folder. That single word starts this workflow (no r
 5. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
    until it is right, then tell the owner it is ready and wait.
 6. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
-   Eastern, and set a one-off check-in for about 8:52 a.m. Monday that reviews the send. That is the whole of Sunday.
+   Eastern, and set a one-off check-in for about 8:52 a.m. Monday that reviews the send.
+7. **Checkpoint.** Rewrite the "Current state" section at the top of `docs/platform/HANDOFF.md` (see "Keeping
+   state across sessions" below), commit it to `platform-dev` and push. That is the whole of Sunday.
 
 **Done on Sunday December 6, 2026 (the cutover, kept as a record):** the owner decided on December 4 that their final "approve"
 of the test email is also the go-ahead for the cutover, because they have exams on Monday morning. On that

@@ -25,8 +25,9 @@ compounding editorial judgment, not a growing rulebook.
 Where things are (owner's Google Drive, read with the Drive and Docs connectors): weekly folders are
 `M-D-YY` folders inside "Weekly Issues" (`1j_F55ZjPNA8eSqxYc16RBh-HejQPgvZL`). The guidance owners are
 "Prompted Production Specification — Current" (format, readability, QA; Google Doc
-`1qsqPGPbSr6dI3edNAP34ghaysP3yhCyn9LEIW_Y0msQ`), "Prompted Project Context — Current.md" (stable editorial
-and workflow rules; a `.md` file the connector cannot edit) and the live "Prompted Weekly Newsletter
+`1qsqPGPbSr6dI3edNAP34ghaysP3yhCyn9LEIW_Y0msQ`), "Prompted Project Context — Current" (stable editorial
+and workflow rules; Google Doc `1CdjvkTssXq3x_Jai_XhZcp1tBd6C6E9sFMKHkBGxWsw` since December 13, 2026; the older
+`.md` file of the same name is superseded history and is never edited or used) and the live "Prompted Weekly Newsletter
 Conversion Prompt" (`1cg9cNMdTMDyHZT4RnNcISAVu_QRNf3OJXMgNN2jWCQc`, which the Sunday pipeline reads).
 Nothing from these documents is copied into this repository.
 
@@ -60,13 +61,13 @@ Nothing from these documents is copied into this repository.
 8. **Change guidance surgically.** Edit the existing sentence in the owner document rather than adding a
    parallel rule. Use `replaceAllText` on exact current text that occurs once. After saving, export the
    document as text and confirm each new passage appears exactly once, the sentence it extends is still there
-   once, and nothing else changed. Project Context cannot be edited through the connector: write the proposed
-   wording under "Pending Project Context edits" in the Harvest for the owner. Never make a copy to get around it.
+   once, and nothing else changed. Project Context is a Google Doc since December 13, 2026 and is edited the same
+   way; the "Pending Project Context edits" section of the Harvest is now only for changes the owner must decide.
 9. **Write the Harvest** as a Google Doc titled "Prompted Revision Harvest — [labeled week]" in the weekly
    folder, with: evidence and scope; guidance in effect; trend (notes and rounds against earlier weeks, as a
    direction, not a score); golden-goose test; numbered findings; successful rescues; lessons not to promote;
    classification summary; guidance changes with before and after and the reason, or exactly "No Current or
-   live Prompted guidance files changed this week."; pending Project Context edits; completion report;
+   live Prompted guidance files changed this week."; pending Project Context edits (or "None."); completion report;
    self-verification.
 10. **Verify before reporting.** Read the saved Harvest back, confirm the folder holds exactly one Harvest,
     and re-check the baseline modification times. Do not report success from folder inspection, a preliminary
