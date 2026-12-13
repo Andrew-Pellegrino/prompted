@@ -89,6 +89,10 @@ SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run 
   script. Do not try to route around the proxy with a relay; that was blocked once and should stay blocked.
 - The packaged script is about 0.8 MB gzipped against a 3 MB free limit. `npm run build` fails loudly near
   the limit. At that point deploy with real static assets from a machine with a direct `wrangler login`.
+- The dashboard password is in the owner's private Google Doc "Prompted dashboard password (private)"
+  (personal Drive, read it with the `mcp__Google_Drive__*` tools). Sign in with POST `/api/admin/login`
+  and an `Origin: https://readprompted.org` header. Keep it in the scratchpad only; never write it into the repo,
+  logs or chat. Replaced December 13, 2026, after a session lost its copy.
 - Personal details and credentials are Worker secrets, never in `wrangler.toml`: `ADMIN_PASSWORD_HASH`,
   `SESSION_SECRET`, `WEBHOOK_SECRET`, `POSTAL_ADDRESS` (the owner's approved address, set November 12;
   never write it into the repository), `TEST_RECIPIENTS` (the owner's authorised inboxes), `GMAIL_CLIENT_ID`,
