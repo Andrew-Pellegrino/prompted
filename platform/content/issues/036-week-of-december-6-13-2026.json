@@ -27,7 +27,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "OpenAI shipped a new flagship this week largely to make up for the last one. GPT-6.3 Astra arrived on December 11, less than a month after GPT-6.2 Astra let users down, and what outside testers mostly found was near-top performance at a much lower price. A day later OpenAI posted a dozen manuscripts claiming proofs of some of the hardest problems in mathematics, five days after an Anthropic mathematician announced eight results of his own, and the checking has barely started. Nvidia filed its quarterly report late and disclosed that the SEC, the Justice Department and the Commerce Department are investigating it, along with failures in its own internal controls. Microsoft asked Congress for the power to stop a dangerous model before release, and California told its agencies to plan for shutting one down. Security firms told Axios that AI-assisted hacking is already far more common than the public record shows. Broadcom's "
+     "text": "OpenAI shipped a new flagship this week largely to make up for the last one. GPT-6.3 Astra arrived on December 11, less than a month after GPT-6.2 Astra let users down, and what outside testers mostly found was near-top performance at a much lower price. A day later OpenAI posted a dozen manuscripts claiming proofs of some of the hardest problems in mathematics, five days after an Anthropic mathematician announced eight results of his own, and the checking has barely started. Nvidia filed its quarterly report late and disclosed that the SEC, the Justice Department and the Commerce Department are investigating it, along with failures in its own internal controls. Microsoft asked Congress for the power to stop a dangerous model before release, and California told its agencies to plan for shutting one down. Security firms told Axios that "
+    },
+    {
+     "text": "AI-assisted hacking",
+     "href": "https://readprompted.org/index/#ai-assisted-cyberattack"
+    },
+    {
+     "text": " is already far more common than the public record shows. Broadcom's "
     },
     {
      "text": "AI chip",
@@ -97,7 +104,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "The most interesting addition is Persistent mode in Codex and the API. It goes past the top “Max” effort setting and lets the model keep working on a single task for hours, sometimes more than a day. OpenAI reports big gains from it on hard math and coding problems, but those are its own tests. Artificial Analysis, which runs the same tests on every major model, found that Persistent mode cost about three times as much as Max and helped on coding but not on science. It also stopped each of its test runs at that test's normal time limit, so nobody outside OpenAI has measured a full day-long run yet."
+     "text": "The most interesting addition is Persistent mode in Codex and the API. It goes past the top “Max” "
+    },
+    {
+     "text": "effort setting",
+     "href": "https://readprompted.org/index/#effort-level"
+    },
+    {
+     "text": " and lets the model keep working on a single task for hours, sometimes more than a day. OpenAI reports big gains from it on hard math and coding problems, but those are its own tests. Artificial Analysis, which runs the same tests on every major model, found that Persistent mode cost about three times as much as Max and helped on coding but not on science. It also stopped each of its test runs at that test's normal time limit, so nobody outside OpenAI has measured a full day-long run yet."
     }
    ]
   },
@@ -152,7 +166,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "Checking is the bottleneck. According to The Verge, MIT mathematician Andrew Sutherland ran OpenAI's Lean files. The Riemann and abc versions passed, and the Schanuel check ran out of memory partway. Sutherland stressed what that does and doesn't show. The proofs check out against OpenAI's own formal statement of each problem, but that doesn't establish that those statements say exactly what mathematicians mean. That was the question that made last month's Riemann proof trustworthy, when two separate tools confirmed it answered the standard version of the problem. This time "
+     "text": "Checking is the bottleneck. According to The Verge, MIT mathematician Andrew Sutherland ran OpenAI's Lean files. The Riemann and abc versions passed, and the Schanuel check ran out of memory partway. Sutherland stressed what that does and doesn't show. The proofs check out against OpenAI's own "
+    },
+    {
+     "text": "formal statement",
+     "href": "https://readprompted.org/index/#formal-statement"
+    },
+    {
+     "text": " of each problem, but that doesn't establish that those statements say exactly what mathematicians mean. That was the question that made last month's Riemann proof trustworthy, when two separate tools confirmed it answered the standard version of the problem. This time "
     },
     {
      "text": "nobody has yet shown that OpenAI's formal statements match the real problems",
@@ -459,14 +480,7 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "Price is doing the work rankings used to do. Last month this newsletter noted that the "
-    },
-    {
-     "text": "cost of a finished task",
-     "href": "https://readprompted.org/index/#cost-per-task"
-    },
-    {
-     "text": " was becoming the number companies sell on. GPT-6.3 made the case from the other side. OpenAI didn't take first place, but it came within a point at a fraction of the cost, and Persistent mode turns extra effort into something you pay for by the hour. As the top models converge, the real choice is what a finished job costs and how much checking it needs afterward, and a cheaper model is less of a bargain if it guesses more often."
+     "text": "Price is doing the work rankings used to do. Last month this newsletter noted that the cost of a finished task was becoming the number companies sell on. GPT-6.3 made the case from the other side. OpenAI didn't take first place, but it came within a point at a fraction of the cost, and Persistent mode turns extra effort into something you pay for by the hour. As the top models converge, the real choice is what a finished job costs and how much checking it needs afterward, and a cheaper model is less of a bargain if it guesses more often."
     }
    ]
   },
@@ -514,7 +528,14 @@
      "bold": true
     },
     {
-     "text": " re-price your stack. GPT-6.3 Astra's lower cost per task changes the math for agent-heavy products, but it also guesses more often, so test it on work where errors are expensive before you switch. Persistent mode is worth trying for long jobs if you can cap what each run spends. If you raise money for anything that depends on data centers, expect investors to ask how you would handle more expensive borrowing."
+     "text": " re-price your stack. GPT-6.3 Astra's lower "
+    },
+    {
+     "text": "cost per task",
+     "href": "https://readprompted.org/index/#cost-per-task"
+    },
+    {
+     "text": " changes the math for agent-heavy products, but it also guesses more often, so test it on work where errors are expensive before you switch. Persistent mode is worth trying for long jobs if you can cap what each run spends. If you raise money for anything that depends on data centers, expect investors to ask how you would handle more expensive borrowing."
     }
    ]
   },

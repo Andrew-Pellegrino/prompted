@@ -146,13 +146,19 @@ docx is in that week's Drive folder. That single word starts this workflow (no r
    `inactive` or `pending`, merge into the private ledger, import (migration mode), run Compare and back up
    privately (`CUTOVER-RUNBOOK.md`, "T minus 1 day", step 2). Stop and tell the owner if anyone active here
    has opted out in beehiiv. People activated here on purpose that beehiiv still shows as pending are expected.
-2. **Issue in.** "The Sunday recipe" in `docs/platform/WEEKLY-RUNBOOK.md`, steps 1 to 5: the approved docx,
-   a subtitle you draft, Index links for cut definitions, `docx-to-issue.mjs`, `new-issue`, tests, build and
-   deploy. The issue stays hidden until Monday 8:45 a.m. Eastern.
-3. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
+2. **Index review (since December 13, 2026; replaces the Monday Index task, now disabled).** Count existing
+   terms in the approved issue and pick new candidates, exactly as "Publishing the weekly Index" below
+   describes. If there are candidates, send the owner a short list (term, where it files, definition, plain
+   English, why it matters, use count) and wait. Their decision reply is approval to publish the Index to `main`
+   right away. With no candidates, publish the counts and carry on without asking.
+3. **Issue in.** "The Sunday recipe" in `docs/platform/WEEKLY-RUNBOOK.md`, steps 1 to 5: the approved docx,
+   a subtitle you draft, Index links in the body for every real use of a live term (including the ones just
+   approved), `docx-to-issue.mjs`, `new-issue`, tests, build and deploy. Build after the Index is on `main`.
+   The issue stays hidden until Monday 8:45 a.m. Eastern.
+4. **Test email** to the owner's personal inbox (approved, unlimited). Read it through Gmail, fix and resend
    until it is right, then tell the owner it is ready and wait.
-4. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
-   Eastern. Remind the owner not to schedule the issue in beehiiv. That is the whole of Sunday.
+5. When the owner says "approve" (or "approved") again: Prepare send, approve, schedule for Monday 8:45 a.m.
+   Eastern, and set a one-off check-in for about 8:52 a.m. Monday that reviews the send. That is the whole of Sunday.
 
 **Done on Sunday December 6, 2026 (the cutover, kept as a record):** the owner decided on December 4 that their final "approve"
 of the test email is also the go-ahead for the cutover, because they have exams on Monday morning. On that
@@ -163,26 +169,33 @@ owner approved); then approve and schedule the issue for Monday 8:45. A check-in
 the send and reports to the owner. If anything looks wrong, pause or cancel, never improvise and never send twice. The Monday LinkedIn task reads
 `https://readprompted.org/feed.xml` at 8:57, after the issue appears at 8:45.
 
-## Publishing the weekly Index ("publish the Index")
+## Publishing the weekly Index (now part of Sunday)
 
-The Monday task "Prompted Index Weekly Update" cannot write to GitHub (scheduled tasks cannot attach a
-repository). It saves a "Prompted Index changes YYYY-MM-DD" JSON file in the Drive folder "Prompted Index"
-(id 1ZnSgDnGadyZyCmYFRL7P-vondVOXviR-) and updates the Review Queue doc. When the owner says "publish the
-Index", that is approval for this one commit to `main`, changing only `index/data.json`:
+Since December 13, 2026 the Index is updated on Sunday, inside the "approved" workflow, so new terms can be
+linked in the issue that introduced them. The Monday task "Prompted Index Weekly Update" is disabled; its stored
+prompt still documents the counting rules. The live data is `index/data.json` on `main`.
 
-1. Read the changes file from Drive (`read_file_content`) and save it to the scratchpad.
-2. `git fetch origin main`, then a scratch worktree of `origin/main` (never switch this checkout).
-3. `node platform/scripts/apply-index-changes.mjs <changes.json> <wt>/index/data.json <wt>/index/data.json`.
-   It refuses a file built on a different version of data.json and validates like the task does.
-4. Render `<wt>/index/` locally in a browser and check for errors; then commit "Weekly update YYYY-MM-DD"
-   and `git push origin HEAD:main`. Confirm https://andrew-pellegrino.github.io/prompted/index/data.json
-   shows the new `updated` value. Remove the worktree. No change to `index/` on this branch.
-5. Trash the published changes file in Drive (`update_file` with `trashed: true`, or tell the owner to). The
-   task treats any changes file whose `baseUpdated` equals the live `updated` as unpublished, so a file
-   published the same day it was made would otherwise be carried into next week's run (the script would
-   then refuse it, so nothing breaks, but the run stalls).
-6. Until cutover, also bring the platform archive up to date the same day: see `docs/platform/WEEKLY-RUNBOOK.md`,
-   "Until cutover: keep the archive current from beehiiv", then build and deploy the preview.
+1. Count: for the approved issue's text, match every term's `surfaces` (case-insensitive, word boundaries,
+   longest match wins, each span once). Every surface is "editorial": read each match in its sentence and skip
+   ordinary-language uses ("approval" by an auditor, "contain" meaning include, an economic "model"). Record
+   `termMentions` per term id.
+2. Candidates: technical terms a smart non-technical student would struggle with, not covered by any existing
+   surface or destination, that the issue explains. Leave out pure finance and legal terms and single
+   appearances (the owner rejects those). Check past issues in `platform/content/issues/` for use counts.
+   Small surface additions to existing terms (a singular or plural the list lacks) go in the same list.
+3. Ask the owner (skip when there is nothing to decide). Their reply approves the publish.
+4. Write the changes as `prompted-index-changes-1` JSON in the scratchpad: one file with the issue and
+   `pendingAdd`, then one with `approved` (the script only accepts approvals for pending items), and apply both
+   in a scratch worktree of `origin/main` with `node platform/scripts/apply-index-changes.mjs`. Apply surface
+   additions with a short script and write the file back compact (`separators=(',',':')`, `ensure_ascii=False`).
+5. Render `<wt>/index/` locally (Playwright, check the new anchors and the console), commit
+   "Weekly update YYYY-MM-DD", `git push origin HEAD:main`, and confirm
+   https://andrew-pellegrino.github.io/prompted/index/data.json shows the new `updated`. Remove the worktree.
+   Never edit `index/` on this branch.
+6. Add a dated RUN LOG line to the Review Queue doc (12ZsPiJ0dr6KDvq-Jgq-vHdulkhlcWdIXZ3ZCmikWtvo).
+7. Rebuild the platform (`INDEX_SOURCE=main`) so its Index copy and QA see the new terms, then link them.
+
+"Publish the Index" from the owner on another day still means the same single `index/data.json` commit to `main`.
 
 ## Where current project sources live (not in this repo)
 

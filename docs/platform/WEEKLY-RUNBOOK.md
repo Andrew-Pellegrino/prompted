@@ -23,7 +23,8 @@ and no beehiiv step: the email masthead is live text plus the one stable lockup 
    Download it (`download_file_content`) into the scratchpad, never the repository.
 2. **Subtitle.** Draft one plain line summarising the issue (it becomes the email preview text and the web
    subtitle). It is editorial text: the owner approves it by approving the test email.
-3. **Index links (owner's rule since December 13, 2026).** Link Index terms where they appear in the body.
+3. **Index links (owner's rule since December 13, 2026).** Do the Index review first (CLAUDE.md, "Publishing
+   the weekly Index") so newly approved terms are live on `main` before you link and build. Link Index terms where they appear in the body.
    Check the issue text against the live terms (`surfaces` in `index/data.json` on `main`) and list each real
    technical use in a private `links.json`: `[{"text": "exact words in the issue", "href": "https://readprompted.org/index/#anchor"}]`.
    Skip accidental matches of ordinary words ("approval", "training", "contain") and never link inside a heading.
