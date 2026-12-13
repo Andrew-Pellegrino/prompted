@@ -62,7 +62,7 @@ The dashboard always shows it next to the raw figures, labelled as an estimate.
 
 ## The optional "In the Prompted Index" block
 
-Adopted by the owner on November 13 (`INDEX_TERMS_EMAIL = "on"`). It adds a
+Adopted by the owner on November 13 (`INDEX_TERMS_EMAIL = "on"`), dropped on December 13 (`INDEX_TERMS_EMAIL = ""`) in favour of Index links in the body. It adds a
 
 ## Turning tracking on (owner's decision, not yet given)
 

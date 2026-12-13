@@ -23,10 +23,14 @@ and no beehiiv step: the email masthead is live text plus the one stable lockup 
    Download it (`download_file_content`) into the scratchpad, never the repository.
 2. **Subtitle.** Draft one plain line summarising the issue (it becomes the email preview text and the web
    subtitle). It is editorial text: the owner approves it by approving the test email.
-3. **Index links.** If the feedback doc cut a definition in favour of an Index link, list each one in a
-   private `links.json`: `[{"text": "exact words in the issue", "href": "https://readprompted.org/index/#anchor"}]`.
-   Only the first occurrence is linked and the words are unchanged. The anchor must be a live term
-   (QA refuses others). Index links render in Prompted red, underlined, on the web and in the email.
+3. **Index links (owner's rule since December 13, 2026).** Link Index terms where they appear in the body.
+   Check the issue text against the live terms (`surfaces` in `index/data.json` on `main`) and list each real
+   technical use in a private `links.json`: `[{"text": "exact words in the issue", "href": "https://readprompted.org/index/#anchor"}]`.
+   Skip accidental matches of ordinary words ("approval", "training", "contain") and never link inside a heading.
+   Always include terms whose definition the feedback cut in favour of an Index link. Only the first occurrence
+   is linked and the words are unchanged. The anchor must be a live term (QA refuses others). Index links render
+   in Prompted red, underlined, on the web and in the email. There is no "In the Prompted Index" section at the
+   bottom any more.
 4. **Convert and check.** In `platform/`:
 
 ```bash
@@ -46,8 +50,8 @@ npm run new-issue -- approved.md
 6. **Test email.** **Send test** in the dashboard goes to `TEST_RECIPIENTS` only. The owner has approved
    unlimited test sends to their personal inbox. Read the result with the Gmail connector (search
    `from:brief@readprompted.org newer_than:1d`) and check: lockup and masthead, the "Week of" line, every
-   section heading in order, bold story leads, red Index links, the "In the Prompted Index" section after the
-   closing, the footer with unsubscribe link. Fix the cause (never the words), redeploy and send again until
+   section heading in order, bold story leads, red Index links in the body (no "In the Prompted Index" section after the
+   closing), the footer with unsubscribe link. Fix the cause (never the words), redeploy and send again until
    it is right. Then send the owner one line: "Test email is in your inbox; reply approve or tell me what to change."
 7. **Approve and schedule.** After the owner approves: **Prepare send**, **I approve this issue for sending**,
    schedule with the time left empty (Monday 8:45 a.m. Eastern).

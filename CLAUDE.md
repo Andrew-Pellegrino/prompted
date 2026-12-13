@@ -122,7 +122,7 @@ SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run 
 - Engagement tracking is first-party only and **off** (`TRACK_OPENS`, `TRACK_CLICKS`) until the owner
   authorises inbox-placement tests. Tracking URLs carry a random per-send `track_id`, never the subscriber
   token. Keep click redirects limited to stored `http(s)` links and keep them working when recording fails.
-  Amazon's own open and click tracking stays off. The "In the Prompted Index" email section is adopted (`INDEX_TERMS_EMAIL = "on"`).
+  Amazon's own open and click tracking stays off. The "In the Prompted Index" email section was dropped on December 13 (`INDEX_TERMS_EMAIL = ""`): Index terms are linked in the body instead (WEEKLY-RUNBOOK.md, Sunday recipe step 3).
 - **The preview database holds the REAL subscriber ledger as private staging (since November 12).** See
   `docs/platform/HANDOFF.md`, "State of the preview database". Never export it into the repository, tests,
   logs or chat, and never run a blanket delete on it.

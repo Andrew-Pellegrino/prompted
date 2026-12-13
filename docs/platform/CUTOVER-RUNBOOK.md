@@ -15,7 +15,7 @@ Rehearsed on November 12, 2026 against the real staged ledger (see "Rehearsal re
 | `AUDIENCE_SENDING` | `""` | `enabled` | Second, independent lock: without it the audience only ever gets dry runs |
 | `SES_USE_IN_SANDBOX` | `true` | `""` | Test sends through SES before production access |
 | `SES_BULK` | `on` (verified) | `on` | Bulk requests (needed for the Monday pace) |
-| `INDEX_TERMS_EMAIL` | `on` | `on` | The adopted "In the Prompted Index" section |
+| `INDEX_TERMS_EMAIL` | `on` | `""` | "In the Prompted Index" section, dropped December 13 for body links |
 | `EMAIL_PROVIDERS` | `ses,brevo` | `ses,brevo` | SES first, Brevo as fallback (Gmail retired) |
 | `DRYRUN_BULK` | `on` | `""` | Rehearsal pacing only |
 | `TRACK_OPENS`, `TRACK_CLICKS` | `false` | owner's decision after the tracking seed test | First-party analytics |

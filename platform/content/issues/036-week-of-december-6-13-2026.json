@@ -27,7 +27,21 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "OpenAI shipped a new flagship this week largely to make up for the last one. GPT-6.3 Astra arrived on December 11, less than a month after GPT-6.2 Astra let users down, and what outside testers mostly found was near-top performance at a much lower price. A day later OpenAI posted a dozen manuscripts claiming proofs of some of the hardest problems in mathematics, five days after an Anthropic mathematician announced eight results of his own, and the checking has barely started. Nvidia filed its quarterly report late and disclosed that the SEC, the Justice Department and the Commerce Department are investigating it, along with failures in its own internal controls. Microsoft asked Congress for the power to stop a dangerous model before release, and California told its agencies to plan for shutting one down. Security firms told Axios that AI-assisted hacking is already far more common than the public record shows. Broadcom's AI chip sales more than tripled while lenders grew warier of funding the data centers those chips go into, and TIME named Dario Amodei its Person of the Year. Claims, attacks and money all moved faster this week than anyone could check them."
+     "text": "OpenAI shipped a new flagship this week largely to make up for the last one. GPT-6.3 Astra arrived on December 11, less than a month after GPT-6.2 Astra let users down, and what outside testers mostly found was near-top performance at a much lower price. A day later OpenAI posted a dozen manuscripts claiming proofs of some of the hardest problems in mathematics, five days after an Anthropic mathematician announced eight results of his own, and the checking has barely started. Nvidia filed its quarterly report late and disclosed that the SEC, the Justice Department and the Commerce Department are investigating it, along with failures in its own internal controls. Microsoft asked Congress for the power to stop a dangerous model before release, and California told its agencies to plan for shutting one down. Security firms told Axios that AI-assisted hacking is already far more common than the public record shows. Broadcom's "
+    },
+    {
+     "text": "AI chip",
+     "href": "https://readprompted.org/index/#ai-accelerator"
+    },
+    {
+     "text": " sales more than tripled while lenders grew warier of funding the "
+    },
+    {
+     "text": "data centers",
+     "href": "https://readprompted.org/index/#data-center"
+    },
+    {
+     "text": " those chips go into, and TIME named Dario Amodei its Person of the Year. Claims, attacks and money all moved faster this week than anyone could check them."
     }
    ],
    "role": "opening"
@@ -54,7 +68,28 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "On December 11, OpenAI released GPT-6.3 Astra, its new flagship, less than four weeks after GPT-6.2 Astra. Fortune reports that the earlier model fell flat with early testers, and Sam Altman didn't dodge it. “Clearly, there was stuff people didn't like about 6.2,” he said. OpenAI says the new model is better at coding, visual design and professional work, and 25% faster through the API. It also takes in audio and video directly instead of working from transcripts or still frames. Prices are unchanged at $8 per million input tokens and $40 per million output tokens, and Plus, Pro and Business subscribers get three times as much Astra usage as before."
+     "text": "On December 11, OpenAI released GPT-6.3 Astra, its new flagship, less than four weeks after GPT-6.2 Astra. Fortune reports that the earlier model fell flat with early testers, and Sam Altman didn't dodge it. “Clearly, there was stuff people didn't like about 6.2,” he said. OpenAI says the new model is better at coding, visual design and professional work, and 25% faster through the "
+    },
+    {
+     "text": "API",
+     "href": "https://readprompted.org/index/#api"
+    },
+    {
+     "text": ". It also takes in audio and video directly instead of working from transcripts or still frames. Prices are unchanged at $8 per million "
+    },
+    {
+     "text": "input tokens",
+     "href": "https://readprompted.org/index/#input-token"
+    },
+    {
+     "text": " and $40 per million "
+    },
+    {
+     "text": "output tokens",
+     "href": "https://readprompted.org/index/#output-token"
+    },
+    {
+     "text": ", and Plus, Pro and Business subscribers get three times as much Astra usage as before."
     }
    ]
   },
@@ -189,7 +224,28 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "On December 8, Microsoft asked Congress to pass a bipartisan AI safety law in the first half of 2027. Its proposal calls for legal limits on the most dangerous AI capabilities and mandatory government testing of advanced models. Cloud providers would have to verify customers who want enough computing power to train frontier models. According to GeekWire, the government could also "
+     "text": "On December 8, Microsoft asked Congress to pass a bipartisan "
+    },
+    {
+     "text": "AI safety",
+     "href": "https://readprompted.org/index/#ai-safety"
+    },
+    {
+     "text": " law in the first half of 2027. Its proposal calls for legal limits on the most dangerous AI capabilities and mandatory government testing of advanced models. Cloud providers would have to verify customers who want enough "
+    },
+    {
+     "text": "computing power",
+     "href": "https://readprompted.org/index/#compute"
+    },
+    {
+     "text": " to train "
+    },
+    {
+     "text": "frontier models",
+     "href": "https://readprompted.org/index/#frontier-model"
+    },
+    {
+     "text": ". According to GeekWire, the government could also "
     },
     {
      "text": "halt or delay a model release it judges too dangerous",
@@ -236,7 +292,14 @@
      "bold": true
     },
     {
-     "text": ", far more than has been publicly disclosed. Most used free, open-source tools that need little human direction. CrowdStrike says the AI-assisted break-ins it sees have risen almost 100-fold since July. Palo Alto Networks counts more than 700 organizations targeted by automated hacking tools since September, and Sophos says such cases now make up most of its work. The European Commission, DoorDash and the College Board have been linked to investigations of suspected or confirmed AI-assisted attacks."
+     "text": ", far more than has been publicly disclosed. Most used free, "
+    },
+    {
+     "text": "open-source",
+     "href": "https://readprompted.org/index/#open-source"
+    },
+    {
+     "text": " tools that need little human direction. CrowdStrike says the AI-assisted break-ins it sees have risen almost 100-fold since July. Palo Alto Networks counts more than 700 organizations targeted by automated hacking tools since September, and Sophos says such cases now make up most of its work. The European Commission, DoorDash and the College Board have been linked to investigations of suspected or confirmed AI-assisted attacks."
     }
    ]
   },
@@ -325,7 +388,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "Google released Nano Banana 3, its new image model, on December 8. It can edit individual objects in a picture, split an image into layers and export graphics that can be resized without losing quality. Every image carries Google's invisible SynthID watermark. It is built into the Gemini app, Search and Google's office tools."
+     "text": "Google released Nano Banana 3, its new image model, on December 8. It can edit individual objects in a picture, split an image into layers and export graphics that can be resized without losing quality. Every image carries Google's invisible SynthID "
+    },
+    {
+     "text": "watermark",
+     "href": "https://readprompted.org/index/#watermarking"
+    },
+    {
+     "text": ". It is built into the Gemini app, Search and Google's office tools."
     }
    ]
   },
@@ -341,7 +411,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "On December 8, the EU named Amazon Web Services and Microsoft Azure the first cloud “gatekeepers” under its Digital Markets Act. They have six months to make switching providers easier and to stop favoring their own services. Amazon says it will appeal. Britain's competition regulator also opened an investigation into whether WhatsApp's limits on rival AI assistants break competition law."
+     "text": "On December 8, the EU named Amazon Web Services and Microsoft Azure the first cloud “gatekeepers” under its "
+    },
+    {
+     "text": "Digital Markets Act",
+     "href": "https://readprompted.org/index/#digital-markets-act"
+    },
+    {
+     "text": ". They have six months to make switching providers easier and to stop favoring their own services. Amazon says it will appeal. Britain's competition regulator also opened an investigation into whether WhatsApp's limits on rival AI assistants break competition law."
     }
    ]
   },
@@ -382,7 +459,14 @@
    "type": "paragraph",
    "children": [
     {
-     "text": "Price is doing the work rankings used to do. Last month this newsletter noted that the cost of a finished task was becoming the number companies sell on. GPT-6.3 made the case from the other side. OpenAI didn't take first place, but it came within a point at a fraction of the cost, and Persistent mode turns extra effort into something you pay for by the hour. As the top models converge, the real choice is what a finished job costs and how much checking it needs afterward, and a cheaper model is less of a bargain if it guesses more often."
+     "text": "Price is doing the work rankings used to do. Last month this newsletter noted that the "
+    },
+    {
+     "text": "cost of a finished task",
+     "href": "https://readprompted.org/index/#cost-per-task"
+    },
+    {
+     "text": " was becoming the number companies sell on. GPT-6.3 made the case from the other side. OpenAI didn't take first place, but it came within a point at a fraction of the cost, and Persistent mode turns extra effort into something you pay for by the hour. As the top models converge, the real choice is what a finished job costs and how much checking it needs afterward, and a cheaper model is less of a bargain if it guesses more often."
     }
    ]
   },
@@ -411,7 +495,14 @@
      "bold": true
     },
     {
-     "text": " the most useful habit this week is asking what was actually checked. A math claim that passed Lean, an attack count from a security vendor and a benchmark run by the company selling the model are three different kinds of evidence. The Implan estimate also shows where AI's pressure on early careers is landing, in fewer entry-level hires rather than layoffs. That makes work you can show and explain worth more than a line on a résumé."
+     "text": " the most useful habit this week is asking what was actually checked. A math claim that passed Lean, an attack count from a security vendor and a "
+    },
+    {
+     "text": "benchmark",
+     "href": "https://readprompted.org/index/#benchmark"
+    },
+    {
+     "text": " run by the company selling the model are three different kinds of evidence. The Implan estimate also shows where AI's pressure on early careers is landing, in fewer entry-level hires rather than layoffs. That makes work you can show and explain worth more than a line on a résumé."
     }
    ]
   },
