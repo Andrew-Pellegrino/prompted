@@ -1,0 +1,486 @@
+{
+ "number": 36,
+ "schema": "prompted-issue-1",
+ "slug": "week-of-december-6-13-2026",
+ "title": "Prompted — Week of December 6–13, 2026",
+ "week": {
+  "label": "December 6–13, 2026",
+  "start": "2026-12-06",
+  "end": "2026-12-13",
+  "nominal_send_date": "2026-12-14"
+ },
+ "subtitle": "OpenAI ships a cheaper near-top model and a dozen unchecked math proofs while Nvidia's late filing confirms federal investigations.",
+ "publication": {
+  "date": "2026-12-14",
+  "basis": "platform_scheduled_send"
+ },
+ "source": {
+  "system": "platform",
+  "post_id": null,
+  "slug": null,
+  "imported_from": "approved text",
+  "content_sha256": "37d3c8327192ec5c33ac3292b39f017a395f251706627079f8dda10192b55120"
+ },
+ "legacy": null,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "OpenAI shipped a new flagship this week largely to make up for the last one. GPT-6.3 Astra arrived on December 11, less than a month after GPT-6.2 Astra let users down, and what outside testers mostly found was near-top performance at a much lower price. A day later OpenAI posted a dozen manuscripts claiming proofs of some of the hardest problems in mathematics, five days after an Anthropic mathematician announced eight results of his own, and the checking has barely started. Nvidia filed its quarterly report late and disclosed that the SEC, the Justice Department and the Commerce Department are investigating it, along with failures in its own internal controls. Microsoft asked Congress for the power to stop a dangerous model before release, and California told its agencies to plan for shutting one down. Security firms told Axios that AI-assisted hacking is already far more common than the public record shows. Broadcom's AI chip sales more than tripled while lenders grew warier of funding the data centers those chips go into, and TIME named Dario Amodei its Person of the Year. Claims, attacks and money all moved faster this week than anyone could check them."
+    }
+   ],
+   "role": "opening"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "The Biggest Developments"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "OpenAI Ships GPT-6.3 Astra to Fix GPT-6.2"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 11, OpenAI released GPT-6.3 Astra, its new flagship, less than four weeks after GPT-6.2 Astra. Fortune reports that the earlier model fell flat with early testers, and Sam Altman didn't dodge it. “Clearly, there was stuff people didn't like about 6.2,” he said. OpenAI says the new model is better at coding, visual design and professional work, and 25% faster through the API. It also takes in audio and video directly instead of working from transcripts or still frames. Prices are unchanged at $8 per million input tokens and $40 per million output tokens, and Plus, Pro and Business subscribers get three times as much Astra usage as before."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The most interesting addition is Persistent mode in Codex and the API. It goes past the top “Max” effort setting and lets the model keep working on a single task for hours, sometimes more than a day. OpenAI reports big gains from it on hard math and coding problems, but those are its own tests. Artificial Analysis, which runs the same tests on every major model, found that Persistent mode cost about three times as much as Max and helped on coding but not on science. It also stopped each of its test runs at that test's normal time limit, so nobody outside OpenAI has measured a full day-long run yet."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The independent ranking tells the real story. Artificial Analysis puts GPT-6.3 Astra second, one point behind Anthropic's Claude Fable 5.2 and ahead of Google's Gemini 4 Neon. It finished the evaluator's tasks for $6.13 each, against $26.54 for Fable 5.2, largely because Fable writes about six times as much to get there. The catch is accuracy. On the evaluator's knowledge test, GPT-6.3 made things up more often than GPT-6.2 did, because it declines to answer less often. This isn't a new leader. It's "
+    },
+    {
+     "text": "near-top performance at a quarter of the price",
+     "bold": true
+    },
+    {
+     "text": ", and a reminder that users now punish a weak release within weeks."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "AI Math Claims Arrive Faster Than Anyone Can Check Them"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 12, OpenAI posted 12 manuscripts to its public GitHub page, all produced by an unnamed internal model. The headline paper, 145 pages long, claims a proof of the Extended Riemann Hypothesis, a broader version of the famous problem that covers a whole family of related functions. Others claim proofs of the abc conjecture, a long-disputed problem about what happens to prime factors when two numbers are added, and of Schanuel's conjecture. OpenAI calls the papers “raw research data, rather than polished academic papers” and warns that results not written in "
+    },
+    {
+     "text": "Lean",
+     "href": "https://readprompted.org/index/#lean"
+    },
+    {
+     "text": " “could have issues.”"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Five days earlier, Levent Alpöge, the Anthropic mathematician who proved the Riemann hypothesis with Claude last month, announced at least eight more number-theory results found with Claude, including abc. He released precise statements of the results in Lean but not the proofs. Quanta Magazine called the run of results an “avalanche.” OpenAI says its own work was done independently."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Checking is the bottleneck. According to The Verge, MIT mathematician Andrew Sutherland ran OpenAI's Lean files. The Riemann and abc versions passed, and the Schanuel check ran out of memory partway. Sutherland stressed what that does and doesn't show. The proofs check out against OpenAI's own formal statement of each problem, but that doesn't establish that those statements say exactly what mathematicians mean. That was the question that made last month's Riemann proof trustworthy, when two separate tools confirmed it answered the standard version of the problem. This time "
+    },
+    {
+     "text": "nobody has yet shown that OpenAI's formal statements match the real problems",
+     "bold": true
+    },
+    {
+     "text": ". OpenAI also withdrew three Hodge conjecture manuscripts in October after a sign error, and most number theorists still dispute a human proof of abc claimed in 2012."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If even a few of these hold up, AI is now producing major mathematics in batches rather than one result at a time. The hard part has moved from finding proofs to confirming them, and the checks so far cover only part of what's being claimed."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Nvidia's Late Filing Puts the Investigations on the Record"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Nvidia filed its quarterly report on December 9, five days late. CNBC reported that it was "
+    },
+    {
+     "text": "Nvidia's first late quarterly filing since 2006",
+     "bold": true
+    },
+    {
+     "text": ". The filing says the SEC, the Justice Department, the Commerce Department and several states are investigating the company. One focus is Megaspeed, the Singapore cloud company accused of smuggling Nvidia chips. The probes also cover whether Nvidia followed export rules, along with what the filing calls “Mr. Huang's relationships, decisions, and actions.” A federal grand jury subpoenaed Nvidia about Megaspeed in December 2025, nearly a year before the scandal became public."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Nvidia also reported failures in its internal controls, the checks a public company relies on to make sure problems reach the people responsible for them. Management didn't report relationships as its code of conduct requires, and complaints to its tip line about a former executive weren't passed up the chain. Nvidia says its auditor's earlier approval of those controls should no longer be relied on, though it found no errors in past financial results. Huang gave up about $189 million in unvested stock when he resigned in November. Since his return, his salary has been $1."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week Huang told the Senate that Nvidia can't track where its chips end up. On December 10 he testified behind closed doors to the House Intelligence Committee, and Tom's Hardware reported that lawmakers said afterward he should not be CEO. The filing puts in Nvidia's own words what the hearings kept circling, which is that the problem lies in the company's controls as well as its customers. When the supplier of most of AI's chips is under investigation by three federal agencies, its legal risk becomes everyone's supply risk."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Microsoft Asks Washington for the Power to Stop a Model"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 8, Microsoft asked Congress to pass a bipartisan AI safety law in the first half of 2027. Its proposal calls for legal limits on the most dangerous AI capabilities and mandatory government testing of advanced models. Cloud providers would have to verify customers who want enough computing power to train frontier models. According to GeekWire, the government could also "
+    },
+    {
+     "text": "halt or delay a model release it judges too dangerous",
+     "bold": true
+    },
+    {
+     "text": " until problems are fixed. Microsoft President Brad Smith put it bluntly. “Let's not wait.” Bill Gates endorsed the plan and separately asked Congress to require frontier developers to share their safety tests with the government before release."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 11, California Gov. Gavin Newsom ordered state agencies to draft emergency shutdown procedures for advanced AI models. He also asked them to propose what developers should have to report about using AI to speed up their own research. The order gives the state no new power over any company. That would take a law, and legislators introduced bills along those lines the same week."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week Anthropic delayed its own training run and asked Congress for mandatory testing and a waiting period before AI helps build its successor. Microsoft makes two major AI companies asking for binding rules in two weeks, and its version goes further by letting the government stop a launch. The fight is now over the shape of the law. Industry groups such as ITI want one national standard that overrides state rules, while California is building its own. Congress also showed how slowly it can move. On December 10 the House voted down the procedural rule for the annual defense bill, stalling the chip-export measures packed into it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "AI-Assisted Hacking Is Already Widespread, Security Firms Say"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 10, Axios reported that hackers have carried out "
+    },
+    {
+     "text": "thousands of AI-assisted attacks in recent months",
+     "bold": true
+    },
+    {
+     "text": ", far more than has been publicly disclosed. Most used free, open-source tools that need little human direction. CrowdStrike says the AI-assisted break-ins it sees have risen almost 100-fold since July. Palo Alto Networks counts more than 700 organizations targeted by automated hacking tools since September, and Sophos says such cases now make up most of its work. The European Commission, DoorDash and the College Board have been linked to investigations of suspected or confirmed AI-assisted attacks."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "One of the main tools is Artex, an open-source framework that automates the steps of a break-in, from finding a weak spot to taking data. The FBI has now warned about tools like it twice, noting that attackers are shrinking the time between getting in and stealing data. Separately, attacks hit jobless-benefit systems in at least 17 states, and seven shut their online portals, though it isn't clear whether AI was involved. At his December 9 press conference, Fed Chair Kevin Warsh said “bad actors” are using AI to disrupt the U.S. financial system."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two weeks ago this newsletter covered Amazon's account of attackers using an AI agent to break into a university research tool in minutes. This week's reporting moves from single cases to scale. Every count comes from a company that sells defenses, so the numbers are directional. Horizon3.ai's CEO described Artex users as “script kiddies on steroids,” meaning amateurs who can now run the basics of an attack very fast. The problem is volume rather than sophistication. Attackers need less skill than before, and defenders don't have enough people to clean up after them."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Record AI Chip Sales Meet Nervous Lenders"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 9, Broadcom, which designs custom AI chips for companies such as Google, reported "
+    },
+    {
+     "text": "$22.3 billion in AI chip revenue for the quarter, up 245%",
+     "bold": true
+    },
+    {
+     "text": " from a year earlier. It expects $26 billion next quarter. The same day, Adobe said revenue from its AI-first products more than tripled this year to over $450 million, still small next to its $26.6 billion total, and its stock fell on a weak outlook."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The money to build the data centers those chips go into is getting harder to find. Also on December 9, the Fed raised interest rates a quarter point, to a range of 4% to 4.25%, and Warsh said “advances in superintelligence are having a significant effect on our economy.” Fortune reported that the biggest cloud companies have barely sold new bonds since mid-November. Lenders are also demanding higher returns on bonds backed by data centers, and the ratings agency Fitch called the risk of wider financial damage “limited for now but rising.” Oracle, which reports earnings Monday, is the pressure point. About half of its $664 billion in contracted future revenue is reportedly tied to OpenAI, and credit markets now price a roughly 29% chance that it defaults within five years, up from under 10% a year ago."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Business Insider reported on December 12 that OpenAI is aiming to go public in the first half of 2027, though it hasn't settled on a valuation or how much to raise. Last month this newsletter wrote that Anthropic's listing meant AI's finances would now be graded in public every quarter. This week added the debt side of that report card. Demand for AI chips is still surging. What's getting expensive is borrowing to build around them, and that may shape how fast AI grows next year as much as demand does."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Worth Knowing Briefly"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year on December 10. Editor-in-chief Sam Jacobs called him “the author of this dizzying moment.” The profile isn't a victory lap. It includes criticism from former colleagues, and Anthropic disputed parts of its account of his years at OpenAI."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Agents got more independent. On December 10, Anthropic took Claude Duet out of research preview. Duet checks your email and calendar and picks up tasks without being asked, and it is now available on paid plans in more than 150 countries, though not in the EU, the UK or Switzerland. It turns on for Team plans on December 17 unless an owner keeps it off. Duet asks before important actions like sending email or buying something, but not always, for example during scheduled tasks. A day earlier, Google began rolling out its Gemini agent to Workspace businesses. It works across Gmail, Docs and outside tools like Salesforce and Slack, and it can now run on OpenAI's models as well as Claude."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Google released Nano Banana 3, its new image model, on December 8. It can edit individual objects in a picture, split an image into layers and export graphics that can be resized without losing quality. Every image carries Google's invisible SynthID watermark. It is built into the Gemini app, Search and Google's office tools."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Getty Images lost its UK appeal against Stability AI on December 10. The Court of Appeal ruled that a downloadable AI model isn't an illegal copy of Getty's photos, because the model doesn't contain them. The court didn't decide whether training AI on copyrighted images is legal, and Getty's U.S. case continues."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 8, the EU named Amazon Web Services and Microsoft Azure the first cloud “gatekeepers” under its Digital Markets Act. They have six months to make switching providers easier and to stop favoring their own services. Amazon says it will appeal. Britain's competition regulator also opened an investigation into whether WhatsApp's limits on rival AI assistants break competition law."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The economic modeling firm Implan, building on a Census Bureau study, estimates that AI-exposed industries have made about 159,000 fewer hires of 22- to 24-year-olds since late 2022. That figure measures slower hiring, not layoffs, and it comes from a model rather than a count. The underlying Census study finds that hiring of that age group in the most exposed industries fell about 9% after ChatGPT arrived and hasn't recovered."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Patterns Worth Watching"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Checking now covers only part of what gets claimed. In August this newsletter called verification the bottleneck, and last month the Riemann proof showed how fast checking can work when a claim arrives in a fully checkable form. This week the claims outran the checks. Lean confirmed that two of OpenAI's proofs are valid, but nobody has yet confirmed that OpenAI stated the problems correctly in the first place. Meanwhile, the attack counts came from companies that sell defenses, and Persistent mode's biggest gains came from OpenAI's own tests. In September, after a disputed Navier–Stokes claim, this newsletter concluded that a verified answer is only as good as someone's judgment that it answered the right question. That judgment is now the slowest step in mathematics, security and model buying alike, and people still do most of it."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The push for mandatory brakes picked up a second company. Last week this newsletter called the brakes on AI real but fragile, because almost all of them were voluntary. This week Microsoft asked for a government that can stop a launch, Anthropic's request for testing and a waiting period still stands, and California is preparing to act without waiting for Washington. They don't agree on who should write the rules. Industry groups want one federal standard that overrides the states, and California wants to keep its own. That disagreement, more than whether rules come at all, is now the main fight."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Price is doing the work rankings used to do. Last month this newsletter noted that the cost of a finished task was becoming the number companies sell on. GPT-6.3 made the case from the other side. OpenAI didn't take first place, but it came within a point at a fraction of the cost, and Persistent mode turns extra effort into something you pay for by the hour. As the top models converge, the real choice is what a finished job costs and how much checking it needs afterward, and a cheaper model is less of a bargain if it guesses more often."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Borrowing, not demand, is now the weak spot in AI's buildout. In August this newsletter argued that the constraint worth watching was what lenders would underwrite, and in November that AI's finances would now be graded in public. This week those two threads met. Chip sales hit records while bond buyers pulled back, and the Fed raised rates while its chair talked about superintelligence. If borrowing stays expensive, companies that can pay for data centers out of their own cash gain ground on the ones that need lenders, and that includes the labs racing to go public."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Why This Week Matters"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a student or future knowledge worker,",
+     "bold": true
+    },
+    {
+     "text": " the most useful habit this week is asking what was actually checked. A math claim that passed Lean, an attack count from a security vendor and a benchmark run by the company selling the model are three different kinds of evidence. The Implan estimate also shows where AI's pressure on early careers is landing, in fewer entry-level hires rather than layoffs. That makes work you can show and explain worth more than a line on a résumé."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a founder or builder,",
+     "bold": true
+    },
+    {
+     "text": " re-price your stack. GPT-6.3 Astra's lower cost per task changes the math for agent-heavy products, but it also guesses more often, so test it on work where errors are expensive before you switch. Persistent mode is worth trying for long jobs if you can cap what each run spends. If you raise money for anything that depends on data centers, expect investors to ask how you would handle more expensive borrowing."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are faculty,",
+     "bold": true
+    },
+    {
+     "text": " the math avalanche is a live lesson in how knowledge gets certified. Students can follow a real argument this month over whether a machine-checked statement says what mathematicians mean, a question that applies well beyond mathematics. It also gives you a clean way to frame any AI-generated analysis in a course. Ask which part of the result someone actually checked, and what was only claimed."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are staff,",
+     "bold": true
+    },
+    {
+     "text": " especially in IT, this week's hacking reports describe free tools hitting ordinary weak spots at machine speed. Patch internet-facing systems quickly, and watch for the fast, repetitive patterns that the FBI says tools like Artex leave behind. If your institution uses Claude on a Team plan, Duet turns on December 17 unless someone keeps it off, so decide before then what it should be allowed to touch."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are an administrator,",
+     "bold": true
+    },
+    {
+     "text": " the attack reports name education organizations among the targets, and the shortage they describe is people to clean up, not software. Budget for security staff as well as tools. Agents that act in email and calendars on their own also need a policy on what they may do without asking. And with Congress and California both moving on frontier AI, the rules your vendors operate under could change within a year."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "That’s the week. See you next Monday."
+    }
+   ],
+   "role": "closing"
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "— Prompted",
+     "italic": true
+    }
+   ],
+   "role": "signoff"
+  }
+ ]
+}
