@@ -35,7 +35,9 @@ approved": Revision Harvest first, subscriber check, Index review and publish, i
 - Index: Artex approved (owner's proposal) under D114 Vulnerabilities and exploits; live Index updated 2026-12-20,
   222 terms, commit "Weekly update 2026-12-20" on `main`. Issue 37 links 15 Index terms in the body.
 - The owner asked for ideas to make the email look better while keeping the Prompted look ("don't kill the golden
-  goose"). Nothing was changed; ideas were given in chat for over the break, to be decided by the owner.
+  goose"). After a mock-up, the owner kept only the red side bar beside each story headline and dropped a "This week"
+  headline box (it looked out of place). The bar is now the standard email style in `render-email.mjs`, committed to
+  `platform-dev` but NOT deployed, so send 26 keeps the old look. It ships with issue 38's normal Sunday deploy.
 
 **Scheduled tasks (claude.ai).** On: "Prompted Sunday Pipeline" (Sunday 12:07 p.m. Eastern) and the Monday 8:52
 check-in. The Monday LinkedIn post task (8:57 a.m.) was not re-checked. Off and staying off: "Prompted Index Weekly
