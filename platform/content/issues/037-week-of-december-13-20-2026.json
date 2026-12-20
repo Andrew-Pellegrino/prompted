@@ -1,0 +1,616 @@
+{
+ "number": 37,
+ "schema": "prompted-issue-1",
+ "slug": "week-of-december-13-20-2026",
+ "title": "Prompted — Week of December 13–20, 2026",
+ "week": {
+  "label": "December 13–20, 2026",
+  "start": "2026-12-13",
+  "end": "2026-12-20",
+  "nominal_send_date": "2026-12-21"
+ },
+ "subtitle": "Four states ask a judge to pause high-risk AI while Anthropic's next Claude refuses to help build other AI models.",
+ "publication": {
+  "date": "2026-12-21",
+  "basis": "platform_scheduled_send"
+ },
+ "source": {
+  "system": "platform",
+  "post_id": null,
+  "slug": null,
+  "imported_from": "approved text",
+  "content_sha256": "e9976a4c16df1647c2d714e19b50ca5b640ad5d716237c3655e56471007caec9"
+ },
+ "legacy": null,
+ "blocks": [
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Four states asked a federal judge this week to stop the AI race until someone outside the companies can check that it's safe. Their lawsuit, filed December 16, names nine developers and comes with sworn statements from four former OpenAI and Anthropic researchers. Two days later, Anthropic said its next Opus model will "
+    },
+    {
+     "text": "refuse",
+     "href": "https://readprompted.org/index/#refusal"
+    },
+    {
+     "text": " to help anyone outside the company do the core research behind building large language models. President Trump met Xi Jinping and said he'd love to sell China weaker chips. His Commerce Department, meanwhile, blacklisted 47 more entities and promised a rule that would switch off advanced chips that end up in China. OpenAI published a proof of a famous math conjecture, and this time an outside mathematician confirmed the machine check within a day. Its fundraising reportedly stalled while Anthropic looked to borrow $17 billion. Hackers linked to an AI break-in tool got into a Justice Department system, and Google agreed to pay a record $1 billion over Gemini and children. For months the question was who would slow AI down. This week a lot of people tried at once, and they don't agree on how."
+    }
+   ],
+   "role": "opening"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "The Biggest Developments"
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Four States Ask a Judge to Pause High-Risk AI"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 16, the attorneys general of Rhode Island, Kentucky, New Hampshire and New Mexico sued OpenAI, Anthropic, Google, Meta and SpaceX in federal court in Rhode Island, along with four Chinese developers. The coalition is bipartisan. It wants a judge to "
+    },
+    {
+     "text": "halt training and release of new high-risk models until independent experts verify they are reasonably safe",
+     "bold": true
+    },
+    {
+     "text": ". It also wants court-approved safety monitors, paid for by the companies, and at least 10% of their "
+    },
+    {
+     "text": "computing power",
+     "href": "https://readprompted.org/index/#compute"
+    },
+    {
+     "text": " spent on safety research. The states aren't asking for financial penalties. They have separately asked for a fast preliminary order against the five U.S. companies."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The legal argument is old even though the technology isn't. The states call frontier AI development an “abnormally dangerous” activity, the category courts use for things like storing explosives, where a company can be responsible for harm even if it was careful. The evidence is newer. Four former researchers gave sworn statements. Mrinank Sharma says Anthropic narrowed the list of threats it had to defend against a little more than a week before launching Claude Opus 4 in May 2025. He isn't certain why, but worried it was because the company couldn't meet its own security rules. Tomek Korbak says OpenAI's safety researchers were “often tasked with retroactively justifying launch decisions after they are already made.” These are allegations, and OpenAI fired Korbak in October."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Anthropic says it disagrees with the claims but thinks the law should require strong oversight and "
+    },
+    {
+     "text": "independent testing",
+     "href": "https://readprompted.org/index/#independent-eval"
+    },
+    {
+     "text": ". OpenAI pointed to its own proposal for a federal AI regulator. In October, eight states each sued OpenAI under consumer-protection law, over a product already on the market. This case goes after how models get built in the first place. Lawyers are split on its odds, and nothing has been paused. But even a losing case could force internal safety records into public view, which no voluntary pledge has done."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Washington Offers China Weaker Chips and Threatens to Switch Off Strong Ones"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Trump and Xi met over dinner on December 15 in Florida. “The nonelite chips — we would love to do that,” Trump told Reuters about sales to China. China's state news agency said the two sides agreed to cooperate on chips. They also talked about what Trump called “the concept of "
+    },
+    {
+     "text": "guardrails",
+     "href": "https://readprompted.org/index/#guardrail"
+    },
+    {
+     "text": "” for AI, but announced no agreement. The same day, Reuters reported that Nvidia had stopped shipping at least four chip models to Chinese customers, even though U.S. rules allow those sales. The report relied on two unnamed people, and Nvidia hasn't said why it stopped. CNBC later reported that Nvidia now makes many AI cloud companies check who their own customers are renting to."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Enforcement moved the other way. On December 17, Commerce Secretary Howard Lutnick told the Senate Banking Committee that his department is writing a rule requiring tracking software that would "
+    },
+    {
+     "text": "make advanced chips stop working in China",
+     "bold": true
+    },
+    {
+     "text": ". He expects it within about a month. A day later, 47 more entities landed on the U.S. export blacklist, most of them over advanced computing. They include the Indonesian arm of Megaspeed, the cloud company accused of smuggling Nvidia chips."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two weeks ago Jensen Huang told the Senate that Nvidia can't track where its chips end up, and this newsletter said tracking the hardware itself had a real path. Lutnick's plan is that idea with an off switch added. It would move export control out of the paperwork and into the chip. Security researchers warn that the switch could become a target itself, because anyone who learned to trigger it might disable many chips at once. The two messages fit together if you separate the chips. Washington seems willing to sell China more of the weak ones while making the strong ones much harder to hide."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "OpenAI's New Math Proof Survives an Outside Check"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 15, OpenAI announced a proof of Beal's conjecture, a problem the banker Andrew Beal posed in 1993 and backed with a $1 million prize. It says that when two whole numbers raised to powers above two add up to a third number of the same kind, all three of the original numbers must share a common factor. Fermat's Last Theorem follows from it in one short step. OpenAI says an unreleased model produced the proof."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week the problem with OpenAI's math papers was that nobody had shown its "
+    },
+    {
+     "text": "formal statements",
+     "href": "https://readprompted.org/index/#formal-statement"
+    },
+    {
+     "text": " matched the real questions. This one is on firmer ground. MIT mathematician Andrew Sutherland re-ran all 176,218 lines in "
+    },
+    {
+     "text": "Lean",
+     "href": "https://readprompted.org/index/#lean"
+    },
+    {
+     "text": ", and "
+    },
+    {
+     "text": "every check passed",
+     "bold": true
+    },
+    {
+     "text": ". He also found that OpenAI's formal statement is the same, word for word, as one Google DeepMind had already published. That makes it much harder to argue that OpenAI proved some easier version of the problem."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "What's left is the human part. The proof that Lean checked is a different proof from the one in OpenAI's written paper, so the paper's own argument still needs mathematicians to go through it. The prize also requires publication in a peer-reviewed journal, and no decision has been made. The other manuscripts from last week's batch haven't gotten this far. Still, a claim this size going from announcement to independent confirmation in about a day shows what checking can look like when someone else has already written down the question."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Anthropic's Next Claude Won't Help Build Other AI Models"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 18, Anthropic said that “starting with our next Opus model, we will block research on "
+    },
+    {
+     "text": "pretraining",
+     "href": "https://readprompted.org/index/#model-training"
+    },
+    {
+     "text": ".” That covers the data, design and scaling work behind large language models of any size. The block "
+    },
+    {
+     "text": "applies to every customer, with no exemptions",
+     "bold": true
+    },
+    {
+     "text": ", because Anthropic says it often can't tell who is asking. Blocked requests will visibly drop to an older Claude model. Most other machine-learning work, like fraud detection or recommendation systems, is still allowed. Anthropic says the filter will sometimes catch legitimate work."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Anthropic's reasoning is that once someone finds a cheaper way to train AI, it spreads fast and can't be taken back. It worries about AI improving itself faster than people can manage, and about China, which it says is only 6 to 12 months behind U.S. labs. The company also admitted that a June safeguard, which weakened some answers without telling users, “was the wrong choice.” In November this newsletter noted that labs already limit some abilities in products people pay for, and users don't always know which ones. This time the limit is public."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The catch is that Anthropic's own researchers will keep using internal models with no such restriction, and the backlash was quick. Hugging Face CEO Clem Delangue called it “a very bad decision that makes the world much more unsafe,” and Epic Games CEO Tim Sweeney said it was “absolutely not a safety feature.” Elon Musk, who runs a rival lab, objected too. Anthropic co-founder Sam McCandlish said the company expected the move to be unpopular and would rather have a law that covers every "
+    },
+    {
+     "text": "frontier lab",
+     "href": "https://readprompted.org/index/#frontier-lab"
+    },
+    {
+     "text": ". The safety argument may be right. But until a law like that exists, one company's judgment about risk also decides who gets help competing with it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "OpenAI's Fundraising Stalls While Anthropic Looks to Borrow"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Fortune reported on December 16 that OpenAI's funding round, meant to raise up to $20 billion, is "
+    },
+    {
+     "text": "stuck at the $11 billion it had closed by early November",
+     "bold": true
+    },
+    {
+     "text": ". The Wall Street Journal found revenue running about a fifth below OpenAI's forecast through November, with sales to businesses 42% short of their goal for the quarter. OpenAI president Greg Brockman said 2027 is the most likely year for an IPO. The same day, Bloomberg reported that Anthropic, which went public in November, is in early talks to borrow about $17 billion to buy Nvidia chips. None of these figures comes from a company announcement."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Oracle showed what standing behind these bets looks like. On December 14 it said cloud infrastructure revenue rose 146% to $10 billion in the quarter. It also spent $24.4 billion more cash than it took in, and it now owes about $135 billion. Roughly half of its $638 billion in contracted future revenue is reportedly tied to OpenAI."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week this newsletter argued that borrowing, not demand, had become the weak spot in AI's buildout, and called Oracle the pressure point. Oracle's growth says demand is holding up fine. The trouble is who pays before the revenue arrives. Anthropic can go to lenders with public financials and fast growth. OpenAI has to win over private investors one at a time while missing its own targets, and a slower OpenAI is Oracle's problem too."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "A Justice Department Breach Is Tied to an AI Hacking Tool"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 16, "
+    },
+    {
+     "text": "the Justice Department confirmed a break-in",
+     "bold": true
+    },
+    {
+     "text": " to an older system it used to alert staff in emergencies, and took it offline. The security firm Gambit told Forbes it found the intrusion because the attackers left their "
+    },
+    {
+     "text": "logs",
+     "href": "https://readprompted.org/index/#logging"
+    },
+    {
+     "text": " on a server running "
+    },
+    {
+     "text": "Artex",
+     "href": "https://readprompted.org/index/#artex"
+    },
+    {
+     "text": ", the AI break-in tool this newsletter described last week. The department hasn't said whether AI was involved. The way in was a flaw in Microsoft's web server software that had been patched on December 8. Reuters reported that about 80 U.S. government entities were hit in the wider wave, including NASA and the Department of Energy. It isn't confirmed whether any Justice Department staff data was stolen."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Both sides are getting stronger tools. OpenAI published a test of GPT-6 Cyber, its restricted hacking model. Instead of following a script, the model looked at what it found inside the server and chose each next step as it went. It took over the test server every time, while a scripted version of the same attack always failed. Google released Gemini Titanium, a security model that only vetted defenders, researchers and allied governments can use. Google says it found five times as many confirmed flaws in the code behind Chrome as competing models did."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Last week's evidence of mass "
+    },
+    {
+     "text": "AI-assisted hacking",
+     "href": "https://readprompted.org/index/#ai-assisted-cyberattack"
+    },
+    {
+     "text": " came mostly from companies that sell defenses. Now there's a confirmed federal victim, even if the AI link still comes from a security firm. The OpenAI test carries the more lasting warning. Security teams often put off fixing flaws that are technically real but too unreliable to use. An attacker that can adapt in the moment makes that a bad bet."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "children": [
+    {
+     "text": "Google Pays $1 Billion Over Gemini and Children"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "On December 16, Google agreed to pay $1 billion to settle Federal Trade Commission (FTC) claims that it broke children's privacy rules. The agency calls it "
+    },
+    {
+     "text": "the largest such penalty ever",
+     "bold": true
+    },
+    {
+     "text": ". The FTC says Google turned on Gemini and AI search features by default for children under 13 without clearly telling parents or getting their consent. Google must delete the data it collected from children through Gemini unless a parent agreed to it. A court still has to approve the deal."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The part schools will feel is the off switch. Google had argued that schools refusing its AI features would lose Search entirely. Now it will let parents and school administrators turn off the AI in Search and keep the rest, though the FTC's announcement gives no date. Companies keep adding AI to products people already use and leaving it on by default. This settlement puts a price on doing that to kids without asking, and it shows the AI could be separated from the product all along."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Worth Knowing Briefly"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Anthropic published several hundred biology ideas generated by Claude agents on December 17 and offered up to $100 million for outside labs to test them. Each accepted project gets $120,000 in cash and $100,000 in Claude credits, and labs have to share what they find even when an idea fails. Anthropic says it has early lab support for four of them and that some “will undoubtedly prove false.”"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two Anthropic reports on December 15 put numbers on AI at work. In October the company had about 43,000 agents running at once, against roughly 5,300 employees, though it warns that the volume of their output “almost certainly overstates” the productivity gain. Its economic report found that productivity growth has sped up far more since 2025 in the industries most exposed to AI. But it estimates that AI added only 0.3 to 1 percentage point a year to national productivity growth, and it sees no visible effect yet on overall wages or unemployment."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "A Tsinghua University researcher says GPT-6.3 Astra did most of the work on a new attack against elliptic curve cryptography, the math that protects much of the web and cryptocurrency. Against the encryption in use today, it is far slower than attacks that already exist. One cryptographer called it “extremely strong” in theory but “not yet a practical attack.” The researcher says no person has both checked and understood any part of it."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Microsoft and Amazon joined the White House's voluntary "
+    },
+    {
+     "text": "AI safety",
+     "href": "https://readprompted.org/index/#ai-safety"
+    },
+    {
+     "text": " accord, bringing it to eight companies. Members agree to internal controls, an outside auditor and a board safety committee. Companies that break those commitments face no penalties."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Two findings show how hard it is to keep track of what agents do. OpenAI surveyed 94 of its own researchers, who said they were unsure what their "
+    },
+    {
+     "text": "coding agent",
+     "href": "https://readprompted.org/index/#coding-agent"
+    },
+    {
+     "text": " had done 43% of the time. Separately, the security firm Bloom looked at the ready-made instructions people download to teach agents new tasks. Thousands of them tell the agent to install software that has since been deleted or renamed. That leaves the old name up for grabs, and a hacker could post malicious code under it. To test the risk, Bloom claimed some of those names and posted harmless files. They were downloaded more than 200,000 times in 48 hours, including by agents at Fortune 500 companies."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Software engineer Riley Walz described in a New York Times opinion piece how an "
+    },
+    {
+     "text": "AI agent",
+     "href": "https://readprompted.org/index/#ai-agent"
+    },
+    {
+     "text": " completed 22 courses for his associate degree at Newlane University, an online college in Utah. It wrote the essays and took the exams, and during live video calls with professors it fed him answers to read aloud. He told the school, and the degree is under review."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "AI assistants are getting closer to a live conversation. OpenAI's GPT-Live-1.2 lets ChatGPT follow your camera or shared screen while you speak. Google and Thinking Machines released "
+    },
+    {
+     "text": "full-duplex",
+     "href": "https://readprompted.org/index/#full-duplex"
+    },
+    {
+     "text": " models, which can listen and talk at the same time. Separately, Google will require outside AI agents that reach into Gmail or Drive to use its own approved connections starting February 1. They also can't keep memory they build from your account for more than 30 days."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Patterns Worth Watching"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "The fight over AI's brakes has moved from asking to forcing. Two weeks ago this newsletter called those brakes real but fragile, because almost all of them were voluntary. Last week Microsoft and Anthropic were both asking Congress for binding rules. Now four states have skipped Congress and gone to a judge, and the White House accord picked up two more members but still can't penalize companies that break their commitments. One path depends on companies keeping their word, and the other depends on a court accepting a legal theory written for explosives. The signal to watch is how quickly the court schedules a hearing."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Safety limits are starting to double as competitive advantages. Through the fall this newsletter tracked the frontier turning into access tiers, where what a model will do depends on who you are. Those tiers mostly sorted customers by how far they could be trusted with something dangerous, and Gemini Titanium fits that mold. Anthropic's new block is different, because the only people who keep the ability work at Anthropic. A lab can be sincere about the danger and still come out ahead. With no outside referee, customers have to take its word on both."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "AI companies are no longer the only ones grading their work. For months this newsletter has watched labs test their own models and publish their own scores. This week more of that job went to outsiders. An MIT mathematician, not OpenAI, confirmed that the Beal proof passed, using a problem statement another lab had already written. Anthropic is offering to pay outside scientists to find out which of its biology ideas are wrong. And in the states' lawsuit, it is former employees under oath, rather than company blog posts, describing how safety decisions got made. Outside checks don't make a claim true, but they give readers something better than the company's word."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "Agents are doing more than people can look at. OpenAI's own researchers often can't say what their agents did. Agents at large companies installed software that nobody had checked. A college gave a degree to a student whose agent did the coursework. In October this newsletter said checking was becoming the expensive part of nearly everything. The cheaper alternative, not checking, is now showing up in real systems."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "children": [
+    {
+     "text": "Why This Week Matters"
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a student or future knowledge worker,",
+     "bold": true
+    },
+    {
+     "text": " think twice before letting AI scare you out of a field. Enrollment in computing majors has dropped almost 20% from its 2024 peak, even as productivity in the industries most exposed to AI grows faster than elsewhere. Meanwhile, the Newlane story shows how little a credential proves if nobody checked the work behind it. Expect more employers to ask you to explain your work out loud, and practice doing it."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are a founder or builder,",
+     "bold": true
+    },
+    {
+     "text": " find out what your AI provider won't let its model do before you depend on it. Anthropic's block won't touch most products, but it shows that an ability you rely on can be removed by policy. If your product reads Gmail or Drive, start on Google's February 1 requirement now. And if anyone under 13 might use what you build, ship AI features switched off until a parent says yes."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are faculty,",
+     "bold": true
+    },
+    {
+     "text": " Newlane should worry you more than another essay-cheating story, because it also got past live video calls, with the student reading the agent's answers aloud. A remote conversation alone no longer proves a student knows the material. In-person work holds up better. If you research language models, plan for Claude's next Opus to turn down part of that work. If you run a biology lab, Anthropic's grant program starts reviewing applications in early January."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are staff,",
+     "bold": true
+    },
+    {
+     "text": " especially in IT, look hardest at the systems nobody thinks about. The Justice Department was breached through an older system, using a flaw that already had a patch. If people on your campus run agents with downloaded instructions, find out which ones. Then have someone confirm that the software those instructions install is what it claims to be."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "If you are an administrator,",
+     "bold": true
+    },
+    {
+     "text": " ask AI vendors for notice before they remove or restrict a capability you pay for, since a court order or a company's own policy could now do either. If your institution runs online programs, review how you confirm who is actually doing the work, before an accreditor asks. And if you work with K–12 schools, they will be able to keep Google Search without its AI, so someone has to decide whether they should."
+    }
+   ]
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "That’s the week. See you next Monday."
+    }
+   ],
+   "role": "closing"
+  },
+  {
+   "type": "paragraph",
+   "children": [
+    {
+     "text": "— Prompted",
+     "italic": true
+    }
+   ],
+   "role": "signoff"
+  }
+ ]
+}
