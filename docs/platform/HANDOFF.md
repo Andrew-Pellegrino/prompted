@@ -1,6 +1,6 @@
 # Prompted platform: handoff
 
-Last updated December 13, 2026 (Sunday checkpoint). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
+Last updated December 20, 2026 (Sunday checkpoint). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
 
 ## Goal
 
@@ -8,46 +8,42 @@ A fully independent Prompted publishing platform: website, archive, subscriber d
 publishing, scheduling, sending and analytics, with no beehiiv and no Miami University infrastructure,
 at $0. beehiiv keeps running only as a safety net until an owner-approved cutover.
 
-## Current state (December 13, 2026). Read this first; everything below it is history.
+## Current state (December 20, 2026). Read this first; everything below it is history.
 
 Rewritten at the end of every Sunday workflow (CLAUDE.md, "Keeping state across sessions"). Keep it short, dated
 and free of private data and audience numbers.
 
 **Live.** Prompted runs on its own platform since the cutover on December 6, 2026: https://readprompted.org,
-mail from `brief@readprompted.org` through Amazon SES (production access granted November 22). The first send
-went out Monday December 7. beehiiv sends nothing and stays online as a frozen archive. `AUDIENCE_SENDING` is
-`enabled`, issue pages are gated, tracking is still off.
+mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and stays online as a frozen archive.
+`AUDIENCE_SENDING` is `enabled`, issue pages are gated, tracking is still off.
 
-**This week.** Issue 36 ("Week of December 6–13, 2026") is approved, deployed (hidden until 8:45 a.m.) and
-scheduled for Monday December 14, 8:45 a.m. Eastern. An earlier send for the same issue was cancelled on
-purpose; only the newer one is live. A one-off check-in reviews the send at 8:52 a.m. Monday.
+**This week.** Issue 37 ("Week of December 13–20, 2026") is approved, deployed (hidden until 8:45 a.m.) and
+scheduled as send 26 for Monday December 21, 8:45 a.m. Eastern (13:45 UTC). It is the only scheduled send. A one-off
+check-in (a scheduled message into the December 20 session) reviews it at 8:52 a.m. Monday.
 
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
 "approve" schedules the send, then this checkpoint. Procedure: `WEEKLY-RUNBOOK.md`.
 
-**Changed on December 13.**
-- Index terms are linked in the body of the issue; the "In the Prompted Index" email section is gone
-  (`INDEX_TERMS_EMAIL = ""`). The Index review moved from Monday into Sunday.
-- The Revision Harvest is the first mandatory Sunday step. Harvests now exist for the weeks ending November 29,
-  December 6 and December 13 (one each, in their weekly Drive folders).
-- "Prompted Project Context — Current" is now a Google Doc (`1CdjvkTssXq3x_Jai_XhZcp1tBd6C6E9sFMKHkBGxWsw`),
-  so Harvests can edit it like the other guidance. The older `.md` of the same name is superseded; the
-  connector cannot rename or trash it, so the owner was asked to. The Conversion Prompt, the Sunday Pipeline
-  task and "00 START HERE — Prompted Current State" point to the Doc.
-- Guidance edits from the Harvest: Production Specification (Section 5 and Pass B: live Index terms are not
-  re-explained inline) and the Conversion Prompt (rule B example: a list item carrying its own aside).
-- Dashboard password replaced (owner's private Drive doc).
+**Done on December 20.**
+- Revision Harvest for December 13–20 written in the 12-20-26 folder. Guidance changes: one sentence in the live
+  Deep Research Prompt (open the original behind a summary for claims a ranked story depends on), and two additions
+  in the live Conversion Prompt (unit, baseline or trigger examples in the cold-read pass; reread each revision-round
+  replacement as the reader who raised the note would). Production Specification and Project Context unchanged.
+- Subscriber check: no new beehiiv signups; Compare clean (only the three intentional activations differ); the
+  migration import changed nothing. The private backup was saved only in that session's scratchpad.
+- Index: Artex approved (owner's proposal) under D114 Vulnerabilities and exploits; live Index updated 2026-12-20,
+  222 terms, commit "Weekly update 2026-12-20" on `main`. Issue 37 links 15 Index terms in the body.
+- The owner asked for ideas to make the email look better while keeping the Prompted look ("don't kill the golden
+  goose"). Nothing was changed; ideas were given in chat for over the break, to be decided by the owner.
 
-**Scheduled tasks (claude.ai).** On: "Prompted Sunday Pipeline" (Sunday 12:07 p.m. Eastern; research pack,
-first draft, revision rounds; it hands off to a fresh session here for the Harvest and publishing) and the
-one-off Monday 8:52 check-in. The Monday LinkedIn post task (8:57 a.m.) was not re-checked on December 13. Off and staying off: "Prompted Index Weekly
-Update", "Prompted Revision Harvest (weekly)", "Verify first Revision Harvest run (Dec 14)". The owner was
-told to turn off any ChatGPT Weekly Setup or Revision Harvest automation.
+**Scheduled tasks (claude.ai).** On: "Prompted Sunday Pipeline" (Sunday 12:07 p.m. Eastern) and the Monday 8:52
+check-in. The Monday LinkedIn post task (8:57 a.m.) was not re-checked. Off and staying off: "Prompted Index Weekly
+Update", "Prompted Revision Harvest (weekly)", "Verify first Revision Harvest run (Dec 14)".
 
-**Open items.** Decide when to turn on click tracking (owner's November 23 plan: from the second issue after
-one tracking-on test; not done yet). Project Context §3 still has an older LinkedIn and distribution paragraph
-for a future Harvest to check.
+**Open items.** Decide when to turn on click tracking (not done yet). Project Context §3 still has an older LinkedIn
+and distribution paragraph for a future Harvest to check. Harvest watch items: an Index-linked term met in review
+without its link (the reviewer reads the DOCX, which has no links); new evidence appearing first in Patterns.
 
 ## Earlier state (November 13), history
 
