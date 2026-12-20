@@ -208,3 +208,16 @@ test('patterns: rising Index terms are counted per issue, skip everyday words, a
   assert.deepEqual(r.terms.map((t) => [t.term, t.early, t.late]), [['Open model', 0, 3]], 'one entry per destination; "approved" alone is never counted');
   assert.equal(r.terms[0].seen.length, 9);
 });
+
+test('email design v2 (test-send mock-up) adds only the headline list and headline bars', () => {
+  const i = issues.at(-1), v1 = renderIssueEmail(i, site), v2 = renderIssueEmail(i, site, { design: 'v2' });
+  assert.equal(renderIssueEmail(i, site, {}).html, v1.html, 'default rendering is unchanged');
+  assert.notEqual(v2.html, v1.html);
+  assert.equal(v2.text, v1.text, 'plain-text part unchanged');
+  const flat = squash(strip(v2.html));
+  for (const b of i.blocks) assert.ok(flat.includes(squash(blocksText([b]))), 'approved words intact');
+  const heads = i.blocks.filter((b) => b.type === 'heading' && b.level === 3).length;
+  assert.ok(heads > 0 && v2.html.includes('This week'));
+  assert.equal((v2.html.match(/border-left:4px solid/g) || []).length, heads);
+  assert.equal((v2.html.match(/<a /g) || []).length, (v1.html.match(/<a /g) || []).length, 'no links added');
+});

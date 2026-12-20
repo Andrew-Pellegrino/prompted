@@ -431,7 +431,7 @@ async function adminApi(request, env, path, url) {
     return new Response(fillRecipient(email.html, { unsubscribeUrl: site.url + '/unsubscribed/', webUrl: `${site.url}/issues/${issue.slug}/`, openPixelUrl: null }), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   }
   if (path === 'sends' && method === 'POST') return json(await prepareSend(env, (await body(request, 2000)).issue_slug, actor), 201);
-  if (path === 'sends/test' && method === 'POST') { const b = await body(request, 5000); return json(await testSend(env, b.issue_slug, b.emails, actor), 201); }
+  if (path === 'sends/test' && method === 'POST') { const b = await body(request, 5000); return json(await testSend(env, b.issue_slug, b.emails, actor, { design: b.design }), 201); }
   // Delivery diagnostic: a short personal-style message with no links, images or tracking, to an authorised
   // test inbox only. If this reaches the inbox while the newsletter does not, the cause is the links or
   // the layout; if this is filtered too, the cause is the sending account's reputation.

@@ -138,7 +138,7 @@ export async function cancelSend(env, id, actor) {
 }
 
 /** Test send: only to addresses on the TEST_RECIPIENTS allowlist. Never touches the audience. */
-export async function testSend(env, slug, emails, actor) {
+export async function testSend(env, slug, emails, actor, opts = {}) {
   const db = env.DB, allow = testAllowlist(env);
   const list = [...new Set((emails || []).map(normalizeEmail))].filter(validEmail);
   if (!list.length) throw new HttpError(400, 'Give at least one test address.');
@@ -146,8 +146,11 @@ export async function testSend(env, slug, emails, actor) {
   if (list.some((e) => SIMULATOR.test(e)) && !providerChain(await withMailSettings(env), { forTest: true }).some((p) => p.name === 'ses')) throw new HttpError(409, 'Amazon simulator addresses can only be used when Amazon SES is the sending provider.');
   if (blocked.length) throw new HttpError(403, `Not an authorised test inbox: ${blocked.join(', ')}. Add it to TEST_RECIPIENTS first.`);
   const issue = await loadIssue(env, slug), site = await siteConfig(env), email = renderIssueEmail(issue, site);
-  const res = await run(db, `INSERT INTO sends (issue_slug, kind, subject, preview, status, content_sha256, created_by, created_at, started_at) VALUES (?, 'test', ?, ?, 'sending', ?, ?, ?, ?)`,
-    slug, '[TEST] ' + email.subject, email.preview, await contentHash(issue), actor, now(), now());
+  // A test send may ask for a design mock-up ('v2'); it is kept in the test send's audience field and never
+  // applies to an issue send.
+  const design = opts.design === 'v2' ? 'v2' : null;
+  const res = await run(db, `INSERT INTO sends (issue_slug, kind, subject, preview, status, content_sha256, created_by, created_at, started_at, audience) VALUES (?, 'test', ?, ?, 'sending', ?, ?, ?, ?, ?)`,
+    slug, (design ? '[TEST design v2] ' : '[TEST] ') + email.subject, email.preview, await contentHash(issue), actor, now(), now(), JSON.stringify(design ? { design } : {}));
   const id = res.meta.last_row_id;
   // If a test inbox is also a subscriber record, the test carries that record's own unsubscribe and
   // tracking links, so the whole reader journey can be exercised. Otherwise it gets inert "test" links.
@@ -226,7 +229,8 @@ export async function processSend(env, send) {
     const track = env.TRACK_CLICKS === 'true', trackOpens = env.TRACK_OPENS === 'true';
     const tracked = (href) => (linkIdx.has(href) ? `${site.url}/r/{{TRACK}}/${linkIdx.get(href)}` : href);
     const indexTerms = links.filter((l) => l.kind === 'index_term').map((l) => ({ term: l.label, url: l.url }));
-    const email = renderIssueEmail(issue, site, { subject: send.subject, preview: send.preview, indexTerms, trackLink: track ? tracked : null });
+    const design = send.kind === 'test' ? (JSON.parse(send.audience || '{}').design || undefined) : undefined;
+    const email = renderIssueEmail(issue, site, { subject: send.subject, preview: send.preview, indexTerms, trackLink: track ? tracked : null, design });
     const { from, replyTo } = senderFor(env, provider);
     const plainWebUrl = webUrlFor(site, issue), webUrl = track ? tracked(plainWebUrl) : plainWebUrl;
     const pixelUrl = trackOpens ? `${site.url}/o/{{TRACK}}.gif` : null;

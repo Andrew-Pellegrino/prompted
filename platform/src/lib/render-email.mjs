@@ -15,9 +15,11 @@ const P = `margin:0 0 14px 0;font-family:${FONT};font-size:16px;line-height:1.55
 
 const makeLink = (track) => (href) => ({ href: track ? track(href) : href, attrs: { style: `color:${C.link};text-decoration:underline;`, target: '_blank' } });
 
-function block(b, link) {
+function block(b, link, design) {
   switch (b.type) {
     case 'heading':
+      // Design v2 (test sends only, until the owner adopts it): a short red bar beside each story headline.
+      if (design === 'v2' && b.level === 3) return `<h3 style="margin:22px 0 6px 0;padding:0 0 0 10px;border-left:4px solid ${C.red};font-family:${FONT};font-size:17px;line-height:1.3;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h3>`;
       return b.level === 2
         ? `<h2 style="margin:26px 0 12px 0;padding:0 0 6px 0;border-bottom:2px solid ${C.red};font-family:${FONT};font-size:20px;line-height:1.25;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h2>`
         : `<h3 style="margin:20px 0 6px 0;font-family:${FONT};font-size:17px;line-height:1.3;font-weight:bold;color:${C.ink};">${renderRuns(b.children, { link })}</h3>`;
@@ -50,6 +52,29 @@ function indexTermsBlock(terms, tl) {
 </td></tr>`;
 }
 
+/**
+ * Design v2 "This week" list: the story headlines exactly as approved, in order, as plain text (no links,
+ * so nothing new is added for spam filters). Placed after the opening paragraph.
+ */
+function thisWeekBlock(issue) {
+  const heads = issue.blocks.filter((b) => b.type === 'heading' && b.level === 3).map((b) => runsText(b.children).trim());
+  if (!heads.length) return '';
+  const rows = heads.map((h) => `<tr><td valign="top" width="14" style="width:14px;padding:3px 0 0 0;font-family:${FONT};font-size:15px;line-height:1.45;color:${C.red};font-weight:bold;">&#8250;</td><td style="padding:3px 0;font-family:${FONT};font-size:15px;line-height:1.45;color:${C.ink};">${esc(h)}</td></tr>`).join('');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 18px 0;background:#f7f6f2;"><tr><td style="padding:14px 16px 12px 16px;">
+<p style="margin:0 0 6px 0;font-family:${FONT};font-size:12px;line-height:1.4;font-weight:bold;letter-spacing:0.08em;text-transform:uppercase;color:${C.red};">This week</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>
+</td></tr></table>`;
+}
+
+function bodyHtml(issue, link, design) {
+  const parts = issue.blocks.map((b) => block(b, link, design));
+  if (design === 'v2') {
+    const firstSection = issue.blocks.findIndex((b) => b.type === 'heading' && b.level === 2);
+    if (firstSection > 0) parts.splice(firstSection, 0, thisWeekBlock(issue));
+  }
+  return parts.join('\n');
+}
+
 /** Subject and preview text derive from the issue; both can be overridden per send. */
 // Matches the established subject line: "Prompted | Your Weekly AI Brief | Week of November 1–8".
 export const emailSubject = (issue, site) => `${site.name} | ${site.tagline} | ${mastheadWeek(issue.week)}`;
@@ -58,6 +83,7 @@ export const emailPreview = (issue) => issue.subtitle || '';
 export function renderIssueEmail(issue, site, opts = {}) {
   const subject = opts.subject || emailSubject(issue, site);
   const preview = opts.preview ?? emailPreview(issue);
+  // opts.design: 'v2' only for owner-requested design mock-ups on test sends; default rendering is unchanged.
   // opts.trackLink(href) may return a redirect URL (click tracking); visible text is never changed.
   const link = makeLink(opts.trackLink);
   const tl = (href) => (opts.trackLink ? opts.trackLink(href) : href); // template links are tracked the same way
@@ -99,7 +125,7 @@ ${centre(`font-size:15px;line-height:1.4;color:${C.sub};padding-bottom:4px;`, es
 ${centre(`font-size:15px;line-height:1.4;color:${C.sub};padding-bottom:18px;`, esc(site.attribution))}
 <tr><td class="pad" style="padding:0 24px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="3" style="height:3px;line-height:3px;font-size:3px;background:${C.red};">&nbsp;</td></tr></table></td></tr>
 <tr><td class="pad" style="padding:22px 24px 8px 24px;">
-${issue.blocks.map((b) => block(b, link)).join('\n')}
+${bodyHtml(issue, link, opts.design)}
 </td></tr>
 ${terms.length ? indexTermsBlock(terms, tl) : ''}
 <tr><td class="pad" style="padding:18px 24px 0 24px;">
