@@ -34,6 +34,9 @@ approved": Revision Harvest first, subscriber check, Index review and publish, i
   migration import changed nothing. The private backup was saved only in that session's scratchpad.
 - Index: Artex approved (owner's proposal) under D114 Vulnerabilities and exploits; live Index updated 2026-12-20,
   222 terms, commit "Weekly update 2026-12-20" on `main`. Issue 37 links 15 Index terms in the body.
+- Monday check-in, December 21, 2026: send 26 (issue 37) went out on time (started 8:45, finished 8:49 a.m. Eastern),
+  status sent, QA clean, no bounces, complaints, failures or skips; a handful were still awaiting Amazon's delivery
+  report at 8:52. The issue page is live and on the home page and feed.
 - The owner asked for ideas to make the email look better while keeping the Prompted look ("don't kill the golden
   goose"). After a mock-up, the owner kept only the red side bar beside each story headline and dropped a "This week"
   headline box (it looked out of place). The bar is now the standard email style in `render-email.mjs`, committed to
