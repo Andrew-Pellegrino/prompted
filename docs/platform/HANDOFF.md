@@ -13,6 +13,11 @@ at $0. beehiiv keeps running only as a safety net until an owner-approved cutove
 Rewritten at the end of every Sunday workflow (CLAUDE.md, "Keeping state across sessions"). Keep it short, dated
 and free of private data and audience numbers.
 
+**In progress, December 27 (issue 38, "Week of December 20–27, 2026").** The final draft is approved. Done: the Revision
+Harvest (in the 12-27-26 folder; no guidance changed), the subscriber check (Compare clean, delta imported, private
+backup taken) and a clean conversion dry run. Waiting for the owner's decision on one Index candidate, METR (proposed
+under D042 Evaluation). Next: publish the Index, link the terms, build, deploy, test email. Nothing is scheduled yet.
+
 **Live.** Prompted runs on its own platform since the cutover on December 6, 2026: https://readprompted.org,
 mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and stays online as a frozen archive.
 `AUDIENCE_SENDING` is `enabled`, issue pages are gated, tracking is still off.
