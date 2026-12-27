@@ -1,6 +1,6 @@
 # Prompted platform: handoff
 
-Last updated December 20, 2026 (Sunday checkpoint). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
+Last updated December 27, 2026 (Sunday checkpoint). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
 
 ## Goal
 
@@ -8,51 +8,43 @@ A fully independent Prompted publishing platform: website, archive, subscriber d
 publishing, scheduling, sending and analytics, with no beehiiv and no Miami University infrastructure,
 at $0. beehiiv keeps running only as a safety net until an owner-approved cutover.
 
-## Current state (December 20, 2026). Read this first; everything below it is history.
+## Current state (December 27, 2026). Read this first; everything below it is history.
 
 Rewritten at the end of every Sunday workflow (CLAUDE.md, "Keeping state across sessions"). Keep it short, dated
 and free of private data and audience numbers.
-
-**In progress, December 27 (issue 38, "Week of December 20–27, 2026").** Done: the Revision Harvest (no guidance changed),
-the subscriber check, the Index (38 issues, METR added under D042, live on `main`), the issue file (19 Index links),
-the production deploy (issue hidden until Monday 8:45 a.m. Eastern) and one test email to the owner's inbox, read and
-clean. Waiting for the owner's second "approve". Next: recheck whether the chip bill was signed, prepare the send, approve,
-schedule for Monday December 28, 8:45 a.m. Eastern, set the 8:52 check-in, rewrite this section. Nothing is scheduled yet.
 
 **Live.** Prompted runs on its own platform since the cutover on December 6, 2026: https://readprompted.org,
 mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and stays online as a frozen archive.
 `AUDIENCE_SENDING` is `enabled`, issue pages are gated, tracking is still off.
 
-**This week.** Issue 37 ("Week of December 13–20, 2026") is approved, deployed (hidden until 8:45 a.m.) and
-scheduled as send 26 for Monday December 21, 8:45 a.m. Eastern (13:45 UTC). It is the only scheduled send. A one-off
-check-in (a scheduled message into the December 20 session) reviews it at 8:52 a.m. Monday.
+**This week.** Issue 38 ("Week of December 20–27, 2026") is approved, deployed (hidden until 8:45 a.m.) and
+scheduled as send 28 for Monday December 28, 8:45 a.m. Eastern (13:45 UTC). It is the only scheduled send. A one-off
+check-in (a scheduled message into the December 27 session) reviews it at 8:52 a.m. Monday. As of Sunday afternoon
+there was no report that Trump had signed the chip bill, which the issue's opening says he will sign.
 
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
 "approve" schedules the send, then this checkpoint. Procedure: `WEEKLY-RUNBOOK.md`.
 
-**Done on December 20.**
-- Revision Harvest for December 13–20 written in the 12-20-26 folder. Guidance changes: one sentence in the live
-  Deep Research Prompt (open the original behind a summary for claims a ranked story depends on), and two additions
-  in the live Conversion Prompt (unit, baseline or trigger examples in the cold-read pass; reread each revision-round
-  replacement as the reader who raised the note would). Production Specification and Project Context unchanged.
+**Done on December 27.**
+- Revision Harvest for December 20–27 written in the 12-27-26 folder. No guidance changes. Watch items: organizations
+  that keep coming up without an Index entry, and sources left at the end of a long sentence.
 - Subscriber check: no new beehiiv signups; Compare clean (only the three intentional activations differ); the
   migration import changed nothing. The private backup was saved only in that session's scratchpad.
-- Index: Artex approved (owner's proposal) under D114 Vulnerabilities and exploits; live Index updated 2026-12-20,
-  222 terms, commit "Weekly update 2026-12-20" on `main`. Issue 37 links 15 Index terms in the body.
-- Monday check-in, December 21, 2026: send 26 (issue 37) went out on time (started 8:45, finished 8:49 a.m. Eastern),
-  status sent, QA clean, no bounces, complaints, failures or skips; a handful were still awaiting Amazon's delivery
-  report at 8:52. The issue page is live and on the home page and feed.
-- The owner asked for ideas to make the email look better while keeping the Prompted look ("don't kill the golden
-  goose"). After a mock-up, the owner kept only the red side bar beside each story headline and dropped a "This week"
-  headline box (it looked out of place). The bar is now the standard email style in `render-email.mjs`, committed to
-  `platform-dev` but NOT deployed, so send 26 keeps the old look. It ships with issue 38's normal Sunday deploy.
+- Index: METR approved under D042 Evaluation; live Index updated 2026-12-27, 223 terms, commit "Weekly update
+  2026-12-27" on `main`. Issue 38 links 19 Index terms in the body.
+- First issue with the red side bar beside story headlines (the owner's December 20 choice, now the standard email
+  style).
 
-**Scheduled tasks (claude.ai).** On: "Prompted Sunday Pipeline" (Sunday 12:07 p.m. Eastern) and the Monday 8:52
-check-in. The Monday LinkedIn post task (8:57 a.m.) was not re-checked. Off and staying off: "Prompted Index Weekly
+**Previous send.** Send 26 (issue 37) went out on time on December 21 with no bounces, complaints or failures.
+
+**Scheduled tasks (claude.ai).** On: "Prompted Sunday Pipeline" (Sunday 12:07 p.m. Eastern) the Monday 8:52
+check-in, "Prompted LinkedIn Post" (Monday 8:57 a.m., reads our feed) and the one-time "Prompted 2026 Year in
+Review" (January 1, 2027, 12:07 a.m. Eastern; drafts only, then hands off to a session here). Off and staying off: "Prompted Index Weekly
 Update", "Prompted Revision Harvest (weekly)", "Verify first Revision Harvest run (Dec 14)".
 
-**Open items.** Decide when to turn on click tracking (not done yet). Project Context §3 still has an older LinkedIn
+**Open items.** The Year in Review is not a dated week: check that `docx-to-issue.mjs`, `new-issue` and the send date
+handle it before promising a send, and ask the owner for the date. Decide when to turn on click tracking (not done yet). Project Context §3 still has an older LinkedIn
 and distribution paragraph for a future Harvest to check. Harvest watch items: an Index-linked term met in review
 without its link (the reviewer reads the DOCX, which has no links); new evidence appearing first in Patterns.
 
