@@ -44,7 +44,8 @@ Review" (January 1, 2027, 12:07 a.m. Eastern; drafts only, then hands off to a s
 Update", "Prompted Revision Harvest (weekly)", "Verify first Revision Harvest run (Dec 14)".
 
 **Open items.** The Year in Review is not a dated week: check that `docx-to-issue.mjs`, `new-issue` and the send date
-handle it before promising a send, and ask the owner for the date. Decide when to turn on click tracking (not done yet). Project Context §3 still has an older LinkedIn
+handle it before promising a send, and ask the owner for the date. Open and click tracking: approved by the owner December 27 for the issue after No. 38. Deploy the
+switches only after send 28 has finished, then a test email to the owner (`ANALYTICS.md`, "Turning tracking on"). Project Context §3 still has an older LinkedIn
 and distribution paragraph for a future Harvest to check. Harvest watch items: an Index-linked term met in review
 without its link (the reviewer reads the DOCX, which has no links); new evidence appearing first in Patterns.
 

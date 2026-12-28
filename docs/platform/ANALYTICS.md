@@ -64,7 +64,13 @@ The dashboard always shows it next to the raw figures, labelled as an estimate.
 
 Adopted by the owner on November 13 (`INDEX_TERMS_EMAIL = "on"`), dropped on December 13 (`INDEX_TERMS_EMAIL = ""`) in favour of Index links in the body. It adds a
 
-## Turning tracking on (owner's decision, not yet given)
+## Turning tracking on
+
+**The owner approved it on December 27, 2026, starting with the issue after No. 38, with a test email to the owner first.**
+Do not deploy the switches before send 28 (Monday December 28) has finished: they apply to every send. The public privacy
+page already describes opens and clicks. Miami's winter break runs until classes start on January 25, 2027, so
+open rates before then are a low baseline, not a verdict on the content. The original plan was:
+
 
 1. Seed round without tracking (approved sends to the seed inboxes, including Miami addresses).
 2. The same seed with `TRACK_OPENS` and `TRACK_CLICKS` set to `"true"`.
