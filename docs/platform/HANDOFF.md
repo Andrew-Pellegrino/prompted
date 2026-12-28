@@ -17,10 +17,10 @@ and free of private data and audience numbers.
 mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and stays online as a frozen archive.
 `AUDIENCE_SENDING` is `enabled`, issue pages are gated, tracking is still off.
 
-**This week.** Issue 38 ("Week of December 20–27, 2026") is approved, deployed (hidden until 8:45 a.m.) and
-scheduled as send 28 for Monday December 28, 8:45 a.m. Eastern (13:45 UTC). It is the only scheduled send. A one-off
-check-in (a scheduled message into the December 27 session) reviews it at 8:52 a.m. Monday. As of Sunday afternoon
-there was no report that Trump had signed the chip bill, which the issue's opening says he will sign.
+**This week.** Issue 38 ("Week of December 20–27, 2026") went out as send 28 on Monday December 28 (started 8:45,
+finished 8:49 a.m. Eastern): status sent, no permanent bounces, failures or holds, and it reached the owner's personal inbox.
+The issue page is live and on the home page, archive and feed. The owner's Miami inbox is a test inbox, not a subscriber,
+so it does not receive the real sends. No issue send is scheduled.
 
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
