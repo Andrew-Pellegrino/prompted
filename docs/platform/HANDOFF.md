@@ -15,7 +15,7 @@ and free of private data and audience numbers.
 
 **Live.** Prompted runs on its own platform since the cutover on December 6, 2026: https://readprompted.org,
 mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and stays online as a frozen archive.
-`AUDIENCE_SENDING` is `enabled`, issue pages are gated, tracking is still off.
+`AUDIENCE_SENDING` is `enabled`, issue pages are gated. Open and click tracking is on since December 28.
 
 **This week.** Issue 38 ("Week of December 20–27, 2026") went out as send 28 on Monday December 28 (started 8:45,
 finished 8:49 a.m. Eastern): status sent, no permanent bounces, failures or holds, and it reached the owner's personal inbox.
@@ -44,8 +44,9 @@ Review" (January 1, 2027, 12:07 a.m. Eastern; drafts only, then hands off to a s
 Update", "Prompted Revision Harvest (weekly)", "Verify first Revision Harvest run (Dec 14)".
 
 **Open items.** The Year in Review is not a dated week: check that `docx-to-issue.mjs`, `new-issue` and the send date
-handle it before promising a send, and ask the owner for the date. Open and click tracking: approved by the owner December 27 for the issue after No. 38. Deploy the
-switches only after send 28 has finished, then a test email to the owner (`ANALYTICS.md`, "Turning tracking on"). Project Context §3 still has an older LinkedIn
+handle it before promising a send, and ask the owner for the date. Open and click tracking went on December 28 after a clean test to the owner's
+Miami inbox; the personal Gmail test is still to be sent from the dashboard by the owner (`ANALYTICS.md`, "Turning tracking on"). Read the first
+tracked issue's report by group and switch tracking off if Miami placement looks worse. Project Context §3 still has an older LinkedIn
 and distribution paragraph for a future Harvest to check. Harvest watch items: an Index-linked term met in review
 without its link (the reviewer reads the DOCX, which has no links); new evidence appearing first in Patterns.
 

@@ -62,12 +62,10 @@ FROM_EMAIL = "brief@readprompted.org"
 PREVIEW_CONFIRMATIONS = ""
 SEND_CHUNK = "20"
 QUOTA_RESERVE = "10"
-# Off by default: tracking pixels and redirect links make mail from a new sender look like bulk mail.
-# Turn on only once the sender has an established reputation.
-# First-party open and click tracking (engagement.mjs). Off until the owner authorises the inbox-placement
-# tests: the plan is a seed round without tracking, then the same seed with it, and only then real use.
-TRACK_OPENS = "false"
-TRACK_CLICKS = "false"
+# First-party open and click tracking (engagement.mjs). On since December 28, 2026, approved by the owner after a
+# clean test. Applies to every send. Set both to "false" and redeploy if inbox placement gets worse.
+TRACK_OPENS = "true"
+TRACK_CLICKS = "true"
 # "In the Prompted Index" block in the email: "" (off), "preview" (dashboard preview and test sends only)
 # or "on" (every send). Adopted by the owner on November 13; dropped on December 13 in favour of
 # linking Index terms where they appear in the body.

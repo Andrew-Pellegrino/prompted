@@ -119,8 +119,8 @@ SITE_URL=https://readprompted.org SITE_ENV=production INDEX_SOURCE=main npm run 
 - Every SES message carries the tag `prompted_send`; Amazon's signed Send report settles people whose run was
   interrupted (never blindly resent). `seed-check@readprompted.org` is routed to the Worker, which keeps the
   receiving server's authentication headers (`/api/admin/inbound-checks`).
-- Engagement tracking is first-party only and **off** (`TRACK_OPENS`, `TRACK_CLICKS`) until the owner
-  authorises inbox-placement tests. Tracking URLs carry a random per-send `track_id`, never the subscriber
+- Engagement tracking is first-party only and **on** (`TRACK_OPENS`, `TRACK_CLICKS`) since December 28, 2026, approved by the
+  owner; it applies to every send, tests included. Tracking URLs carry a random per-send `track_id`, never the subscriber
   token. Keep click redirects limited to stored `http(s)` links and keep them working when recording fails.
   Amazon's own open and click tracking stays off. The "In the Prompted Index" email section was dropped on December 13 (`INDEX_TERMS_EMAIL = ""`): Index terms are linked in the body instead (WEEKLY-RUNBOOK.md, Sunday recipe step 3).
 - **The preview database holds the REAL subscriber ledger as private staging (since November 12).** See

@@ -5,8 +5,8 @@ Decided by the owner on November 12, 2026: Prompted measures opens and clicks wi
 the owner, because it would add a second pixel and route every link through an Amazon address. SES's
 delivery, bounce, complaint, reject, delay, rendering-failure and subscription reports stay on.
 
-**Current state: built, tested, deployed, and switched off** (`TRACK_OPENS` and `TRACK_CLICKS` are
-`"false"`). It stays off for real sending until the owner authorises the inbox-placement tests.
+**Current state: on since December 28, 2026** (`TRACK_OPENS` and `TRACK_CLICKS` are `"true"`), after send 28 had
+finished. The issue after No. 38 is the first real send with tracking.
 
 ## What is measured
 
@@ -67,7 +67,12 @@ Adopted by the owner on November 13 (`INDEX_TERMS_EMAIL = "on"`), dropped on Dec
 ## Turning tracking on
 
 **The owner approved it on December 27, 2026, starting with the issue after No. 38, with a test email to the owner first.**
-Do not deploy the switches before send 28 (Monday December 28) has finished: they apply to every send. The public privacy
+The switches were deployed on December 28 after send 28 had finished; they apply to every send. One tracking-on test
+to the owner's Miami inbox arrived in the Inbox and was still there three minutes later; all 22 tracked links reached
+the right page, the pixel loaded, the unsubscribe link was direct, and automated events were kept out of the human
+estimate. The matching test to the owner's personal Gmail was not sent (a session privacy guard blocks that address;
+the owner can send it from the dashboard). That Miami account may have a "never send to Spam" Gmail rule, so the test
+does not show how Google treats other mailboxes. After the first tracked issue, compare Miami with other groups. The public privacy
 page already describes opens and clicks. Miami's winter break runs until classes start on January 25, 2027, so
 open rates before then are a low baseline, not a verdict on the content. The original plan was:
 
