@@ -22,6 +22,13 @@ finished 8:49 a.m. Eastern): status sent, no permanent bounces, failures or hold
 The issue page is live and on the home page, archive and feed. The owner's Miami inbox is a test inbox, not a subscriber,
 so it does not receive the real sends. No issue send is scheduled.
 
+**In progress (January 1, 2027): the 2026 Year in Review, a one-time extra issue.** Issue 39, `2026-year-in-review`, is
+deployed but hidden; the next weekly issue is No. 40. Done: Revision Harvest, subscriber check (clean), test email (send 30).
+Waiting for the owner's send date and second "approve". **Its send date in the issue file, February 1, 2027, is only a
+placeholder:** set the real `nominal_send_date` and redeploy before scheduling. Until that happens every list page hides all
+held issues, so a weekly issue would not appear in the lists on its Monday. Settle this one first.
+The owner wants an AI disclosure line on the website only, never in an issue. There is no About page yet; a preview is with them.
+
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
 "approve" schedules the send, then this checkpoint. Procedure: `WEEKLY-RUNBOOK.md`.
