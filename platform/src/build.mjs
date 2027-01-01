@@ -149,7 +149,7 @@ ${body}
   <a class="foot-lockup" href="/"><picture><source srcset="/img/lockup-dark.png" media="(prefers-color-scheme: dark)"><img src="/img/lockup-light.png" width="80" height="63" alt="Miami University, John W. Altman Institute for Entrepreneurship"></picture></a>
   <div class="foot-main">
     <nav aria-label="Footer"><a href="/">This week</a><a href="/issues/">Archive</a><a href="/index/">Index</a><a href="${esc(subscribeHref(site, 'footer'))}">Subscribe</a><a href="/feed.xml">RSS</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav>
-    <p>© ${new Date().getUTCFullYear()} ${esc(site.name)}. Written by ${esc(site.author)}. ${esc(site.attribution)}.</p>
+    <p>© ${new Date().getUTCFullYear()} ${esc(site.name)}. Edited by ${esc(site.author)}. ${esc(site.attribution)}.</p>
   </div>
 </div></footer>
 <script src="/assets/site.js?v=${site.asset_v?.js || ''}" defer></script>
