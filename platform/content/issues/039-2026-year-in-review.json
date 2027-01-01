@@ -8,12 +8,12 @@
   "label": "The Year in AI: 2026",
   "start": "2026-01-01",
   "end": "2026-12-31",
-  "nominal_send_date": "2027-02-01",
+  "nominal_send_date": "2027-01-01",
   "nominal_send_time": "08:45"
  },
  "subtitle": "AI broke into companies, proved famous theorems and helped build its replacements. The question now is who gets to stop it.",
  "publication": {
-  "date": "2027-02-01",
+  "date": "2027-01-01",
   "basis": "platform_scheduled_send"
  },
  "source": {
@@ -466,7 +466,14 @@
      "href": "https://readprompted.org/index/#pretraining"
     },
     {
-     "text": ", the first stage of building a large language model. Anthropic's own researchers keep that ability. Google had the opposite problem. It disclosed on December 29 that an intruder had copied code from two Gemini 4 models over Christmas. Google hasn't said how much was taken."
+     "text": ", the first stage of building a "
+    },
+    {
+     "text": "large language model",
+     "href": "https://readprompted.org/index/#llm"
+    },
+    {
+     "text": ". Anthropic's own researchers keep that ability. Google had the opposite problem. It disclosed on December 29 that an intruder had copied code from two Gemini 4 models over Christmas. Google hasn't said how much was taken."
     }
    ]
   },
