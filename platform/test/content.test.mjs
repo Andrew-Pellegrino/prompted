@@ -140,6 +140,25 @@ test('CSV round-trips quotes, commas, newlines and neutralises formulas', () => 
   assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`) && csv.includes('"plain, text"'));
 });
 
+test('a one-time year in review keeps its own headings, closing line, name and send slot; weekly issues are untouched', async () => {
+  const { importIssueText } = await import('../src/lib/import-text.mjs');
+  const md = (head, closing = 'That’s the year. See you next Monday.') => [head, '> A summary.', '', 'One opening paragraph.', '', '## The Biggest Developments of 2026', '', '### A Story', '', 'Body with **an anchor**.', '',
+    '## Worth Knowing Briefly', '', 'A brief.', '', '## Patterns Worth Watching', '', 'A pattern.', '', '## Why This Year Matters', '', '**If you are faculty,** a lens.', '', closing, '', '— Prompted'].join('\n');
+  const y = importIssueText(md('# The Year in AI: 2026 | send 2027-01-02 09:30'), { number: 39 });
+  assert.deepEqual([y.slug, y.title, mastheadWeek(y.week)], ['2026-year-in-review', 'Prompted — The Year in AI: 2026', 'The Year in AI: 2026']);
+  assert.equal(scheduledSendFor(y.week).utc, '2027-01-02T14:30:00.000Z');
+  const qa = runQA(y, site, { strict: true });
+  assert.equal(qa.ok, true, JSON.stringify(qa.findings));
+  const html = renderIssueEmail(y, site);
+  assert.equal(html.subject, 'Prompted | Your Weekly AI Brief | The Year in AI: 2026');
+  assert.ok(!/Week of/.test(html.html + html.text));
+  // the weekly closing line is wrong here, and the year headings are wrong in a weekly issue
+  assert.ok(runQA(importIssueText(md('# The Year in AI: 2026 | send 2027-01-02', CLOSING_LINE)), site).findings.some((f) => f.code === 'closing'));
+  assert.ok(runQA(importIssueText(md('# Week of December 27, 2026–January 3, 2027')), site).findings.some((f) => f.code === 'sections-missing'));
+  assert.throws(() => importIssueText(md('# The Year in AI: 2026')), /first line/);
+  assert.ok('2027-01-03' > y.week.end, 'the next weekly issue still follows on');
+});
+
 test('closing line constant matches the production specification', () => assert.equal(CLOSING_LINE, 'That’s the week. See you next Monday.'));
 
 test('approved text imports without changing a word, and round-trips an existing issue', async () => {

@@ -1,5 +1,5 @@
 // Automated pre-send QA. Returns findings; "error" blocks approval, "warn" needs a human look.
-import { CLOSING_LINE, SIGNOFF_LINE, SECTION_ORDER, runsText, sections, wordCount, blocksText } from './issue-model.mjs';
+import { houseFormat, SIGNOFF_LINE, runsText, sections, wordCount, blocksText } from './issue-model.mjs';
 import { renderIssueEmail, EMAIL_WIDTH } from './render-email.mjs';
 import { renderIssueWeb } from './render-web.mjs';
 import { mastheadWeek, scheduledSendFor } from './weeks.mjs';
@@ -18,6 +18,7 @@ export function runQA(issue, site, ctx = {}) {
   const f = [];
   const add = (level, code, message) => f.push({ level, code, message });
   const strict = ctx.strict !== false;
+  const { sections: SECTION_ORDER, closing: CLOSING_LINE } = houseFormat(issue), special = !!issue.week.kind;
   const secs = sections(issue);
   const titles = secs.slice(1).map((s) => s.title);
 
@@ -37,10 +38,10 @@ export function runQA(issue, site, ctx = {}) {
 
   // Dates
   const span = (new Date(issue.week.end) - new Date(issue.week.start)) / 864e5;
-  if (span < 6 || span > 7) add('warn', 'week-span', `Week spans ${span} days.`);
+  if (!special && (span < 6 || span > 7)) add('warn', 'week-span', `Week spans ${span} days.`);
   if (!issue.title.includes(issue.week.label)) add('error', 'title-week', 'Title does not contain the week label.');
   const send = scheduledSendFor(issue.week);
-  if (new Date(send.utc).getUTCDay() !== 1) add('error', 'send-day', 'Scheduled send is not a Monday.');
+  if (!special && new Date(send.utc).getUTCDay() !== 1) add('error', 'send-day', 'Scheduled send is not a Monday.');
 
   // Links
   const linkRuns = issue.blocks.flatMap((b) => (b.type === 'list' ? b.items.flat() : b.children || [])).filter((r) => r.href !== undefined);

@@ -12,7 +12,7 @@ import { renderIssueWeb, renderMasthead } from './lib/render-web.mjs';
 import { renderIssueEmail, fillRecipient } from './lib/render-email.mjs';
 import { termsInIssue } from './lib/index-terms.mjs';
 import { risingTerms, termTimeline } from './lib/trends.mjs';
-import { scheduledSendFor, mastheadWeek } from './lib/weeks.mjs';
+import { scheduledSendFor, mastheadWeek, weekName } from './lib/weeks.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(ROOT, '..');
@@ -159,7 +159,7 @@ ${body}
 
 const issueLi = (i) => `<li data-issue="${i.slug}" data-hay="${esc((i.week.label + ' ' + i.subtitle + ' ' + storyTitles(i).join(' ') + ' issue ' + i.number).toLowerCase())}"><a href="${issueUrl(i)}">
   <span class="no num">${pad2(i.number)}</span>
-  <span class="body"><span class="wk">Week of ${esc(i.week.label)}</span><span class="st"><span class="u">${esc(i.subtitle)}</span></span><span class="stories">${storyTitles(i).slice(0, 2).map(esc).join('<i>·</i>')}</span></span>
+  <span class="body"><span class="wk">${esc(weekName(i.week))}</span><span class="st"><span class="u">${esc(i.subtitle)}</span></span><span class="stories">${storyTitles(i).slice(0, 2).map(esc).join('<i>·</i>')}</span></span>
   ${ARROW}
 </a></li>`;
 
@@ -181,7 +181,7 @@ function homePage(site, issues, indexData) {
   const mon = (i) => shortMonth(i.publication.date).slice(0, 3);
   const span = (a, b) => (mon(a) === mon(b) ? mon(a) : `${mon(a)}–${mon(b)}`);
   const timeline = (t) => {
-    const sq = t.seen.map((x, i) => x ? `<a class="on" style="--i:${i}" href="${issueUrl(issues[i])}" aria-label="Issue ${issues[i].number}, week of ${esc(issues[i].week.label)}" data-tip="No. ${issues[i].number} · ${esc(issues[i].week.label.replace(/, \d{4}$/, ''))}"></a>` : `<i style="--i:${i}"></i>`).join('');
+    const sq = t.seen.map((x, i) => x ? `<a class="on" style="--i:${i}" href="${issueUrl(issues[i])}" aria-label="Issue ${issues[i].number}, ${esc(weekName(issues[i].week).replace(/^W/, 'w'))}" data-tip="No. ${issues[i].number} · ${esc(issues[i].week.label.replace(/, \d{4}$/, ''))}"></a>` : `<i style="--i:${i}"></i>`).join('');
     const ticks = issues.map((i, n) => (n === 0 || mon(i) !== mon(issues[n - 1])) ? `<span style="grid-column:${n + 1}">${esc(mon(i))}</span>` : '').join('');
     return `<div class="tl2">
       <a class="tl2-term" href="/index/#${encodeURIComponent(t.anchor)}">${esc(t.term)}</a>
@@ -211,13 +211,13 @@ function homePage(site, issues, indexData) {
   const termHtml = (x) => `<a class="it" href="/index/#${encodeURIComponent(x.a)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`;
   const body = `<div class="fp wrap">
 <section class="fp-sec fp-top" aria-labelledby="s-big">
-  <h2 id="s-big" class="fp-label">This Week in AI</h2>
+  <h2 id="s-big" class="fp-label">${latest.week.kind ? esc(latest.week.label) : 'This Week in AI'}</h2>
   <div class="fp-top-grid">
     <div class="fp-lead">
       <h3 class="lead-h"><a href="${issueUrl(latest)}"><span class="ul">${esc(latest.subtitle)}</span></a></h3>
-      <p class="chips in-anim"><span>No. ${latest.number}</span><span>${esc(latest.week.label.replace(/, \d{4}$/, ''))}</span><span>${readMinutes(latest)} min read</span></p>
+      <p class="chips in-anim"><span>No. ${latest.number}</span>${latest.week.kind ? '' : `<span>${esc(latest.week.label.replace(/, \d{4}$/, ''))}</span>`}<span>${readMinutes(latest)} min read</span></p>
       ${opening ? `<div class="deck clamp in-anim"><p>${renderRuns(opening.children, { link: (href) => ({ href: localIndexHref(href, '/index/') }) })}</p></div>` : ''}
-      <a class="sub-btn read-btn in-anim" href="${issueUrl(latest)}">Read this week's issue ${ARROW}</a>
+      <a class="sub-btn read-btn in-anim" href="${issueUrl(latest)}">${latest.week.kind ? 'Read the issue' : "Read this week's issue"} ${ARROW}</a>
     </div>
     ${stories.length ? `<div class="fp-side">
       <h3 class="fp-sub-h">The Biggest Developments</h3>
@@ -285,11 +285,11 @@ function archivePage(site, issues) {
   for (const i of [...issues].reverse()) { const m = shortMonth(i.publication.date); if (!byMonth.has(m)) byMonth.set(m, []); byMonth.get(m).push(i); }
   const byMon = new Map();
   for (const i of issues) { const m = shortMonth(i.publication.date); if (!byMon.has(m)) byMon.set(m, []); byMon.get(m).push(i); }
-  const cal = [...byMon].map(([m, list]) => `<div class="cal-m"><h3>${esc(m.replace(/ \d{4}$/, ''))}</h3><div class="dots">${list.map((i) => `<button class="cd iss" type="button" data-n="${i.number}" aria-label="Issue ${i.number}, week of ${esc(i.week.label)}: ${esc(i.subtitle)}"><span class="in num">${i.number}</span></button>`).join('')}</div></div>`);
-  const data = Object.fromEntries(issues.map((i) => [i.number, { url: issueUrl(i), week: i.week.label, date: longDate(sendDate(i)), title: i.subtitle, stories: storyAnchors(i).map((t) => [t.id, t.text]), slug: i.slug, hay: (i.week.label + ' ' + i.subtitle + ' ' + storyTitles(i).join(' ')).toLowerCase() }]));
+  const cal = [...byMon].map(([m, list]) => `<div class="cal-m"><h3>${esc(m.replace(/ \d{4}$/, ''))}</h3><div class="dots">${list.map((i) => `<button class="cd iss" type="button" data-n="${i.number}" aria-label="Issue ${i.number}, ${esc(weekName(i.week).replace(/^W/, 'w'))}: ${esc(i.subtitle)}"><span class="in num">${i.number}</span></button>`).join('')}</div></div>`);
+  const data = Object.fromEntries(issues.map((i) => [i.number, { url: issueUrl(i), week: weekName(i.week), date: longDate(sendDate(i)), title: i.subtitle, stories: storyAnchors(i).map((t) => [t.id, t.text]), slug: i.slug, hay: (i.week.label + ' ' + i.subtitle + ' ' + storyTitles(i).join(' ')).toLowerCase() }]));
   const body = `<header class="page-head wrap arch-head">
   <h1>Every Issue of ${esc(site.name)}</h1>
-  <p class="dek">${issues.length} weekly issues since ${esc(shortMonth(issues[0].publication.date))}. Pick an issue to unfold it, or search every word of every issue.</p>
+  <p class="dek">${issues.length} ${issues.some((i) => i.week.kind) ? '' : 'weekly '}issues since ${esc(shortMonth(issues[0].publication.date))}. Pick an issue to unfold it, or search every word of every issue.</p>
   <div class="search">${SEARCH_ICON}<label class="vh" for="q">Search the archive</label><input id="q" type="search" placeholder="Search ${issues.length} issues" data-search="/api/search" autocomplete="off"></div>
   <p class="count" data-count aria-live="polite">${issues.length} issues</p>
 </header>
@@ -307,7 +307,7 @@ function archivePage(site, issues) {
 
 function issuePage(site, issue, issues, indexData) {
   const { html, toc } = renderIssueWeb(issue);
-  const prev = issues[issue.number - 2], next = issues[issue.number];
+  const at = issues.indexOf(issue), prev = issues[at - 1], next = issues[at + 1];
   const terms = indexData ? termsInIssue(issue, indexData) : [];
   const url = site.url + issueUrl(issue);
   const share = encodeURIComponent(url);
@@ -349,7 +349,7 @@ ${rest}
   ${terms.length ? `<section class="terms" aria-labelledby="terms-h"><h2 id="terms-h" class="sec-h">Terms From This Issue in the Prompted Index</h2><div class="tiles">${terms.map((t) => `<a href="/index/#${encodeURIComponent(t.anchor)}">${esc(t.term)}</a>`).join('')}</div></section>` : ''}
   <div class="share"><span>Share this issue</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${share}" rel="noopener">LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(issue.title)}&body=${share}">Email</a><a href="${esc(url)}">Permalink</a></div>
   <div class="subbox wide"><div><p class="kicker">Free Every Monday</p><h2>Get the Next Issue in Your Inbox</h2><p>${esc(site.promise)}</p></div><div>${signupForm('issue-end', 'Subscribe free', site)}<p class="fine">One email a week. No ads. Unsubscribe in one click.</p></div></div>
-  <nav class="pager" aria-label="Issues">${prev ? `<a href="${issueUrl(prev)}"><small>← Previous issue</small><b><span class="u">Week of ${esc(prev.week.label)}</span></b><span>${esc(prev.subtitle)}</span></a>` : '<span></span>'}${next ? `<a class="next" href="${issueUrl(next)}"><small>Next issue →</small><b><span class="u">Week of ${esc(next.week.label)}</span></b><span>${esc(next.subtitle)}</span></a>` : '<span></span>'}</nav>
+  <nav class="pager" aria-label="Issues">${prev ? `<a href="${issueUrl(prev)}"><small>← Previous issue</small><b><span class="u">${esc(weekName(prev.week))}</span></b><span>${esc(prev.subtitle)}</span></a>` : '<span></span>'}${next ? `<a class="next" href="${issueUrl(next)}"><small>Next issue →</small><b><span class="u">${esc(weekName(next.week))}</span></b><span>${esc(next.subtitle)}</span></a>` : '<span></span>'}</nav>
 </div>
 </div>`;
   return layout(site, { title: issue.title, description: issue.subtitle, pathName: issueUrl(issue), body, current: 'issue', ogType: 'article',
@@ -368,7 +368,7 @@ function subscribePage(site, issues) {
     <p class="fin-facts">Free, one email a week at 8:45 a.m. Eastern, no ads, and one click to unsubscribe.</p>
   </div>
   <a class="sub-sample" href="${issueUrl(latest)}">
-    <span class="kicker">This Week’s Issue · No. ${latest.number}</span>
+    <span class="kicker">${latest.week.kind ? 'Latest Issue' : 'This Week’s Issue'} · No. ${latest.number}</span>
     <b><span class="u">${esc(latest.subtitle)}</span></b>
     <ol>${stories.slice(0, 5).map((t, i) => `<li><span class="rk">${i + 1}</span>${esc(t.text)}</li>`).join('')}</ol>
     <span class="go">Read it before you subscribe ${ARROW}</span>

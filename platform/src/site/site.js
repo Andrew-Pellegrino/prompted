@@ -146,7 +146,7 @@
       cal.querySelectorAll('.cd.iss.sel').forEach(function (b) { b.classList.remove('sel'); });
       btn.classList.add('sel'); btn.setAttribute('aria-expanded', 'true');
       if (shown !== n) {
-        panel.innerHTML = '<button class="cp-x" type="button" aria-label="Close">×</button><p class="kicker">Issue No. ' + n + ' · Week of ' + escH(d.week) + ' · ' + escH(d.date) + '</p>' +
+        panel.innerHTML = '<button class="cp-x" type="button" aria-label="Close">×</button><p class="kicker">Issue No. ' + n + ' · ' + escH(d.week) + ' · ' + escH(d.date) + '</p>' +
           '<h3><a href="' + d.url + '"><span class="u">' + escH(d.title) + '</span></a></h3>' +
           (d.stories.length ? '<ol>' + d.stories.map(function (s, i) { return '<li><a href="' + d.url + (s[0] ? '#' + s[0] : '') + '"><span class="rk">' + (i + 1) + '</span><span><span class="u">' + escH(s[1]) + '</span></span></a></li>'; }).join('') + '</ol>' : '') +
           '<a class="sub-btn" href="' + d.url + '">Read issue ' + n + ' →</a>';

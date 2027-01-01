@@ -13,6 +13,13 @@
 export const SECTION_ORDER = ['The Biggest Developments', 'Worth Knowing Briefly', 'Patterns Worth Watching', 'Why This Week Matters'];
 export const CLOSING_LINE = 'That’s the week. See you next Monday.';
 export const SIGNOFF_LINE = '— Prompted';
+// A one-time year-in-review issue (week.kind === 'year-review') swaps "week" for "year" in the fixed lines.
+export const YEAR_CLOSING_LINE = 'That’s the year. See you next Monday.';
+export const yearSections = (year) => [`The Biggest Developments of ${year}`, 'Worth Knowing Briefly', 'Patterns Worth Watching', 'Why This Year Matters'];
+/** The house headings and closing line this issue must carry. */
+export const houseFormat = (issue) => (issue.week.kind === 'year-review'
+  ? { sections: yearSections(issue.week.start.slice(0, 4)), closing: YEAR_CLOSING_LINE }
+  : { sections: SECTION_ORDER, closing: CLOSING_LINE });
 
 export const runsText = (runs) => runs.map((r) => r.text).join('');
 export const blockText = (b) =>
@@ -36,6 +43,8 @@ export function validateIssue(issue) {
   if (issue.schema !== 'prompted-issue-1') fail(issue, 'unknown schema');
   if (!/^[a-z0-9-]+$/.test(issue.slug || '')) fail(issue, 'bad slug');
   for (const k of ['label', 'start', 'end', 'nominal_send_date']) if (!issue.week?.[k]) fail(issue, `week.${k} missing`);
+  if (issue.week.kind !== undefined && issue.week.kind !== 'year-review') fail(issue, `unknown week.kind "${issue.week.kind}"`);
+  if (issue.week.nominal_send_time !== undefined && !/^([01]\d|2[0-3]):[0-5]\d$/.test(issue.week.nominal_send_time)) fail(issue, 'bad week.nominal_send_time');
   if (!Array.isArray(issue.blocks) || !issue.blocks.length) fail(issue, 'no blocks');
   issue.blocks.forEach((b, i) => {
     const where = `block ${i} (${b.type})`;

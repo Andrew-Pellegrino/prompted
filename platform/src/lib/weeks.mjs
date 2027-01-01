@@ -34,9 +34,20 @@ export function formatWeekLabel(start, end) {
 }
 
 /** Header form used in the masthead: "Week of November 1–8" (no year), per the production spec. */
-export const mastheadWeek = (week) => 'Week of ' + week.label.replace(/, \d{4}(?=–|$)/g, '');
+export const mastheadWeek = (week) => (week.kind ? week.label : 'Week of ' + week.label.replace(/, \d{4}(?=–|$)/g, ''));
 
-export const slugForWeek = (week) =>
+/** How an issue is named in lists: "Week of November 1–8, 2026", or a special issue's own title. */
+export const weekName = (week) => (week.kind ? week.label : `Week of ${week.label}`);
+
+/** Year-in-review title line ("The Year in AI: 2026") -> the same shape a week has. Sent once, on a date the owner picks. */
+export function yearReviewWeek(label, sendDate, sendTime = '08:45') {
+  const m = /^The Year in AI: (20\d\d)$/.exec(label.trim());
+  if (!m) throw new Error(`Unrecognised year-in-review title: "${label}"`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(sendDate || '') || isNaN(Date.parse(sendDate + 'T00:00:00Z'))) throw new Error('A year-in-review issue needs its own send date (YYYY-MM-DD).');
+  return { kind: 'year-review', label: m[0], start: `${m[1]}-01-01`, end: `${m[1]}-12-31`, nominal_send_date: sendDate, nominal_send_time: sendTime };
+}
+
+export const slugForWeek = (week) => week.kind ? `${week.start.slice(0, 4)}-year-in-review` :
   'week-of-' + week.label.toLowerCase().replace(/[–,]/g, ' ').trim().replace(/\s+/g, '-');
 
 /** Offset (minutes) of America/New_York from UTC at a given instant, via Intl (DST-correct). */
@@ -58,10 +69,11 @@ export function nyWallTimeToUtc(isoDate, hour, minute) {
 /** The standing send slot: Monday 8:45 a.m. America/New_York. */
 export const SEND_SLOT = { weekday: 1, hour: 8, minute: 45, timeZone: 'America/New_York' };
 
-/** Send instant for an issue: the Monday after its week ends, 8:45 a.m. Eastern. */
+/** Send instant for an issue: the Monday after its week ends, 8:45 a.m. Eastern (a special issue carries its own date and time). */
 export function scheduledSendFor(week) {
-  const at = nyWallTimeToUtc(week.nominal_send_date, SEND_SLOT.hour, SEND_SLOT.minute);
-  return { local: `${week.nominal_send_date}T08:45`, timeZone: SEND_SLOT.timeZone, utc: at.toISOString() };
+  const time = week.nominal_send_time || '08:45', [hour, minute] = time.split(':').map(Number);
+  const at = nyWallTimeToUtc(week.nominal_send_date, hour, minute);
+  return { local: `${week.nominal_send_date}T${time}`, timeZone: SEND_SLOT.timeZone, utc: at.toISOString() };
 }
 
 /** Next Monday 8:45 a.m. Eastern strictly after `now`. */

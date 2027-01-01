@@ -13,9 +13,12 @@
 //   That’s the week. See you next Monday.
 //   — Prompted
 //
+// A one-time year in review starts "# The Year in AI: 2026 | send 2027-01-02 08:45" instead (Eastern time, the
+// owner's chosen slot) and uses the "year" headings and closing line in issue-model.mjs.
+//
 // Blocks are separated by blank lines. A backslash escapes * [ ] and \.
-import { parseWeekLabel, slugForWeek } from './weeks.mjs';
-import { validateIssue, blocksText, CLOSING_LINE, SIGNOFF_LINE } from './issue-model.mjs';
+import { parseWeekLabel, slugForWeek, weekName, yearReviewWeek } from './weeks.mjs';
+import { validateIssue, blocksText, houseFormat, SIGNOFF_LINE } from './issue-model.mjs';
 
 export function parseInline(src) {
   const runs = [];
@@ -54,9 +57,11 @@ export function parseInline(src) {
 export function importIssueText(text, { number } = {}) {
   const lines = text.replace(/^﻿/, '').replace(/\r\n?/g, '\n').split('\n');
   const first = lines.findIndex((l) => l.trim());
-  const head = /^#\s+(?:Prompted\s+[—-]\s+)?Week of\s+(.+)$/.exec((lines[first] || '').trim());
+  const special = /^#\s+(The Year in AI: \d{4}) \| send (\S+)(?: (\d\d:\d\d))?$/.exec((lines[first] || '').trim());
+  const head = special || /^#\s+(?:Prompted\s+[—-]\s+)?Week of\s+(.+)$/.exec((lines[first] || '').trim());
   if (!head) throw new Error('The first line must be "# Week of <dates>", for example "# Week of November 8–15, 2026".');
-  const week = parseWeekLabel(head[1]);
+  const week = special ? yearReviewWeek(special[1], special[2], special[3]) : parseWeekLabel(head[1]);
+  const closing = houseFormat({ week }).closing;
   let subtitle = '';
   const blocks = [];
   let para = [];
@@ -73,7 +78,7 @@ export function importIssueText(text, { number } = {}) {
     if ((m = /^>\s*(.+)$/.exec(line)) && !blocks.length && !para.length && !subtitle) { subtitle = m[1]; continue; }
     if ((m = /^(#{2,3})\s+(.+)$/.exec(line))) { flush(); blocks.push({ type: 'heading', level: m[1].length, children: parseInline(m[2]).map(({ bold, ...r }) => r) }); continue; }
     if (/^#\s/.test(line)) throw new Error(`Unexpected second title line: "${line}"`);
-    if (line === SIGNOFF_LINE || line === CLOSING_LINE) { flush(); para.push(line); flush(); continue; }
+    if (line === SIGNOFF_LINE || line === closing) { flush(); para.push(line); flush(); continue; }
     para.push(line);
   }
   flush();
@@ -81,11 +86,11 @@ export function importIssueText(text, { number } = {}) {
   if (paragraphs.length) paragraphs[0].role = 'opening';
   for (const b of paragraphs) {
     const t = b.children.map((r) => r.text).join('').trim();
-    if (t === CLOSING_LINE) b.role = 'closing';
+    if (t === closing) b.role = 'closing';
     if (t === SIGNOFF_LINE) { b.role = 'signoff'; b.children = [{ text: SIGNOFF_LINE, italic: true }]; }
   }
   const issue = {
-    number, schema: 'prompted-issue-1', slug: slugForWeek(week), title: `Prompted — Week of ${week.label}`, week, subtitle,
+    number, schema: 'prompted-issue-1', slug: slugForWeek(week), title: `Prompted — ${weekName(week)}`, week, subtitle,
     publication: { date: week.nominal_send_date, basis: 'platform_scheduled_send' },
     source: { system: 'platform', post_id: null, slug: null, imported_from: 'approved text' },
     legacy: null, blocks,
