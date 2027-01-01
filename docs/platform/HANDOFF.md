@@ -1,6 +1,6 @@
 # Prompted platform: handoff
 
-Last updated December 27, 2026 (Sunday checkpoint). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
+Last updated January 1, 2027 (Year in Review sent). Branch `platform-dev` holds the platform; `main` is GitHub Pages (the Index and a redirect).
 
 ## Goal
 
@@ -8,7 +8,7 @@ A fully independent Prompted publishing platform: website, archive, subscriber d
 publishing, scheduling, sending and analytics, with no beehiiv and no Miami University infrastructure,
 at $0. beehiiv keeps running only as a safety net until an owner-approved cutover.
 
-## Current state (December 27, 2026). Read this first; everything below it is history.
+## Current state (January 1, 2027). Read this first; everything below it is history.
 
 Rewritten at the end of every Sunday workflow (CLAUDE.md, "Keeping state across sessions"). Keep it short, dated
 and free of private data and audience numbers.
@@ -22,11 +22,14 @@ finished 8:49 a.m. Eastern): status sent, no permanent bounces, failures or hold
 The issue page is live and on the home page, archive and feed. The owner's Miami inbox is a test inbox, not a subscriber,
 so it does not receive the real sends. 
 
-**Year in Review (January 1, 2027), a one-time extra issue.** Issue 39, `2026-year-in-review`, approved by the owner and
-scheduled as send 31 for Friday January 1, 8:45 a.m. Eastern; its LinkedIn post is scheduled for 11:30 a.m. (Typefully draft
-13151200). A check-in reviews the send at 8:52. The next weekly issue is No. 40. A year in review uses `week.kind: "year-review"`
-(own title, headings, closing line and send slot; `docx-to-issue.mjs --send`). Revision Harvest and subscriber check done.
-Index updated 2027-01-01: LLM now also matches "large language model(s)"; no new terms.
+**Year in Review (January 1, 2027), a one-time extra issue: sent.** Issue 39, `2026-year-in-review`, went out as send 31 on
+Friday January 1 (started 8:45, finished 8:49 a.m. Eastern): status sent, no failures or holds, one permanent bounce that was
+suppressed automatically, and it reached the owner's personal inbox. The page is live and on the home page, archive and feed.
+Its LinkedIn post was still scheduled for 11:30 a.m. when checked at 8:53 (Typefully draft 13151200). The next weekly issue is
+No. 40; no issue send is scheduled. A year in review uses `week.kind: "year-review"` (own title, headings, closing line and send
+slot; `docx-to-issue.mjs --send`). Index updated 2027-01-01: LLM now also matches "large language model(s)"; no new terms.
+The site footer says "Edited by" since January 1.
+
 **About page.** https://readprompted.org/about/ (footer link beside Privacy), wording approved by the owner January 1, 2027. The AI
 disclosure line lives there only, never in an issue.
 
