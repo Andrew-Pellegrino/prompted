@@ -27,8 +27,8 @@ scheduled as send 31 for Friday January 1, 8:45 a.m. Eastern; its LinkedIn post 
 13151200). A check-in reviews the send at 8:52. The next weekly issue is No. 40. A year in review uses `week.kind: "year-review"`
 (own title, headings, closing line and send slot; `docx-to-issue.mjs --send`). Revision Harvest and subscriber check done.
 Index updated 2027-01-01: LLM now also matches "large language model(s)"; no new terms.
-**Open: About page.** The owner wants the AI disclosure line on the website only, never in an issue. There is no About page
-yet; intro options are with the owner. Do not publish one without their choice.
+**About page.** https://readprompted.org/about/ (footer link beside Privacy), wording approved by the owner January 1, 2027. The AI
+disclosure line lives there only, never in an issue.
 
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
