@@ -20,14 +20,15 @@ mail from `brief@readprompted.org` through Amazon SES. beehiiv sends nothing and
 **This week.** Issue 38 ("Week of December 20–27, 2026") went out as send 28 on Monday December 28 (started 8:45,
 finished 8:49 a.m. Eastern): status sent, no permanent bounces, failures or holds, and it reached the owner's personal inbox.
 The issue page is live and on the home page, archive and feed. The owner's Miami inbox is a test inbox, not a subscriber,
-so it does not receive the real sends. No issue send is scheduled.
+so it does not receive the real sends. 
 
-**In progress (January 1, 2027): the 2026 Year in Review, a one-time extra issue.** Issue 39, `2026-year-in-review`, is
-deployed but hidden; the next weekly issue is No. 40. Done: Revision Harvest, subscriber check (clean), test email (send 30).
-Waiting for the owner's send date and second "approve". **Its send date in the issue file, February 1, 2027, is only a
-placeholder:** set the real `nominal_send_date` and redeploy before scheduling. Until that happens every list page hides all
-held issues, so a weekly issue would not appear in the lists on its Monday. Settle this one first.
-The owner wants an AI disclosure line on the website only, never in an issue. There is no About page yet; a preview is with them.
+**Year in Review (January 1, 2027), a one-time extra issue.** Issue 39, `2026-year-in-review`, approved by the owner and
+scheduled as send 31 for Friday January 1, 8:45 a.m. Eastern; its LinkedIn post is scheduled for 11:30 a.m. (Typefully draft
+13151200). A check-in reviews the send at 8:52. The next weekly issue is No. 40. A year in review uses `week.kind: "year-review"`
+(own title, headings, closing line and send slot; `docx-to-issue.mjs --send`). Revision Harvest and subscriber check done.
+Index updated 2027-01-01: LLM now also matches "large language model(s)"; no new terms.
+**Open: About page.** The owner wants the AI disclosure line on the website only, never in an issue. There is no About page
+yet; intro options are with the owner. Do not publish one without their choice.
 
 **Weekly routine (owner says "approved" on Sunday, in a fresh session).** CLAUDE.md, "When the owner says
 approved": Revision Harvest first, subscriber check, Index review and publish, issue in, test email, second
